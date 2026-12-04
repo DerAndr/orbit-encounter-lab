@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Archived numerical experiments on asteroid close encounters with Earth.">
-  <meta name="theme-color" content="#101821">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3">
   <title>Orbit Encounter Lab</title>
   <script src="content.js" defer></script>
   <script src="measurements.js" defer></script>
@@ -19,7 +20,7 @@
   <a class="skip" href="#main" data-text="skip">Skip to content</a>
   <header class="top">
     <div class="shell masthead">
-      <a class="brand" href="#main"><img src="icon.svg" width="32" height="32" alt=""><span>Orbit Encounter Lab</span></a>
+      <a class="brand" href="#main"><img src="icon.svg?v=3" width="32" height="32" alt=""><span>Orbit Encounter Lab</span></a>
       <nav data-label="nav" aria-label="Sections">
         <a href="#encounters" data-text="navEncounters">Encounters</a>
         <a href="#method" data-text="navMethod">Method</a>
@@ -53,25 +54,25 @@
         </div>
         <figure class="flyby">
           <svg viewBox="0 0 640 420" aria-hidden="true">
-            <defs>
-              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#92bfcd" stroke-opacity=".14"/></pattern>
-              <radialGradient id="earth" cx=".28" cy=".29" r=".82"><stop stop-color="#9de9d9"/><stop offset=".55" stop-color="#34858b"/><stop offset="1" stop-color="#142d3d"/></radialGradient>
-              <linearGradient id="orbit"><stop stop-color="#be8c59" stop-opacity=".35"/><stop offset=".6" stop-color="#ffbf81"/><stop offset="1" stop-color="#ffbf81" stop-opacity=".42"/></linearGradient>
-              <clipPath id="globe"><circle cx="350" cy="219" r="44"/></clipPath>
-            </defs>
-            <rect width="640" height="420" fill="url(#grid)"/>
-            <g fill="none" stroke="#8bd2d0" stroke-opacity=".3">
-              <circle cx="350" cy="219" r="76"/><circle cx="350" cy="219" r="111"/><circle cx="350" cy="219" r="146"/><circle cx="350" cy="219" r="181"/>
-              <path d="M350 17v404M135 219h432" stroke-dasharray="3 7"/>
+            <rect width="640" height="420" fill="#fff"/>
+            <g fill="none" stroke="#245486" stroke-opacity=".25">
+              <circle cx="350" cy="219" r="76"/>
+              <circle cx="350" cy="219" r="111"/>
+              <circle cx="350" cy="219" r="146"/>
+              <circle cx="350" cy="219" r="181"/>
+              <path d="M350 22V408M151 219H549" stroke-dasharray="3 6"/>
             </g>
-            <circle cx="350" cy="219" r="44" fill="url(#earth)" stroke="#a1ece3"/>
-            <g clip-path="url(#globe)" fill="none" stroke="#bce9df" stroke-opacity=".42">
-              <ellipse cx="350" cy="219" rx="26" ry="44"/><path d="M307 206q43 12 86 0m-86 26q43-12 86 0m-87-13h88m-44-44v88"/>
+            <circle cx="350" cy="219" r="44" fill="#fff" stroke="#245486" stroke-width="2"/>
+            <g fill="none" stroke="#245486" stroke-opacity=".55" stroke-width="1.25">
+              <ellipse cx="350" cy="219" rx="26" ry="44"/>
+              <path d="M309 203Q350 215 391 203M306 219H394M309 235Q350 223 391 235M350 175V263"/>
             </g>
-            <path d="M29 344C161 300 227 213 279 150S430 67 611 92" fill="none" stroke="url(#orbit)" stroke-width="2.6"/>
-            <path d="M350 219L286 144" stroke="#ffbf81" stroke-dasharray="4 5"/>
-            <circle cx="286" cy="144" r="11" fill="#ffbf81" fill-opacity=".12" stroke="#ffbf81"/>
-            <circle cx="286" cy="144" r="3.5" fill="#ffe1b8"/>
+            <g fill="none" stroke="#914315" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M29 344C141 300 226 195.2 286 144S450 73 610 92M598 82L610 92L596 99" stroke-width="2.5"/>
+              <path d="M350 219L286 144" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <circle cx="286" cy="144" r="6" fill="#fff" stroke-width="2.5"/>
+            </g>
+            <circle cx="350" cy="219" r="2.5" fill="#245486"/>
           </svg>
           <figcaption data-text="schematic">Earth flyby schematic · geometry and scale are illustrative</figcaption>
         </figure>
@@ -271,7 +272,7 @@
               <button type="button" id="apophis-zoom" data-apophis-text="zoom" aria-pressed="false" disabled>Within ±30 days</button>
             </div>
           </div>
-          <img id="apophis-static-plot" src="apophis-clock-trace.svg" width="520" height="270"
+          <img id="apophis-static-plot" src="apophis-clock-trace.svg?v=3" width="520" height="270"
             alt="Archived Apophis position separation from 2021 to 2036 in km, on a logarithmic scale. The dashed line marks the April 2029 Earth flyby.">
           <svg id="apophis-plot" role="img" aria-labelledby="apophis-figure-title" aria-describedby="apophis-figure-status" hidden></svg>
           <div id="apophis-controls" hidden>

@@ -25,21 +25,21 @@ def render_plot(archive):
         '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="270" viewBox="0 0 520 270">',
         '  <title>Apophis IAS15 position separation, 2021–2036</title>',
         '  <desc>Archived samples with positive separation. The dashed marker at 2029-04-13 is the Earth flyby.</desc>',
-        '  <rect width="520" height="270" rx="6" fill="#172531"/>',
-        '  <g fill="#b7c9d1" font-family="system-ui, sans-serif" font-size="16">',
+        '  <rect width="520" height="270" rx="6" fill="#ffffff"/>',
+        '  <g fill="#455564" font-family="system-ui, sans-serif" font-size="16">',
         '    <text x="54" y="19">km</text>',
     ]
     for exponent in range(min_log, max_log + 1):
         label = "10" + str(exponent).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
         row = y(exponent)
         svg.extend([
-            f'    <path d="M {left} {row:.2f} H {right}" stroke="#334c5b"/>',
+            f'    <path d="M {left} {row:.2f} H {right}" stroke="#cdd7e0"/>',
             f'    <text x="{left - 8}" y="{row + 5:.2f}" text-anchor="end">{label}</text>',
         ])
     svg.extend([
-        f'    <path d="M {left} {top} V {bottom} H {right}" fill="none" stroke="#8aa7b0"/>',
-        f'    <path d="M {x(0):.2f} {top} V {bottom}" stroke="#ffc696" stroke-dasharray="4 5"/>',
-        f'    <text x="{x(0):.2f}" y="19" text-anchor="middle" fill="#ffc696">2029-04-13</text>',
+        f'    <path d="M {left} {top} V {bottom} H {right}" fill="none" stroke="#455564"/>',
+        f'    <path d="M {x(0):.2f} {top} V {bottom}" stroke="#914315" stroke-dasharray="4 5"/>',
+        f'    <text x="{x(0):.2f}" y="19" text-anchor="middle" fill="#914315">2029-04-13</text>',
         '    <text x="270" y="264" text-anchor="middle">TDB</text>',
     ])
     start_jd = 2451544.5  # 2000-01-01 at 00:00
@@ -52,8 +52,8 @@ def render_plot(archive):
     path = " ".join(f"{px:.2f},{py:.2f}" for px, py in coordinates)
     svg.extend([
         "  </g>",
-        f'  <polyline points="{path}" fill="none" stroke="#a1e4d8" stroke-width="1.5"/>',
-        '  <g fill="#a1e4d8">',
+        f'  <polyline points="{path}" fill="none" stroke="#245486" stroke-width="1.5"/>',
+        '  <g fill="#245486">',
     ])
     svg.extend(f'    <circle cx="{px:.2f}" cy="{py:.2f}" r="2"/>' for px, py in coordinates)
     svg.extend(["  </g>", "</svg>"])
