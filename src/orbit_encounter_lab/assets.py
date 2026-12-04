@@ -12,9 +12,9 @@ from .model_paths import ASTEROIDS, CACHE, PLANETS
 ASTEROID_URL = "https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/asteroids_de441/sb441-n16.bsp"
 ASSIST_COMMIT = "69e003ea075511dfdeb122c7c87787296ba08e88"
 HEADERS = {
-    "assist.h": "a23c859e73b0a67c283cfb0a73183a70ab6809cc28ff8175de8758ff1c58f5c0",
-    "forces.h": "c92b8181d7cb6c16f00b4a99a2d85199156fc5709c7ae401383b6bce8eadd218",
-    "spk.h": "ee9d7c04f0e03de0a7770710c0feb0b474a2fde8ce5d92131767991bd25c3533",
+    "assist.h": "167a86ec762c56fe2c6738e19543ef98ec82d56d6d93670ca4cdd9b21e4752df",
+    "forces.h": "f01c0c75e4a9592166a7e725c7b241675858bb1e7a0679eb3ee40e15ddbf258f",
+    "spk.h": "7acc2ea3e6ebbebc4178bf0340faeaec1083ba6b1547b4837828c934faf06383",
 }
 KERNELS = {
     PLANETS: "1e98d6f2d9b756e5d02aa12a22a5edc4511e54a49d236a7baedecdfe63d3c413",
@@ -79,3 +79,4 @@ def fetch():
                 raise ValueError(f"{destination.name} SHA-256 mismatch: {digest(output)}")
             output.replace(destination)
         print(f"Built and verified {destination.name}")
+
