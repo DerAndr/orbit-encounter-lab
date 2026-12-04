@@ -139,6 +139,7 @@ footer { border-top: 1px solid var(--line); background: var(--deep); }
 .clock-figure-head { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
 .clock-figure-head .object-switch { margin: 0; align-self: start; }
 .clock-figure button:disabled, .clock-figure input:disabled { opacity: .65; cursor: default; }
+.clock-figure img { display: block; width: min(100%, 48rem); height: auto; margin: .6rem auto; }
 .clock-figure svg text { font-size: 13px; }
 .clock-figure .clock-path { fill: none; stroke: var(--mint); stroke-width: 1.5; }
 .clock-figure .clock-flyby { stroke: var(--peach); stroke-dasharray: 4 5; }

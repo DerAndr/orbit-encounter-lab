@@ -40,6 +40,9 @@ The frozen data and published archives are described in [CPU data provenance](do
 
 The Apophis clock trace command runs the strict IAS15 pair and four floor controls from the same frozen SBDB orbit 220 initial state. Compare the output with the [Apophis clock trace archive](docs/data/apophis-clock-trace.json). It reports the same 147 TDB samples, the two types of encounter comparison and the control runs. The command performs six propagations and requires the ASSIST and REBOUND runtimes and assets from the installation steps.
 
+Regenerate the site's static plot from the published archive with
+`python src/orbit_encounter_lab/apophis_clock_plot.py docs/data/apophis-clock-trace.json docs/apophis-clock-trace.svg`.
+
 ## Windows CPU/CUDA benchmark
 
 The standalone benchmark requires Windows x64, MSVC Build Tools with Windows SDK, and CUDA Toolkit. The archived run used CUDA 12.8 with an NVIDIA GeForce RTX 2060. It uses a different, historical uncertainty input and force configuration. See the [benchmark setup and reproduction guide](hardware/README.md).

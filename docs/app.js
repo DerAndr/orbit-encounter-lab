@@ -112,7 +112,10 @@
     const archive = document.getElementById("minima-source");
     archive.href = "data/everhart27_isolation_" + selected + ".json";
     archive.textContent = selected === "eros" ? lex.sourceEros : lex.sourceApophis;
-    for (const button of bodyButtons) button.setAttribute("aria-pressed", String(button.dataset.body === selected));
+    for (const button of bodyButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.body === selected));
+      button.disabled = false;
+    }
   }
 
   function createBars(rows, label) {
@@ -191,8 +194,6 @@
     });
     document.getElementById("locator-table").replaceChildren(makeTable(lex.locCols, locatorRows, lex.locTitle));
     drawGpu(lex);
-    window.renderApophisClock(lang);
-    window.renderLabLog?.(lang);
   }
 
   for (const button of bodyButtons) {

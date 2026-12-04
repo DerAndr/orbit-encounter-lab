@@ -1,7 +1,13 @@
 (() => {
   const section = document.getElementById("apophis-clock");
+  const content = window.apophisClockContent;
+  if (!section || !content) return;
   const get = name => document.getElementById("apophis-" + name);
   const plot = get("plot");
+  const staticPlot = get("static-plot");
+  const failureText = staticPlot ? "failed" : "loadingFailed";
+  const controls = get("controls");
+  const languageSelect = document.getElementById("lang");
   const slider = get("epoch");
   const all = get("all");
   const zoom = get("zoom");
@@ -17,7 +23,7 @@
       minimumFractionDigits: fixed ? digits : 0,
       maximumFractionDigits: digits,
       signDisplay: signed ? "exceptZero" : "auto",
-      useGrouping: "always",
+      useGrouping: true,
     }).format(value).replace("-", "−");
   }
 
@@ -45,11 +51,11 @@
     const top = 36;
     const bottom = 236;
     const first = points[0].days_from_2029;
-    const last = points.at(-1).days_from_2029;
+    const last = points[points.length - 1].days_from_2029;
     const positive = points.filter(point => point.position_gap_km > 0);
     const logs = positive.map(point => Math.log10(point.position_gap_km));
     const minLog = Math.floor(Math.min(...logs));
-    const maxLog = Math.ceil(Math.max(...logs));
+    const maxLog = Math.max(minLog + 1, Math.ceil(Math.max(...logs)));
     const x = days => left + (days - first) / (last - first) * (right - left);
     const y = log => bottom - (log - minLog) / (maxLog - minLog) * (bottom - top);
     geometry = {width, left, right, first, last};
@@ -74,7 +80,8 @@
     for (const [day, label] of ticks) {
       if (day < first - 1e-8 || day > last + 1e-8) continue;
       const position = x(day);
-      plot.append(svg("text", {x: position, y: 259, "text-anchor": position > width - 35 ? "end" : "middle"}, label));
+      const anchor = day === first ? "start" : position > width - 35 ? "end" : "middle";
+      plot.append(svg("text", {x: position, y: 259, "text-anchor": anchor}, label));
     }
     const flybyX = x(0);
     plot.append(
@@ -153,35 +160,43 @@
       lowerDelta: measure(controlledDelta(lower), "km", 3, true),
       upperDelta: measure(controlledDelta(upper), "km", 3, true),
     });
-    if (modeArchive) {
-      const getRun = (mode, origin) => modeArchive.runs.find(run =>
-        run.sample === "dense" && run.effective === mode && run.origin === origin);
-      const prsJ2000 = getRun("prs23", archive.origins.j2000);
-      const prsNear = getRun("prs23", archive.origins.near);
-      const global = getRun("global", archive.origins.j2000);
-      interpolate("prsText", {
-        prsDelta: measure(prsJ2000.events.at(-1).km - prsNear.events.at(-1).km, "km", 3, true),
-        globalSteps: number(global.n_accepted),
-        prsSteps: number(prsJ2000.n_accepted),
-      });
-    }
   }
 
-  window.renderApophisClock = lang => {
-    language = lang;
-    lex = window.apophisClockContent[lang];
+  function renderModes() {
+    const getRun = (mode, origin) => modeArchive.runs.find(run =>
+      run.sample === "dense" && run.effective === mode && run.origin === origin);
+    const prsJ2000 = getRun("prs23", archive.origins.j2000);
+    const prsNear = getRun("prs23", archive.origins.near);
+    const global = getRun("global", archive.origins.j2000);
+    if (!prsJ2000?.events.length || !prsNear?.events.length || !global) return;
+    interpolate("prsText", {
+      prsDelta: measure(prsJ2000.events[prsJ2000.events.length - 1].km -
+        prsNear.events[prsNear.events.length - 1].km, "km", 3, true),
+      globalSteps: number(global.n_accepted),
+      prsSteps: number(prsJ2000.n_accepted),
+    });
+  }
+
+  function renderLanguage(lang) {
+    language = ["en", "ru", "de"].includes(lang) ? lang : "en";
+    lex = content[language];
     for (const node of document.querySelectorAll("[data-apophis-text]")) {
       node.textContent = lex[node.dataset.apophisText];
     }
     for (const node of section.querySelectorAll("[data-apophis-label]")) {
       node.setAttribute("aria-label", lex[node.dataset.apophisLabel]);
     }
-    status.textContent = archive ? lex.ready : failed ? lex.failed : lex.loading;
-    if (!archive) return;
-    renderSummary();
-    setWindow(zoomed);
-  };
+    if (staticPlot) staticPlot.alt = lex.staticAlt;
+    const active = !plot.hasAttribute("hidden");
+    status.textContent = failed ? lex[failureText] : active ? lex.ready : lex.loading;
+    if (active) setWindow(zoomed);
+    if (archive) renderSummary();
+    if (archive && modeArchive) renderModes();
+  }
 
+  renderLanguage(new URLSearchParams(location.search).get("lang"));
+  if (languageSelect) languageSelect.value = language;
+  languageSelect?.addEventListener("change", () => renderLanguage(languageSelect.value));
   all.addEventListener("click", () => setWindow(false));
   zoom.addEventListener("click", () => setWindow(true));
   slider.addEventListener("input", updateReadout);
@@ -195,7 +210,11 @@
       Math.abs(point.days_from_2029 - days) < Math.abs(points[best].days_from_2029 - days) ? index : best, 0);
     updateReadout();
   });
-  new ResizeObserver(draw).observe(plot);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(() => { if (!plot.hasAttribute("hidden")) draw(); }).observe(plot);
+  } else {
+    window.addEventListener("resize", () => { if (!plot.hasAttribute("hidden")) draw(); });
+  }
 
   async function fetchArchive(file) {
     const response = await fetch("data/" + file);
@@ -203,20 +222,33 @@
     return response.json();
   }
 
-  fetchArchive("apophis-clock-trace.json").then(data => {
-    archive = data;
-    plot.hidden = false;
+  async function loadPlot() {
+    try {
+      const data = await fetchArchive("apophis-clock-trace.json");
+      if (!data.events?.length || !data.samples?.some(point => point.days_from_2029 === 0) ||
+          !data.samples.some(point => point.position_gap_km > 0)) throw new Error("Missing trace samples");
+      archive = data;
+      plot.removeAttribute("hidden");
+      setWindow(false);
+    } catch (error) {
+      console.error("Apophis plot:", error);
+      plot.setAttribute("hidden", "");
+      failed = true;
+      status.textContent = lex[failureText];
+      return;
+    }
+
+    if (controls) controls.hidden = false;
+    if (staticPlot) staticPlot.hidden = true;
     all.disabled = zoom.disabled = slider.disabled = false;
-    window.renderApophisClock(language);
-  }).catch(() => {
-    failed = true;
-    archive = undefined;
-    plot.hidden = true;
-    all.disabled = zoom.disabled = slider.disabled = true;
-    window.renderApophisClock(language);
-  });
+    status.textContent = lex.ready;
+    renderSummary();
+    if (modeArchive) renderModes();
+  }
+
+  loadPlot().catch(error => console.error("Apophis summary:", error));
   fetchArchive("ias15_modes_strict_result.json").then(data => {
     modeArchive = data;
-    if (archive) renderSummary();
+    if (archive) renderModes();
   }).catch(() => {});
 })();

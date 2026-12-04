@@ -6,15 +6,14 @@
   <meta name="description" content="Archived numerical experiments on asteroid close encounters with Earth.">
   <meta name="theme-color" content="#101821">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <title>Orbit Encounter Lab</title>
   <script src="content.js" defer></script>
   <script src="measurements.js" defer></script>
   <script src="gpu-content.js" defer></script>
-  <script src="apophis-clock-content.js" defer></script>
-  <script src="apophis-clock.js" defer></script>
-  <script src="lab-log.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="apophis-clock-content.js?v=2" defer></script>
+  <script src="apophis-clock.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-text="skip">Skip to content</a>
@@ -26,7 +25,11 @@
         <a href="#method" data-text="navMethod">Method</a>
         <a href="#apophis-clock" data-apophis-text="nav">Apophis clock</a>
         <a href="#sampling" data-text="navSampling">Sampling</a>
-        <a id="lab-log-nav" href="#versions">Lab log</a>
+        <a id="lab-log-nav" href="#versions">
+          <span lang="en" data-lab-log-lang>Lab log</span>
+          <span lang="ru" data-lab-log-lang hidden>Журнал</span>
+          <span lang="de" data-lab-log-lang hidden>Laborjournal</span>
+        </a>
         <a href="#sources" data-text="navSources">Data</a>
       </nav>
       <label class="locale">
@@ -74,25 +77,91 @@
         </figure>
       </div>
     </section>
-    <noscript><p class="shell">Enable JavaScript to view the archived figures and change the language.</p></noscript>
+    <noscript><p class="shell">The Apophis encounter chart and lab log are available below. Enable JavaScript to switch asteroids, use the interactive figures and change the language.</p></noscript>
     <section class="shell section" id="encounters">
       <p class="eyebrow" data-text="archive">Archived trajectories</p>
       <div class="section-head">
         <h2 data-text="encountersTitle">Two nominal orbits</h2>
-        <p data-text="encountersIntro"></p>
+        <p data-text="encountersIntro">Choose an asteroid to inspect the local minima of geocentric distance. Each orbit starts from a specified JPL Small-Body Database solution. It represents one trajectory through the orbit uncertainty.</p>
       </div>
-      <div class="object-switch" role="group" data-label="objectLabel">
-        <button type="button" data-body="eros" aria-pressed="false" data-text="eros"></button>
-        <button type="button" data-body="apophis" aria-pressed="true" data-text="apophis"></button>
+      <div class="object-switch" role="group" data-label="objectLabel" aria-label="Select an asteroid">
+        <button type="button" data-body="eros" aria-pressed="false" data-text="eros" disabled>433 Eros</button>
+        <button type="button" data-body="apophis" aria-pressed="true" data-text="apophis" disabled>99942 Apophis</button>
       </div>
       <div class="encounter-panel" id="object-panel" aria-live="polite">
-        <div id="object-note"></div>
+        <div id="object-note">
+          <h3>99942 Apophis</h3>
+          <p>Solution 220. The 2029 Earth flyby is followed through the March 2036 return. This nominal calculation uses the DE441 mission force profile.</p>
+        </div>
         <figure class="plot">
-          <div class="figure-title" data-text="minimaTitle"></div>
-          <svg id="minima" viewBox="0 0 640 300" role="img"></svg>
-          <figcaption data-text="minimaCaption"></figcaption>
-          <p class="caption"><a id="minima-source"></a></p>
-          <details><summary data-text="table"></summary><div id="minima-table"></div></details>
+          <div class="figure-title" data-text="minimaTitle">Geocentric distance at each local minimum</div>
+          <svg id="minima" viewBox="0 0 640 280" role="img" aria-label="Geocentric distance at each local minimum · 99942 Apophis">
+            <!-- Default Apophis plot from measurements.js. app.js redraws it for the selected language and asteroid. -->
+            <text x="4" y="23">Distance (km, log scale)</text>
+            <line x1="77" y1="240" x2="622" y2="240" class="axis"/>
+            <line x1="77" y1="45" x2="77" y2="240" class="axis"/>
+            <line x1="77" y1="240" x2="622" y2="240" class="grid"/>
+            <text x="65" y="237" text-anchor="end">10⁴</text>
+            <line x1="77" y1="197.792" x2="622" y2="197.792" class="grid"/>
+            <text x="65" y="194.792" text-anchor="end">10⁵</text>
+            <line x1="77" y1="155.584" x2="622" y2="155.584" class="grid"/>
+            <text x="65" y="152.584" text-anchor="end">10⁶</text>
+            <line x1="77" y1="113.377" x2="622" y2="113.377" class="grid"/>
+            <text x="65" y="110.377" text-anchor="end">10⁷</text>
+            <line x1="77" y1="71.169" x2="622" y2="71.169" class="grid"/>
+            <text x="65" y="68.169" text-anchor="end">10⁸</text>
+            <text x="77.77" y="266" text-anchor="middle">2021</text>
+            <text x="219.241" y="266" text-anchor="middle">2025</text>
+            <text x="360.713" y="266" text-anchor="middle">2029</text>
+            <text x="502.184" y="266" text-anchor="middle">2033</text>
+            <text x="608.215" y="266" text-anchor="middle">2036</text>
+            <circle cx="83.972" cy="103.81" r="4.5" class="dot"><title>Mar 6, 2021 · 16,852,407.603791 km</title></circle>
+            <circle cx="121.575" cy="75.478" r="4.5" class="dot"><title>Mar 29, 2022 · 79,052,754.140009 km</title></circle>
+            <circle cx="154.352" cy="61.377" r="4.5" class="dot"><title>Mar 2, 2023 · 170,602,139.747431 km</title></circle>
+            <circle cx="187.752" cy="55.398" r="4.5" class="dot"><title>Feb 10, 2024 · 236,404,094.21406 km</title></circle>
+            <circle cx="224.07" cy="53.75" r="4.5" class="dot"><title>Feb 19, 2025 · 258,632,970.637093 km</title></circle>
+            <circle cx="259.478" cy="56.737" r="4.5" class="dot"><title>Feb 20, 2026 · 219,748,262.663484 km</title></circle>
+            <circle cx="292.494" cy="64.647" r="4.5" class="dot"><title>Jan 27, 2027 · 142,731,138.088728 km</title></circle>
+            <circle cx="325.04" cy="86.25" r="4.5" class="dot"><title>Dec 29, 2027 · 43,923,794.42049 km</title></circle>
+            <circle cx="349.981" cy="88.722" r="4.5" class="dot"><title>Sep 12, 2028 · 38,381,693.858833 km</title></circle>
+            <circle cx="370.678" cy="215.523" r="6.5" class="featured"><title>Apr 13, 2029 · 38,011.453532 km</title></circle>
+            <circle cx="392.658" cy="85.858" r="4.5" class="dot"><title>Nov 26, 2029 · 44,873,499.380543 km</title></circle>
+            <circle cx="423.177" cy="75.494" r="4.5" class="dot"><title>Oct 8, 2030 · 78,982,370.96825 km</title></circle>
+            <circle cx="462.418" cy="58.045" r="4.5" class="dot"><title>Nov 17, 2031 · 204,607,721.488219 km</title></circle>
+            <circle cx="500.875" cy="52.663" r="4.5" class="dot"><title>Dec 18, 2032 · 274,436,901.497399 km</title></circle>
+            <circle cx="538.496" cy="53.275" r="4.5" class="dot"><title>Jan 10, 2034 · 265,430,326.698503 km</title></circle>
+            <circle cx="577.21" cy="60.334" r="4.5" class="dot"><title>Feb 14, 2035 · 180,594,757.393313 km</title></circle>
+            <circle cx="616.577" cy="85.27" r="6.5" class="featured"><title>Mar 27, 2036 · 46,335,958.9976 km</title></circle>
+          </svg>
+          <figcaption data-text="minimaCaption">One point per minimum. Both the date and distance come from the archived nominal propagation. Outlined points mark the encounters compared against an external ephemeris. Distance uses a logarithmic scale.</figcaption>
+          <p class="caption"><a id="minima-source" href="data/everhart27_isolation_apophis.json">Apophis locator comparison (JSON)</a></p>
+          <details>
+            <summary data-text="table">Show exact plotted values</summary>
+            <div id="minima-table">
+              <table aria-label="Geocentric distance at each local minimum">
+                <thead><tr><th scope="col">Date (TDB)</th><th scope="col">Distance (km)</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Mar 6, 2021</th><td>16,852,407.603791</td></tr>
+                  <tr><th scope="row">Mar 29, 2022</th><td>79,052,754.140009</td></tr>
+                  <tr><th scope="row">Mar 2, 2023</th><td>170,602,139.747431</td></tr>
+                  <tr><th scope="row">Feb 10, 2024</th><td>236,404,094.21406</td></tr>
+                  <tr><th scope="row">Feb 19, 2025</th><td>258,632,970.637093</td></tr>
+                  <tr><th scope="row">Feb 20, 2026</th><td>219,748,262.663484</td></tr>
+                  <tr><th scope="row">Jan 27, 2027</th><td>142,731,138.088728</td></tr>
+                  <tr><th scope="row">Dec 29, 2027</th><td>43,923,794.42049</td></tr>
+                  <tr><th scope="row">Sep 12, 2028</th><td>38,381,693.858833</td></tr>
+                  <tr><th scope="row">Apr 13, 2029</th><td>38,011.453532</td></tr>
+                  <tr><th scope="row">Nov 26, 2029</th><td>44,873,499.380543</td></tr>
+                  <tr><th scope="row">Oct 8, 2030</th><td>78,982,370.96825</td></tr>
+                  <tr><th scope="row">Nov 17, 2031</th><td>204,607,721.488219</td></tr>
+                  <tr><th scope="row">Dec 18, 2032</th><td>274,436,901.497399</td></tr>
+                  <tr><th scope="row">Jan 10, 2034</th><td>265,430,326.698503</td></tr>
+                  <tr><th scope="row">Feb 14, 2035</th><td>180,594,757.393313</td></tr>
+                  <tr><th scope="row">Mar 27, 2036</th><td>46,335,958.9976</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </figure>
       </div>
     </section>
@@ -194,19 +263,23 @@
         <figure class="plot clock-figure" aria-labelledby="apophis-figure-title">
           <div class="clock-figure-head">
             <div>
-              <h3 id="apophis-figure-title" data-apophis-text="figure"></h3>
-              <p data-apophis-text="figureText"></p>
+              <h3 id="apophis-figure-title" data-apophis-text="figure">How the positions diverged</h3>
+              <p data-apophis-text="figureText">Distance between the calculated Apophis positions at a common TDB epoch, on a logarithmic vertical scale.</p>
             </div>
-            <div class="object-switch" role="group" data-apophis-label="window">
+            <div class="object-switch" role="group" aria-label="Plot time span" data-apophis-label="window">
               <button type="button" id="apophis-all" aria-pressed="true" disabled>2021–2036</button>
-              <button type="button" id="apophis-zoom" data-apophis-text="zoom" aria-pressed="false" disabled></button>
+              <button type="button" id="apophis-zoom" data-apophis-text="zoom" aria-pressed="false" disabled>Within ±30 days</button>
             </div>
           </div>
+          <img id="apophis-static-plot" src="apophis-clock-trace.svg" width="520" height="270"
+            alt="Archived Apophis position separation from 2021 to 2036 in km, on a logarithmic scale. The dashed line marks the April 2029 Earth flyby.">
           <svg id="apophis-plot" role="img" aria-labelledby="apophis-figure-title" aria-describedby="apophis-figure-status" hidden></svg>
-          <label for="apophis-epoch" data-apophis-text="epoch"></label>
-          <input type="range" id="apophis-epoch" min="0" max="0" step="1" value="0" disabled>
-          <output id="apophis-readout" for="apophis-epoch"></output>
-          <figcaption id="apophis-figure-status" role="status"></figcaption>
+          <div id="apophis-controls" hidden>
+            <label for="apophis-epoch" data-apophis-text="epoch">Select a recorded epoch</label>
+            <input type="range" id="apophis-epoch" min="0" max="0" step="1" value="0" disabled>
+            <output id="apophis-readout" for="apophis-epoch"></output>
+          </div>
+          <figcaption id="apophis-figure-status" role="status">The markers show archived states with positive separation. The initial separation is zero and has no point on the logarithmic axis.</figcaption>
         </figure>
         <div class="clock-results">
           <section class="plot">
@@ -224,8 +297,8 @@
             <p data-apophis-value="prsText"></p>
             <p data-apophis-text="cadText"></p>
             <p class="caption">
-              <a href="data/apophis-clock-trace.json" data-apophis-text="traceSource"></a> ·
-              <a href="data/ias15_modes_strict_result.json" data-apophis-text="modeSource"></a>
+              <a href="data/apophis-clock-trace.json" data-apophis-text="traceSource">Archived trace and floor controls (JSON)</a> ·
+              <a href="data/ias15_modes_strict_result.json" data-apophis-text="modeSource">IAS15 controller comparison (JSON)</a>
             </p>
           </section>
         </div>
@@ -272,8 +345,193 @@
       <div class="gpu" id="gpu" hidden></div>
     </section>
     <section class="section shell" id="versions" aria-labelledby="lab-log-title">
-      <h2 id="lab-log-title">Lab log</h2>
-      <div id="lab-log-content"></div>
+      <h2 id="lab-log-title">
+        <span lang="en" data-lab-log-lang>Lab log</span>
+        <span lang="ru" data-lab-log-lang hidden>Журнал лаборатории</span>
+        <span lang="de" data-lab-log-lang hidden>Laborjournal</span>
+      </h2>
+      <p class="caption">
+        <span lang="en" data-lab-log-lang>Most recent work first.</span>
+        <span lang="ru" data-lab-log-lang hidden>Сначала новые записи.</span>
+        <span lang="de" data-lab-log-lang hidden>Neueste Arbeiten zuerst.</span>
+      </p>
+      <ol class="lab-log-list" role="list">
+        <li>
+          <article>
+            <p class="caption">
+              <time datetime="2026-12-04">
+                <span lang="en" data-lab-log-lang>4 December 2026</span>
+                <span lang="ru" data-lab-log-lang hidden>4 декабря 2026</span>
+                <span lang="de" data-lab-log-lang hidden>4. Dezember 2026</span>
+              </time>
+            </p>
+            <h3>
+              <span lang="en" data-lab-log-lang>Traced the IAS15 clock error</span>
+              <span lang="ru" data-lab-log-lang hidden>Проследили ошибку часов IAS15</span>
+              <span lang="de" data-lab-log-lang hidden>Den IAS15-Uhrfehler nachverfolgt</span>
+            </h3>
+            <p>
+              <span lang="en" data-lab-log-lang>Added an interactive plot of the archived divergence from January 2021 to March 2036 and a close-up of the 2029 flyby. Two small changes to the step floor reduced the difference between the calculated 2036 minima from 5,571 km to below 1 km. The cause of the separate discrepancy between the JPL mission ephemeris and CAD is still open.</span>
+              <span lang="ru" data-lab-log-lang hidden>Добавили интерактивный график архивного расхождения с января 2021 по март 2036 года и увеличенный фрагмент вокруг пролёта 2029 года. Два малых изменения нижней границы шага сократили разность расчётных минимумов 2036 года с 5 571 км до менее чем 1 км. Причина отдельного расхождения миссионной эфемериды JPL с каталогом CAD остаётся открытой.</span>
+              <span lang="de" data-lab-log-lang hidden>Ein interaktives Diagramm zeigt die archivierte Abweichung von Januar 2021 bis März 2036 sowie eine Detailansicht des Vorbeiflugs 2029. Zwei kleine Änderungen der Mindestschrittweite verringerten die Differenz der berechneten Minima für 2036 von 5.571 km auf unter 1 km. Die Ursache der gesonderten Abweichung zwischen JPL-Missionsephemeride und CAD ist weiterhin offen.</span>
+            </p>
+            <p class="caption lab-log-sources">
+              <a href="#apophis-clock">
+                <span lang="en" data-lab-log-lang>Interactive experiment</span>
+                <span lang="ru" data-lab-log-lang hidden>Интерактивный опыт</span>
+                <span lang="de" data-lab-log-lang hidden>Interaktives Experiment</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="data/apophis-clock-trace.json">
+                <span lang="en" data-lab-log-lang>Trace and controls</span>
+                <span lang="ru" data-lab-log-lang hidden>Траектории и контрольные прогоны</span>
+                <span lang="de" data-lab-log-lang hidden>Zeitreihe und Kontrollläufe</span>
+              </a>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <p class="caption">
+              <time datetime="2026-12-04">
+                <span lang="en" data-lab-log-lang>4 December 2026</span>
+                <span lang="ru" data-lab-log-lang hidden>4 декабря 2026</span>
+                <span lang="de" data-lab-log-lang hidden>4. Dezember 2026</span>
+              </time>
+            </p>
+            <h3>
+              <span lang="en" data-lab-log-lang>Published the reproduction package and site</span>
+              <span lang="ru" data-lab-log-lang hidden>Опубликовали пакет воспроизведения и сайт</span>
+              <span lang="de" data-lab-log-lang hidden>Das Reproduktionspaket und die Website veröffentlicht</span>
+            </h3>
+            <p>
+              <span lang="en" data-lab-log-lang>Released the CPU experiments as a Python command-line package and presented the archived results in English, Russian and German. The package checks digests of the published inputs and results and reconstructs the ephemeris subsets used for new integrations.</span>
+              <span lang="ru" data-lab-log-lang hidden>Выпустили CPU-эксперименты в виде консольного пакета Python и представили архивные результаты на английском, русском и немецком. Пакет сверяет контрольные суммы опубликованных входов и результатов и восстанавливает фрагменты эфемерид для новых интеграций.</span>
+              <span lang="de" data-lab-log-lang hidden>Die CPU-Experimente erschienen als Python-Paket mit Kommandozeile, die archivierten Ergebnisse auf Englisch, Russisch und Deutsch. Das Paket prüft die Prüfsummen der veröffentlichten Eingabe- und Ergebnisdateien und rekonstruiert die Ephemeridenausschnitte für neue Integrationen.</span>
+            </p>
+            <p class="caption lab-log-sources">
+              <a href="https://github.com/DerAndr/orbit-encounter-lab#readme">
+                <span lang="en" data-lab-log-lang>Package and commands</span>
+                <span lang="ru" data-lab-log-lang hidden>Пакет и команды</span>
+                <span lang="de" data-lab-log-lang hidden>Paket und Befehle</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="data/CPU-PROVENANCE.md">
+                <span lang="en" data-lab-log-lang>CPU data provenance</span>
+                <span lang="ru" data-lab-log-lang hidden>Происхождение данных CPU-опытов</span>
+                <span lang="de" data-lab-log-lang hidden>Herkunft der CPU-Daten</span>
+              </a>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>
+              <span lang="en" data-lab-log-lang>Replayed the historical sample on CPU and GPU</span>
+              <span lang="ru" data-lab-log-lang hidden>Повторили историческую выборку на CPU и GPU</span>
+              <span lang="de" data-lab-log-lang hidden>Die historische Stichprobe auf CPU und GPU wiederholt</span>
+            </h3>
+            <p>
+              <span lang="en" data-lab-log-lang>Ran the same 1,536 Apophis clones through OpenMP and CUDA on a common time grid. Warm GPU batches were about 5.5–6.4 times as fast on the archived workstation. Regenerating the proposal from its recorded seed reproduced all clone coordinates. The benchmark uses a historical orbit solution from 2009.</span>
+              <span lang="ru" data-lab-log-lang hidden>Рассчитали одни и те же 1 536 клонов Апофиса с OpenMP и CUDA на общей сетке времени. После прогрева серии GPU на архивной рабочей станции выполнялись примерно в 5,5–6,4 раза быстрее. Генерация предложения с сохранённым зерном воспроизвела все координаты клонов. В опыте использовано историческое орбитальное решение 2009 года.</span>
+              <span lang="de" data-lab-log-lang hidden>Dieselben 1.536 Apophis-Klone wurden mit OpenMP und CUDA auf einem gemeinsamen Zeitgitter berechnet. Nach dem Aufwärmen liefen die GPU-Batches auf dem verwendeten Rechner etwa 5,5- bis 6,4-mal so schnell. Der gespeicherte Zufallsstartwert reproduzierte sämtliche Klonkoordinaten. Grundlage war eine historische Bahnlösung aus dem Jahr 2009.</span>
+            </p>
+            <p class="caption lab-log-sources">
+              <a href="data/gpu-benchmark.json">
+                <span lang="en" data-lab-log-lang>Timing and paired outcomes</span>
+                <span lang="ru" data-lab-log-lang hidden>Время и парные исходы</span>
+                <span lang="de" data-lab-log-lang hidden>Laufzeiten und paarweise Ergebnisse</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/DerAndr/orbit-encounter-lab/tree/main/hardware">
+                <span lang="en" data-lab-log-lang>Benchmark setup</span>
+                <span lang="ru" data-lab-log-lang hidden>Постановка измерений</span>
+                <span lang="de" data-lab-log-lang hidden>Versuchsaufbau</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/DerAndr/orbit-encounter-lab/blob/main/hardware/reproduce_proposal.py">
+                <span lang="en" data-lab-log-lang>Seed replay</span>
+                <span lang="ru" data-lab-log-lang hidden>Повтор генерации выборки</span>
+                <span lang="de" data-lab-log-lang hidden>Reproduktion der Stichprobe</span>
+              </a>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>
+              <span lang="en" data-lab-log-lang>Tested adaptive Everhart steps and post-flyby windows</span>
+              <span lang="ru" data-lab-log-lang hidden>Проверили адаптивный шаг Эверхарта и окна после пролёта</span>
+              <span lang="de" data-lab-log-lang hidden>Adaptive Everhart-Schritte und Zeitfenster nach dem Vorbeiflug geprüft</span>
+            </h3>
+            <p>
+              <span lang="en" data-lab-log-lang>Compared step schedules after the 2029 flyby and added an adaptive run that checks a full step against two half steps throughout the arc. It accepted 1,148 steps. Its 2036 minimum was about 0.372 km farther from Earth’s centre than the mission SPK minimum.</span>
+              <span lang="ru" data-lab-log-lang hidden>Сравнили расписания шагов после пролёта 2029 года и добавили адаптивный прогон со сравнением полного шага с двумя половинными на всей дуге. Прогон принял 1 148 шагов. Минимум 2036 года оказался примерно на 0,372 км дальше от центра Земли, чем минимум миссионного SPK.</span>
+              <span lang="de" data-lab-log-lang hidden>Nach dem Vorbeiflug 2029 wurden verschiedene Schrittfolgen verglichen. Ein adaptiver Lauf verglich über den gesamten Bahnbogen einen vollen Schritt mit zwei halben Schritten und akzeptierte 1.148 Schritte. Sein Minimum für 2036 lag etwa 0,372 km weiter vom Erdmittelpunkt entfernt als das Minimum der SPK-Missionsephemeride.</span>
+            </p>
+            <p class="caption lab-log-sources">
+              <a href="data/everhart27_adaptive_apophis.json">
+                <span lang="en" data-lab-log-lang>Adaptive run</span>
+                <span lang="ru" data-lab-log-lang hidden>Адаптивный прогон</span>
+                <span lang="de" data-lab-log-lang hidden>Adaptiver Lauf</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="data/everhart27_postflyby.json">
+                <span lang="en" data-lab-log-lang>Post-flyby runs</span>
+                <span lang="ru" data-lab-log-lang hidden>Прогоны после пролёта</span>
+                <span lang="de" data-lab-log-lang hidden>Läufe nach dem Vorbeiflug</span>
+              </a>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>
+              <span lang="en" data-lab-log-lang>Added local clocks and compared two event locators</span>
+              <span lang="ru" data-lab-log-lang hidden>Добавили локальные часы и сравнили два поиска событий</span>
+              <span lang="de" data-lab-log-lang hidden>Lokale Uhren eingeführt und zwei Ereignissuchen verglichen</span>
+            </h3>
+            <p>
+              <span lang="en" data-lab-log-lang>Tested local time origins in the Everhart reconstruction, then compared root isolation with an eight-subinterval scan on the same accepted steps. The two locators matched five minima for Eros and 17 for Apophis. Isolation used fewer direct Earth ephemeris queries on the Apophis run and took longer than the scan.</span>
+              <span lang="ru" data-lab-log-lang hidden>Проверили локальные начала отсчёта в реконструкции Эверхарта, затем на одних и тех же принятых шагах сравнили изоляцию корней с просмотром восьми подынтервалов. Оба способа нашли пять совпавших минимумов у Эроса и 17 у Апофиса. В опыте с Апофисом изоляция потребовала меньше прямых запросов эфемериды Земли и заняла больше времени, чем просмотр.</span>
+              <span lang="de" data-lab-log-lang hidden>Die Everhart-Rekonstruktion erhielt lokale Zeitursprünge. Auf denselben akzeptierten Schritten wurden anschließend Nullstellenisolation und Suche in acht Teilintervallen verglichen. Beide Verfahren fanden fünf übereinstimmende Minima für Eros und 17 für Apophis. Beim Apophis-Lauf benötigte die Isolation weniger direkte Abfragen der Erdephemeride und dauerte länger als die Intervallsuche.</span>
+            </p>
+            <p class="caption lab-log-sources">
+              <a href="data/everhart27_clock_benchmark.json">
+                <span lang="en" data-lab-log-lang>Local clocks</span>
+                <span lang="ru" data-lab-log-lang hidden>Локальные часы</span>
+                <span lang="de" data-lab-log-lang hidden>Lokale Uhren</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="data/everhart27_isolation_eros.json">
+                <span lang="en" data-lab-log-lang>Eros locator run</span>
+                <span lang="ru" data-lab-log-lang hidden>Поиск минимумов Эроса</span>
+                <span lang="de" data-lab-log-lang hidden>Ereignissuche für Eros</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="data/everhart27_isolation_apophis.json">
+                <span lang="en" data-lab-log-lang>Apophis locator run</span>
+                <span lang="ru" data-lab-log-lang hidden>Поиск минимумов Апофиса</span>
+                <span lang="de" data-lab-log-lang hidden>Ereignissuche für Apophis</span>
+              </a>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h3>
+              <span lang="en" data-lab-log-lang>2015 · Dissertation groundwork</span>
+              <span lang="ru" data-lab-log-lang hidden>2015 · Основа в диссертации</span>
+              <span lang="de" data-lab-log-lang hidden>2015 · Grundlagen der Dissertation</span>
+            </h3>
+            <p>
+              <span lang="en" data-lab-log-lang>The dissertation studied planetary encounters, virtual asteroids with correlated orbital elements and the Yarkovsky effect. Its comparison of fixed and variable Everhart steps provided the starting point for the later reconstruction.</span>
+              <span lang="ru" data-lab-log-lang hidden>В диссертации изучались сближения с планетами, виртуальные астероиды с коррелированными элементами и эффект Ярковского. Сравнение постоянного и переменного шага Эверхарта стало отправной точкой для последующей реконструкции.</span>
+              <span lang="de" data-lab-log-lang hidden>Die Dissertation untersuchte Planetenbegegnungen, virtuelle Asteroiden mit korrelierten Bahnelementen und den Jarkowski-Effekt. Ihr Vergleich fester und variabler Everhart-Schritte bildete den Ausgangspunkt der späteren Rekonstruktion.</span>
+            </p>
+          </article>
+        </li>
+      </ol>
     </section>
     <footer id="sources">
       <div class="shell foot">
@@ -289,5 +547,21 @@
       </div>
     </footer>
   </main>
+  <script>
+    // The static lab log remains readable independently of the experiment scripts.
+    (() => {
+      const language = document.getElementById("lang");
+      const labels = document.querySelectorAll("[data-lab-log-lang]");
+
+      function showLabLog(languageCode) {
+        for (const label of labels) label.hidden = label.lang !== languageCode;
+      }
+
+      const requested = new URLSearchParams(location.search).get("lang");
+      language.value = requested === "ru" || requested === "de" ? requested : "en";
+      showLabLog(language.value);
+      language.addEventListener("change", () => showLabLog(language.value));
+    })();
+  </script>
 </body>
 </html>
