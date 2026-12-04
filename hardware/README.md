@@ -23,6 +23,14 @@ The benchmark fails if the CUDA path fails. For a quicker reproduction, use `--s
 
 Use python hardware/verify_archive.py from the repository root to recalculate class counts, weighted sampling errors, paired differences and warm timing ratios from the archived evidence. This offline consistency check uses only the Python standard library and runs without a GPU.
 
+## Recreate the importance sample
+
+Run `python hardware/reproduce_proposal.py` from the repository root with NumPy 2.4.6. The script embeds the first fitted branch from each of three archived pilot snapshots (solar, full force, and full force with a nongravitational term). These branch parameters were used to construct the proposal independently of the replay's force model. The fourth center is the coefficient-wise midpoint of the solar and full-force fits, with conditional width 0.00009. The source constants are transcribed in the script.
+
+In standardized coordinates, write a clone as `z = (x, y)`, with first coordinate `x` and remaining five coordinates `y`. Every component draws `y` from the same five-dimensional standard normal. The original component draws `x` from the standard normal density `φ`. Branch `j` instead draws it from the normal density `φⱼ(x | y)` with width `σⱼ` and center given by the branch's quadratic polynomial in `y`. The polynomial basis contains an intercept, five linear terms, and fifteen pairwise products including squares. The conditional proposal is `q(x | y) = 0.10 φ(x) + 0.225 Σⱼ φⱼ(x | y)`, so the importance weight is `φ(x) / q(x | y)`. The original component gives the proposal full support and bounds the weight by 10.
+
+The script uses seed 39061721 and verifies all 1,536 stored coordinates and weights without rewriting the archive. With NumPy 2.4.6, the maximum absolute coordinate difference was zero and the maximum absolute weight difference was 1.08 × 10⁻¹⁹.
+
 ## Numerical method
 
 Both targets compile the same C++ orbit step and encounter routine. A clone is a massless test particle. The acceleration uses ten moving masses from DE440s and the first-order solar post-Newtonian term. Earth and Moon are separate, and Earth uses the uniform-sphere continuation below the event radius. Positions and velocities are interpolated on a 0.25-day ephemeris table. The DOP853 eighth-order step runs on a prescribed common mesh. Scale 0.50 uses steps up to 1.5 days far from the encounter centers and at most 0.003 days within one day of those centers. Scale 0.25 halves both limits. The encounter finder uses an intra-step cubic interpolant. Both builds use compensated FP64 with CUDA fused multiply-add disabled and strict host floating-point settings. This fixed-grid experiment has a force model and step schedule specific to the replay. The lab's adaptive CPU integrations are separate experiments.

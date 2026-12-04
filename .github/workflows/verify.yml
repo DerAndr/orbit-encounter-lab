@@ -19,3 +19,5 @@ jobs:
         run: python -m orbit_encounter_lab verify --archives docs/data
       - name: Recompute CPU and GPU statistics from the recorded clone distances
         run: python hardware/verify_archive.py
+      - name: Recreate the historical importance sample from its seed
+        run: python hardware/reproduce_proposal.py
