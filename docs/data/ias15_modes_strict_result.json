@@ -1,0 +1,1132 @@
+{
+  "description": "Apophis nominal orbit with a common initial state. Compare global and PRS23 at epsilon 1e-12 with a 0.0001-day step floor, two time origins and two output schedules.",
+  "versions": {
+    "ASSIST": "1.2.3",
+    "REBOUND": "4.5.0"
+  },
+  "timing": "Serial propagations; propagation_seconds is median wall time including observational heartbeat, excluding setup and offline extraction. Exact endpoint protocol forces every requested sample onto a timestep boundary.",
+  "sources": {
+    "modern_pha_inputs/apophis_sbdb.json": "1ad84ebdba7504bd32044e1221de7f5b11f2df9bbf56ab3ce2e7d9e18f091770",
+    "eros_inputs/sbdb.json": "7f401b3e1a1878c11fc05113833e58491b5db55ae394211de457f6243ce1b0eb",
+    "eros_inputs/cad.json": "d240b37cf9d72af861912726a595a65c7ed1c8740a101ed460a2eb708e913614",
+    "apophis_eph_de441.bsp": "1e98d6f2d9b756e5d02aa12a22a5edc4511e54a49d236a7baedecdfe63d3c413",
+    "assist_reference_cache/sb441_2003_2037.bsp": "fdbeb67641fb43d4ceef84880fde5ecffa2ceaa16443399fa393bbdbee22b617",
+    "apophis_forces_gate.c": "d4c0dfdd2263c230e95dd6bca8566238cbc8646e830ae67c3dc7aaf52ad4c090",
+    "apophis_eph_cad_all.json": "f66a142a0dac195cb391e84947478a079dec09f0172f2650c47ce37076484d7b",
+    "modern_pha_inputs/apophis_cad.json": "2c818b028412e3c1159f80710f4003d76b774c985b57a7ed9ff9794454e72b49",
+    "apophis_eph_mission_result.json": "b526f8d6d932f619d5a78da503fb40bbe3733e41fa03fd1119fe2a206a409f07",
+    "eros_2012_result.json": "27ebe1279c8cc9b0499f85dde133fc0585bc9df96adc398c57b0abf35e7d4c94"
+  },
+  "objects": {
+    "Apophis": {
+      "orbit_id": "220",
+      "epoch": 2459215.5,
+      "barycentric_initial": [
+        -0.4165050169336539,
+        0.9124859996911805,
+        0.32927708026810043,
+        -0.015082363985842655,
+        -0.003718932687010469,
+        -0.0017639620535189148
+      ],
+      "a123": [
+        5e-13,
+        -2.901766637153165e-14,
+        0.0
+      ],
+      "dynamics": "DE441 + SB441-N16, 11-source EIH, Earth J2 gated at 1 au, pole of date, no solar J2",
+      "reference": "OSIRIS-APEX mission SPK minima"
+    }
+  },
+  "runs": [
+    {
+      "body": "Apophis",
+      "requested": "global",
+      "effective": "global",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2462240.5,
+      "sample": "dense",
+      "n_requested_times": 750,
+      "n_accepted": 68062,
+      "monitor": {
+        "last": 68062,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 0.0001,
+        "at_floor": 58236,
+        "below_floor": 0,
+        "first_floor_jd": 2462237.7433440806,
+        "last_floor_jd": 2462244.243226461
+      },
+      "propagation_seconds": 12.286760114000117,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.603792146,
+          "minus_CAD_km": -3.3192336559295654e-06,
+          "minus_published_JD_s": -0.07258919407876427,
+          "minus_binary64_CAD_center_s": -0.07260678430932457,
+          "minus_reference_km": 8.605420589447021e-07,
+          "minus_reference_s": 2.9126282307667672e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 9.596272879108803e-07
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.71158813,
+          "minus_CAD_km": 0.0003199279308319092,
+          "minus_published_JD_s": 0.014988465993853289,
+          "minus_binary64_CAD_center_s": 0.014976170871325212,
+          "minus_reference_km": -2.216547727584839e-06,
+          "minus_reference_s": 1.4225956921371657e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -9.13386416230566e-07
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.268454548,
+          "minus_CAD_km": 0.00023538991808891296,
+          "minus_published_JD_s": -0.002033055729678243,
+          "minus_binary64_CAD_center_s": -0.0020332965980559285,
+          "minus_reference_km": -2.2277235984802246e-06,
+          "minus_reference_s": -1.9054268713672093e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 3.5401705499819164e-08
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.420489535,
+          "minus_CAD_km": -0.004588469862937927,
+          "minus_published_JD_s": 0.00038801928160021274,
+          "minus_binary64_CAD_center_s": 0.00038726649839708775,
+          "minus_reference_km": 9.067356586456299e-06,
+          "minus_reference_s": 1.6437955694244234e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 7.601830048363685e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.85883314,
+          "minus_CAD_km": 0.0009007230401039124,
+          "minus_published_JD_s": -0.0044174630676469115,
+          "minus_binary64_CAD_center_s": -0.004407457997151306,
+          "minus_reference_km": -1.817941665649414e-06,
+          "minus_reference_s": 1.21797062842266e-06,
+          "coarsen_km": -7.450580596923828e-09,
+          "coarsen_s": -1.918788818024847e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.453534803724,
+          "minus_CAD_km": -0.005628147846437059,
+          "minus_published_JD_s": 0.0003032684174111266,
+          "minus_binary64_CAD_center_s": 0.0002895739800026793,
+          "minus_reference_km": 1.2788092135451734e-05,
+          "minus_reference_s": 2.0058492196899222e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.5363047487274538e-09
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.39851770927,
+          "minus_CAD_km": 0.014023220719536766,
+          "minus_published_JD_s": -0.000490647760225277,
+          "minus_binary64_CAD_center_s": -0.0004973046098956872,
+          "minus_reference_km": -3.192467556800693e-05,
+          "minus_reference_s": 3.812431211686648e-06,
+          "coarsen_km": 1.4551915228366852e-11,
+          "coarsen_s": 1.4189157552906007e-10
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873499.37988958,
+          "minus_CAD_km": 1.1915323734283447,
+          "minus_published_JD_s": -1.669638916092831,
+          "minus_binary64_CAD_center_s": -1.66963675612579,
+          "minus_reference_km": -0.0027399584650993347,
+          "minus_reference_s": 0.0037319299297531305,
+          "coarsen_km": 7.450580596923828e-09,
+          "coarsen_s": 4.2198577958840744e-05
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46335959.11468458,
+          "minus_CAD_km": -213.90388472378254,
+          "minus_published_JD_s": 5.528196468443257,
+          "minus_binary64_CAD_center_s": 5.528210207169301,
+          "minus_reference_km": 0.49029258638620377,
+          "minus_reference_s": -0.012715772386540536,
+          "coarsen_km": -7.450580596923828e-09,
+          "coarsen_s": 0.00013278518162262998
+        }
+      ],
+      "timing_samples_seconds": [
+        12.894092310999895,
+        11.560868130000017,
+        12.286760114000117
+      ]
+    },
+    {
+      "body": "Apophis",
+      "requested": "prs23",
+      "effective": "prs23",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2462240.5,
+      "sample": "dense",
+      "n_requested_times": 750,
+      "n_accepted": 1793,
+      "monitor": {
+        "last": 1793,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 0.001,
+        "at_floor": 0,
+        "below_floor": 0,
+        "first_floor_jd": null,
+        "last_floor_jd": null
+      },
+      "propagation_seconds": 0.3631398889997399,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.603791405,
+          "minus_CAD_km": -4.060566425323486e-06,
+          "minus_published_JD_s": -0.07258393644566243,
+          "minus_binary64_CAD_center_s": -0.07260152667622273,
+          "minus_reference_km": 1.1920928955078125e-07,
+          "minus_reference_s": 8.170261332610118e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -3.849016826651397e-06
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.711576108,
+          "minus_CAD_km": 0.0003079064190387726,
+          "minus_published_JD_s": 0.014989022259245631,
+          "minus_binary64_CAD_center_s": 0.014976727136717554,
+          "minus_reference_km": -1.4238059520721436e-05,
+          "minus_reference_s": 1.9788610844794635e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -9.918203989350838e-07
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.26844398,
+          "minus_CAD_km": 0.00022482126951217651,
+          "minus_published_JD_s": -0.00203494118536661,
+          "minus_binary64_CAD_center_s": -0.0020351820537442954,
+          "minus_reference_km": -1.2796372175216675e-05,
+          "minus_reference_s": -2.075998375503617e-06,
+          "coarsen_km": -3.725290298461914e-09,
+          "coarsen_s": 8.271882209797202e-08
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.420495644,
+          "minus_CAD_km": -0.00458236038684845,
+          "minus_published_JD_s": 0.00038817726053729244,
+          "minus_binary64_CAD_center_s": 0.00038742447733416745,
+          "minus_reference_km": 1.5176832675933838e-05,
+          "minus_reference_s": 3.223584940221483e-07,
+          "coarsen_km": 1.4901161193847656e-08,
+          "coarsen_s": 8.280726978085202e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.85883226,
+          "minus_CAD_km": 0.0008998438715934753,
+          "minus_published_JD_s": -0.004416935590829646,
+          "minus_binary64_CAD_center_s": -0.0044069305203340405,
+          "minus_reference_km": -2.6971101760864258e-06,
+          "minus_reference_s": 1.745447445688185e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -1.3437905453661525e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.45353677501,
+          "minus_CAD_km": -0.005626176563964691,
+          "minus_published_JD_s": 0.0003032871680144464,
+          "minus_binary64_CAD_center_s": 0.0002895927306059991,
+          "minus_reference_km": 1.4759374607820064e-05,
+          "minus_reference_s": 2.1933552528879225e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.5449519321741705e-09
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.39851271594,
+          "minus_CAD_km": 0.01401822738989722,
+          "minus_published_JD_s": -0.0004900727337810257,
+          "minus_binary64_CAD_center_s": -0.0004967295834514358,
+          "minus_reference_km": -3.6918005207553506e-05,
+          "minus_reference_s": 4.387457655938005e-06,
+          "coarsen_km": 1.4551915228366852e-11,
+          "coarsen_s": 1.4227714449296935e-10
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873499.37947124,
+          "minus_CAD_km": 1.1911140382289886,
+          "minus_published_JD_s": -1.6690177681442941,
+          "minus_binary64_CAD_center_s": -1.6690156081772531,
+          "minus_reference_km": -0.003158293664455414,
+          "minus_reference_s": 0.00435307787829009,
+          "coarsen_km": -7.450580596923828e-09,
+          "coarsen_s": 2.166232468914231e-05
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46335959.189831644,
+          "minus_CAD_km": -213.82873766124249,
+          "minus_published_JD_s": 5.526304288747574,
+          "minus_binary64_CAD_center_s": 5.526318027473618,
+          "minus_reference_km": 0.5654396489262581,
+          "minus_reference_s": -0.014607952082223541,
+          "coarsen_km": 0.0,
+          "coarsen_s": 0.00010353261608653241
+        }
+      ],
+      "timing_samples_seconds": [
+        0.3572319869999774,
+        0.3835342940001283,
+        0.3631398889997399
+      ]
+    },
+    {
+      "body": "Apophis",
+      "requested": "global",
+      "effective": "global",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2451545.0,
+      "sample": "dense",
+      "n_requested_times": 750,
+      "n_accepted": 235379,
+      "monitor": {
+        "last": 235379,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 0.0001,
+        "at_floor": 218451,
+        "below_floor": 0,
+        "first_floor_jd": 2462231.5699417447,
+        "last_floor_jd": 2462255.421085968
+      },
+      "propagation_seconds": 30.64951268799996,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.60379137,
+          "minus_CAD_km": -4.0940940380096436e-06,
+          "minus_published_JD_s": -0.07258872183369232,
+          "minus_binary64_CAD_center_s": -0.07260631206425262,
+          "minus_reference_km": 8.568167686462402e-08,
+          "minus_reference_s": 3.384873302716973e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -5.397784304111974e-07
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.711555663,
+          "minus_CAD_km": 0.0002874620258808136,
+          "minus_published_JD_s": 0.014989710679937358,
+          "minus_binary64_CAD_center_s": 0.014977415557409281,
+          "minus_reference_km": -3.468245267868042e-05,
+          "minus_reference_s": 2.6672817762061346e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -9.165860808003218e-07
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.268430404,
+          "minus_CAD_km": 0.0002112463116645813,
+          "minus_published_JD_s": -0.0020372789225255004,
+          "minus_binary64_CAD_center_s": -0.002037519790903186,
+          "minus_reference_km": -2.637133002281189e-05,
+          "minus_reference_s": -4.413735534394229e-06,
+          "coarsen_km": 3.725290298461914e-09,
+          "coarsen_s": 1.565188471235393e-08
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.420540825,
+          "minus_CAD_km": -0.004537180066108704,
+          "minus_published_JD_s": 0.0003892821134510352,
+          "minus_binary64_CAD_center_s": 0.0003885293302479102,
+          "minus_reference_km": 6.035715341567993e-05,
+          "minus_reference_s": 1.427211407764909e-06,
+          "coarsen_km": -7.450580596923828e-09,
+          "coarsen_s": 3.1955876144567665e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.85882525,
+          "minus_CAD_km": 0.00089283287525177,
+          "minus_published_JD_s": -0.004412405491178463,
+          "minus_binary64_CAD_center_s": -0.004402400420682857,
+          "minus_reference_km": -9.708106517791748e-06,
+          "minus_reference_s": 6.275547096871309e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -1.8846741656631388e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.30686751501,
+          "minus_CAD_km": -0.15229543655732414,
+          "minus_published_JD_s": -0.0022900376201831323,
+          "minus_binary64_CAD_center_s": -0.0023037320575915797,
+          "minus_reference_km": -0.14665450061875163,
+          "minus_reference_s": -0.00259310545267229,
+          "coarsen_km": 0.0,
+          "coarsen_s": -4.109312020219094e-08
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.77374946824,
+          "minus_CAD_km": 0.38925497968739364,
+          "minus_published_JD_s": -0.04411245725386407,
+          "minus_binary64_CAD_center_s": -0.04411911410353448,
+          "minus_reference_km": 0.37519983429228887,
+          "minus_reference_s": -0.043617997062427104,
+          "coarsen_km": 0.0,
+          "coarsen_s": 2.0512683957946143e-06
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873529.84644496,
+          "minus_CAD_km": 31.658087752759457,
+          "minus_published_JD_s": -44.86742116056086,
+          "minus_binary64_CAD_center_s": -44.86741900059382,
+          "minus_reference_km": 30.463815420866013,
+          "minus_reference_s": -43.19405031453827,
+          "coarsen_km": 0.0,
+          "coarsen_s": -9.837987306582363e-05
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46330388.240527965,
+          "minus_CAD_km": -5784.778041340411,
+          "minus_published_JD_s": 147.91040451821627,
+          "minus_binary64_CAD_center_s": 147.9104182569423,
+          "minus_reference_km": -5570.383864030242,
+          "minus_reference_s": 142.36949227738646,
+          "coarsen_km": 0.0,
+          "coarsen_s": -8.031007641307042e-05
+        }
+      ],
+      "timing_samples_seconds": [
+        33.21699521499977,
+        25.480178369999976,
+        30.64951268799996
+      ]
+    },
+    {
+      "body": "Apophis",
+      "requested": "prs23",
+      "effective": "prs23",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2451545.0,
+      "sample": "dense",
+      "n_requested_times": 750,
+      "n_accepted": 1793,
+      "monitor": {
+        "last": 1793,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 0.001,
+        "at_floor": 0,
+        "below_floor": 0,
+        "first_floor_jd": null,
+        "last_floor_jd": null
+      },
+      "propagation_seconds": 0.2689187020000645,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.603791624,
+          "minus_CAD_km": -3.840774297714233e-06,
+          "minus_published_JD_s": -0.07259005778924632,
+          "minus_binary64_CAD_center_s": -0.07260764801980663,
+          "minus_reference_km": 3.390014171600342e-07,
+          "minus_reference_s": 2.0489177487148513e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 6.454246618964321e-07
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.711601414,
+          "minus_CAD_km": 0.00033321231603622437,
+          "minus_published_JD_s": 0.014987950469926806,
+          "minus_binary64_CAD_center_s": 0.014975655347398729,
+          "minus_reference_km": 1.1067837476730347e-05,
+          "minus_reference_s": 9.070717656538274e-07,
+          "coarsen_km": 3.725290298461914e-09,
+          "coarsen_s": -9.121950928503431e-07
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.26847861,
+          "minus_CAD_km": 0.00025945156812667847,
+          "minus_published_JD_s": -0.002028837277871255,
+          "minus_binary64_CAD_center_s": -0.0020290781462489406,
+          "minus_reference_km": 2.183392643928528e-05,
+          "minus_reference_s": 4.027909119851212e-06,
+          "coarsen_km": 7.450580596923828e-09,
+          "coarsen_s": 6.843610646017559e-08
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.42043314,
+          "minus_CAD_km": -0.004644863307476044,
+          "minus_published_JD_s": 0.0003866644127070361,
+          "minus_binary64_CAD_center_s": 0.0003859116295039111,
+          "minus_reference_km": -4.7326087951660156e-05,
+          "minus_reference_s": -1.1904893362342192e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 2.6474241309934997e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.85883954,
+          "minus_CAD_km": 0.0009071230888366699,
+          "minus_published_JD_s": -0.004421621438699318,
+          "minus_binary64_CAD_center_s": -0.0044116163682037125,
+          "minus_reference_km": 4.582107067108154e-06,
+          "minus_reference_s": -2.9404004239837883e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -1.3254917218073065e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.45352220373,
+          "minus_CAD_km": -0.005640747840516269,
+          "minus_published_JD_s": 0.0003029703125736873,
+          "minus_binary64_CAD_center_s": 0.00028927587516524005,
+          "minus_reference_km": 1.8809805624186993e-07,
+          "minus_reference_s": -9.751991547027761e-08,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.5393934959216649e-09
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.39854317569,
+          "minus_CAD_km": 0.014048687138711102,
+          "minus_published_JD_s": -0.0004937858301168113,
+          "minus_binary64_CAD_center_s": -0.0005004426797872214,
+          "minus_reference_km": -6.458256393671036e-06,
+          "minus_reference_s": 6.743613201523873e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.7563090066487208e-10
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873499.38208242,
+          "minus_CAD_km": 1.1937252134084702,
+          "minus_published_JD_s": -1.672820673282432,
+          "minus_binary64_CAD_center_s": -1.672818513315391,
+          "minus_reference_km": -0.0005471184849739075,
+          "minus_reference_s": 0.0005501727401522327,
+          "coarsen_km": 0.0,
+          "coarsen_s": 0.0001032297506335933
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46335958.71272893,
+          "minus_CAD_km": -214.30584037303925,
+          "minus_published_JD_s": 5.538466009677766,
+          "minus_binary64_CAD_center_s": 5.53847974840381,
+          "minus_reference_km": 0.08833693712949753,
+          "minus_reference_s": -0.002446231152031686,
+          "coarsen_km": 7.450580596923828e-09,
+          "coarsen_s": 0.0001304887659694387
+        }
+      ],
+      "timing_samples_seconds": [
+        0.25365230300030817,
+        0.2689187020000645,
+        0.28064480300008654
+      ]
+    },
+    {
+      "body": "Apophis",
+      "requested": "global",
+      "effective": "global",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2462240.5,
+      "sample": "exact",
+      "n_requested_times": 750,
+      "n_accepted": 72371,
+      "monitor": {
+        "last": 72371,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 6.759338556650007e-07,
+        "at_floor": 61119,
+        "below_floor": 162,
+        "first_floor_jd": 2462237.4311670843,
+        "last_floor_jd": 2462244.35830934
+      },
+      "propagation_seconds": 9.989579803999732,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.603792243,
+          "minus_CAD_km": -3.2223761081695557e-06,
+          "minus_published_JD_s": -0.07258444020473317,
+          "minus_binary64_CAD_center_s": -0.07260203043529348,
+          "minus_reference_km": 9.57399606704712e-07,
+          "minus_reference_s": 7.666502261860497e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -3.8507761404293905e-06
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.711576574,
+          "minus_CAD_km": 0.0003083720803260803,
+          "minus_published_JD_s": 0.014988907846326787,
+          "minus_binary64_CAD_center_s": 0.01497661272379871,
+          "minus_reference_km": -1.3772398233413696e-05,
+          "minus_reference_s": 1.8644481656355377e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -9.413805592169144e-07
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.268442128,
+          "minus_CAD_km": 0.00022296980023384094,
+          "minus_published_JD_s": -0.0020352529739789582,
+          "minus_binary64_CAD_center_s": -0.002035493842356644,
+          "minus_reference_km": -1.4647841453552246e-05,
+          "minus_reference_s": -2.3877869878520183e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 5.348568435283724e-08
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.42050361,
+          "minus_CAD_km": -0.004574395716190338,
+          "minus_published_JD_s": 0.00038837254101406525,
+          "minus_binary64_CAD_center_s": 0.00038761975781094026,
+          "minus_reference_km": 2.314150333404541e-05,
+          "minus_reference_s": 5.176389707949578e-07,
+          "coarsen_km": -7.450580596923828e-09,
+          "coarsen_s": 2.9778023841772576e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.85883092,
+          "minus_CAD_km": 0.000898502767086029,
+          "minus_published_JD_s": -0.004416036167735675,
+          "minus_binary64_CAD_center_s": -0.00440603109724007,
+          "minus_reference_km": -4.038214683532715e-06,
+          "minus_reference_s": 2.6448705396590194e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -1.9066120512944984e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.45354875569,
+          "minus_CAD_km": -0.005614195877569728,
+          "minus_published_JD_s": 0.0003034956899685998,
+          "minus_binary64_CAD_center_s": 0.00028980125256015255,
+          "minus_reference_km": 2.6740061002783477e-05,
+          "minus_reference_s": 4.2785747944221577e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.523479044090656e-09
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.39848316862,
+          "minus_CAD_km": 0.013988680075271986,
+          "minus_published_JD_s": -0.00048656417143178943,
+          "minus_binary64_CAD_center_s": -0.0004932210211021996,
+          "minus_reference_km": -6.646531983278692e-05,
+          "minus_reference_s": 7.896020005174241e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.384084982042344e-10
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873499.376933746,
+          "minus_CAD_km": 1.1885765418410301,
+          "minus_published_JD_s": -1.6655899816318993,
+          "minus_binary64_CAD_center_s": -1.6655878216648583,
+          "minus_reference_km": -0.00569579005241394,
+          "minus_reference_s": 0.007780864390684927,
+          "coarsen_km": -7.450580596923828e-09,
+          "coarsen_s": 8.854260159929517e-05
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46335959.64388279,
+          "minus_CAD_km": -213.37468651682138,
+          "minus_published_JD_s": 5.514617774858017,
+          "minus_binary64_CAD_center_s": 5.514631513584061,
+          "minus_reference_km": 1.0194907933473587,
+          "minus_reference_s": -0.026294465971780312,
+          "coarsen_km": -1.4901161193847656e-08,
+          "coarsen_s": 0.0001762638844979847
+        }
+      ],
+      "timing_samples_seconds": [
+        9.52668022600028,
+        9.989579803999732,
+        13.191144767999958
+      ]
+    },
+    {
+      "body": "Apophis",
+      "requested": "prs23",
+      "effective": "prs23",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2462240.5,
+      "sample": "exact",
+      "n_requested_times": 750,
+      "n_accepted": 2518,
+      "monitor": {
+        "last": 2518,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 0.000347222201526165,
+        "at_floor": 0,
+        "below_floor": 0,
+        "first_floor_jd": null,
+        "last_floor_jd": null
+      },
+      "propagation_seconds": 0.35838559300009365,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.603790395,
+          "minus_CAD_km": -5.070120096206665e-06,
+          "minus_published_JD_s": -0.07258930558962333,
+          "minus_binary64_CAD_center_s": -0.07260689582018363,
+          "minus_reference_km": -8.903443813323975e-07,
+          "minus_reference_s": 2.8011173717062965e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 6.47618402974115e-07
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.711590644,
+          "minus_CAD_km": 0.00032244250178337097,
+          "minus_published_JD_s": 0.014988263916241407,
+          "minus_binary64_CAD_center_s": 0.01497596879371333,
+          "minus_reference_km": 2.980232238769531e-07,
+          "minus_reference_s": 1.2205180802554727e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -8.332946785632317e-07
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.26845666,
+          "minus_CAD_km": 0.00023750215768814087,
+          "minus_published_JD_s": -0.0020326252512311966,
+          "minus_binary64_CAD_center_s": -0.002032866119608882,
+          "minus_reference_km": -1.1548399925231934e-07,
+          "minus_reference_s": 2.399357599096319e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 8.275000432274304e-09
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.4204876,
+          "minus_CAD_km": -0.0045904070138931274,
+          "minus_published_JD_s": 0.00038797588410614884,
+          "minus_binary64_CAD_center_s": 0.00038722310090302385,
+          "minus_reference_km": 7.1302056312561035e-06,
+          "minus_reference_s": 1.2098206287854737e-07,
+          "coarsen_km": -7.450580596923828e-09,
+          "coarsen_s": 7.971707647832539e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.85883353,
+          "minus_CAD_km": 0.0009011104702949524,
+          "minus_published_JD_s": -0.00441775195350006,
+          "minus_binary64_CAD_center_s": -0.004407746883004455,
+          "minus_reference_km": -1.430511474609375e-06,
+          "minus_reference_s": 9.290847752738141e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": -1.347009155926518e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.45352969691,
+          "minus_CAD_km": -0.005633254659187514,
+          "minus_published_JD_s": 0.0003031805118615834,
+          "minus_binary64_CAD_center_s": 0.00028948607445313613,
+          "minus_reference_km": 7.681279384996742e-06,
+          "minus_reference_s": 1.1267937242580338e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.5312042322556015e-09
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.39853028783,
+          "minus_CAD_km": 0.014035799278644845,
+          "minus_published_JD_s": -0.0004921421699331812,
+          "minus_binary64_CAD_center_s": -0.0004987990196035914,
+          "minus_reference_km": -1.9346116459928453e-05,
+          "minus_reference_s": 2.3180215037824385e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.5397634328586512e-10
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873499.3809735,
+          "minus_CAD_km": 1.1926162987947464,
+          "minus_published_JD_s": -1.6710707208655349,
+          "minus_binary64_CAD_center_s": -1.6710685608984939,
+          "minus_reference_km": -0.0016560330986976624,
+          "minus_reference_s": 0.0023001251570493597,
+          "coarsen_km": 0.0,
+          "coarsen_s": -1.8971110902432642e-05
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46335958.92091771,
+          "minus_CAD_km": -214.09765159338713,
+          "minus_published_JD_s": 5.533120970715664,
+          "minus_binary64_CAD_center_s": 5.533134709441708,
+          "minus_reference_km": 0.2965257167816162,
+          "minus_reference_s": -0.00779127011413383,
+          "coarsen_km": 0.0,
+          "coarsen_s": 0.0001453381809559673
+        }
+      ],
+      "timing_samples_seconds": [
+        0.4635589589997835,
+        0.3430678760000774,
+        0.35838559300009365
+      ]
+    },
+    {
+      "body": "Apophis",
+      "requested": "global",
+      "effective": "global",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2451545.0,
+      "sample": "exact",
+      "n_requested_times": 750,
+      "n_accepted": 228395,
+      "monitor": {
+        "last": 228395,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 6.806785677326843e-07,
+        "at_floor": 211244,
+        "below_floor": 162,
+        "first_floor_jd": 2462232.188581864,
+        "last_floor_jd": 2462254.951741321
+      },
+      "propagation_seconds": 24.256567106999682,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.60379117,
+          "minus_CAD_km": -4.295259714126587e-06,
+          "minus_published_JD_s": -0.07258865460274715,
+          "minus_binary64_CAD_center_s": -0.07260624483330745,
+          "minus_reference_km": -1.1548399925231934e-07,
+          "minus_reference_s": 3.4521042478891095e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -4.913565204572867e-07
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.711567447,
+          "minus_CAD_km": 0.00029924511909484863,
+          "minus_published_JD_s": 0.014989570055409499,
+          "minus_binary64_CAD_center_s": 0.014977274932881422,
+          "minus_reference_km": -2.2899359464645386e-05,
+          "minus_reference_s": 2.5266572483469835e-06,
+          "coarsen_km": -3.725290298461914e-09,
+          "coarsen_s": -1.234928904284352e-06
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.268445488,
+          "minus_CAD_km": 0.0002263300120830536,
+          "minus_published_JD_s": -0.0020346468951881708,
+          "minus_binary64_CAD_center_s": -0.0020348877635658564,
+          "minus_reference_km": -1.12876296043396e-05,
+          "minus_reference_s": -1.7817081970645382e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": 3.497711153653202e-08
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.42048631,
+          "minus_CAD_km": -0.004591695964336395,
+          "minus_published_JD_s": 0.0003879562386859759,
+          "minus_binary64_CAD_center_s": 0.0003872034554828509,
+          "minus_reference_km": 5.841255187988281e-06,
+          "minus_reference_s": 1.0133664270559192e-07,
+          "coarsen_km": -1.4901161193847656e-08,
+          "coarsen_s": 8.51774969588999e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.858835064,
+          "minus_CAD_km": 0.0009026452898979187,
+          "minus_published_JD_s": -0.004418720564826093,
+          "minus_binary64_CAD_center_s": -0.004408715494330488,
+          "minus_reference_km": 1.043081283569336e-07,
+          "minus_reference_s": -3.9526550759012846e-08,
+          "coarsen_km": 7.450580596923828e-09,
+          "coarsen_s": -1.3339092791095353e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.317026332814,
+          "minus_CAD_km": -0.14213661875692196,
+          "minus_published_JD_s": -0.002114943567331605,
+          "minus_binary64_CAD_center_s": -0.0021286380047400525,
+          "minus_reference_km": -0.13649568281834945,
+          "minus_reference_s": -0.0024180113998207627,
+          "coarsen_km": -7.275957614183426e-12,
+          "coarsen_s": -4.3439857753437006e-08
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.74845277086,
+          "minus_CAD_km": 0.3639582823088858,
+          "minus_published_JD_s": -0.04113932303099304,
+          "minus_binary64_CAD_center_s": -0.04114597988066345,
+          "minus_reference_km": 0.34990313691378105,
+          "minus_reference_s": -0.040644862839556074,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.2820463920967806e-06
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873527.71506,
+          "minus_CAD_km": 29.52670279890299,
+          "minus_published_JD_s": -41.88117789850463,
+          "minus_binary64_CAD_center_s": -41.88117573853759,
+          "minus_reference_km": 28.332430467009544,
+          "minus_reference_s": -40.207807052482046,
+          "coarsen_km": 7.450580596923828e-09,
+          "coarsen_s": -4.604581526024276e-05
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46330773.942173354,
+          "minus_CAD_km": -5399.076395951211,
+          "minus_published_JD_s": 138.05207807648566,
+          "minus_binary64_CAD_center_s": 138.0520918152117,
+          "minus_reference_km": -5184.682218641043,
+          "minus_reference_s": 132.51116583565585,
+          "coarsen_km": -1.4901161193847656e-08,
+          "coarsen_s": 2.485231220816786e-06
+        }
+      ],
+      "timing_samples_seconds": [
+        28.787114999000096,
+        24.256567106999682,
+        23.570205997999892
+      ]
+    },
+    {
+      "body": "Apophis",
+      "requested": "prs23",
+      "effective": "prs23",
+      "epsilon": 1e-12,
+      "floor_days": 0.0001,
+      "origin": 2451545.0,
+      "sample": "exact",
+      "n_requested_times": 750,
+      "n_accepted": 2518,
+      "monitor": {
+        "last": 2518,
+        "max_step_number_gap": 1,
+        "min_accepted_days": 0.000347222201526165,
+        "at_floor": 0,
+        "below_floor": 0,
+        "first_floor_jd": null,
+        "last_floor_jd": null
+      },
+      "propagation_seconds": 0.24144849799995427,
+      "events": [
+        {
+          "date": "2021-Mar-06 01:15",
+          "body": "Earth",
+          "km": 16852407.6037911,
+          "minus_CAD_km": -4.366040229797363e-06,
+          "minus_published_JD_s": -0.07258374167652577,
+          "minus_binary64_CAD_center_s": -0.07260133190708608,
+          "minus_reference_km": -1.862645149230957e-07,
+          "minus_reference_s": 8.365030469262291e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -3.848285383759031e-06
+        },
+        {
+          "date": "2024-Mar-07 15:46",
+          "body": "Venus",
+          "km": 18615005.711566,
+          "minus_CAD_km": 0.0002977997064590454,
+          "minus_published_JD_s": 0.014989317079852073,
+          "minus_binary64_CAD_center_s": 0.014977021957323996,
+          "minus_reference_km": -2.434477210044861e-05,
+          "minus_reference_s": 2.273681690921278e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -9.425157096940029e-07
+        },
+        {
+          "date": "2024-May-07 14:35",
+          "body": "Venus",
+          "km": 21169294.26844117,
+          "minus_CAD_km": 0.00022201240062713623,
+          "minus_published_JD_s": -0.0020353362018074887,
+          "minus_binary64_CAD_center_s": -0.0020355770701851743,
+          "minus_reference_km": -1.5605241060256958e-05,
+          "minus_reference_s": -2.4710148163824795e-06,
+          "coarsen_km": -3.725290298461914e-09,
+          "coarsen_s": -1.0511527957085542e-08
+        },
+        {
+          "date": "2027-Dec-29 14:23",
+          "body": "Earth",
+          "km": 43923794.420515284,
+          "minus_CAD_km": -0.0045627206563949585,
+          "minus_published_JD_s": 0.00038867255300411137,
+          "minus_binary64_CAD_center_s": 0.0003879197698009864,
+          "minus_reference_km": 3.481656312942505e-05,
+          "minus_reference_s": 8.176509608410739e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 8.438490627018114e-09
+        },
+        {
+          "date": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "km": 38381693.85882909,
+          "minus_CAD_km": 0.0008966699242591858,
+          "minus_published_JD_s": -0.004414930491085013,
+          "minus_binary64_CAD_center_s": -0.0044049254205894076,
+          "minus_reference_km": -5.8710575103759766e-06,
+          "minus_reference_s": 3.750547190321113e-06,
+          "coarsen_km": 0.0,
+          "coarsen_s": -1.1276674530703162e-07
+        },
+        {
+          "date": "2029-Apr-13 21:46",
+          "body": "Earth",
+          "km": 38011.45355181374,
+          "minus_CAD_km": -0.005611137828964274,
+          "minus_published_JD_s": 0.0003035124065800126,
+          "minus_binary64_CAD_center_s": 0.0002898179691715653,
+          "minus_reference_km": 2.97981096082367e-05,
+          "minus_reference_s": 4.4457409085498466e-07,
+          "coarsen_km": 0.0,
+          "coarsen_s": 1.538438772425224e-09
+        },
+        {
+          "date": "2029-Apr-14 14:32",
+          "body": "Moon",
+          "km": 95968.3984763792,
+          "minus_CAD_km": 0.013981890646391548,
+          "minus_published_JD_s": -0.00048526180188997517,
+          "minus_binary64_CAD_center_s": -0.0004919186515603853,
+          "minus_reference_km": -7.325474871322513e-05,
+          "minus_reference_s": 9.1983895469885e-06,
+          "coarsen_km": 1.4551915228366852e-11,
+          "coarsen_s": 1.5700842492458178e-10
+        },
+        {
+          "date": "2029-Nov-26 21:38",
+          "body": "Earth",
+          "km": 44873499.37577661,
+          "minus_CAD_km": 1.187419407069683,
+          "minus_published_JD_s": -1.6648964608648507,
+          "minus_binary64_CAD_center_s": -1.6648943008978097,
+          "minus_reference_km": -0.006852924823760986,
+          "minus_reference_s": 0.008474385157733577,
+          "coarsen_km": 0.0,
+          "coarsen_s": 8.026128051663584e-05
+        },
+        {
+          "date": "2036-Mar-27 08:31",
+          "body": "Earth",
+          "km": 46335959.74577426,
+          "minus_CAD_km": -213.2727950438857,
+          "minus_published_JD_s": 5.512057932574397,
+          "minus_binary64_CAD_center_s": 5.512071671300441,
+          "minus_reference_km": 1.1213822662830353,
+          "minus_reference_s": -0.028854308255400696,
+          "coarsen_km": 0.0,
+          "coarsen_s": 0.0001358810407667832
+        }
+      ],
+      "timing_samples_seconds": [
+        0.23922879800011287,
+        0.32101459700015766,
+        0.24144849799995427
+      ]
+    }
+  ],
+  "mission_archive_baseline_exact": true
+}

@@ -1,0 +1,56 @@
+# Orbit Encounter Lab
+
+Numerical experiments on the nominal trajectories of 433 Eros and 99942 Apophis. The [project site](https://derandr.github.io/orbit-encounter-lab/) presents archived results and their limitations.
+
+## Install
+
+Use Linux x86-64 or WSL2 x86-64 with Python 3.11 or newer. The native collocation implementation uses the platform's C `long double`. The reference runs used 64-bit significands. On Ubuntu 24.04, install the compiler and venv support first with `sudo apt-get update && sudo apt-get install build-essential python3-venv`.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install setuptools wheel rebound==4.5.0
+python -m pip install --no-build-isolation -r requirements.txt
+python -m pip install .
+orbit-lab verify --archives docs/data
+orbit-lab fetch
+```
+
+The check is offline after Python dependencies have been installed. It exercises the collocation table and synthetic polynomial root isolation and checks SHA-256 digests of the frozen inputs and published result files. For the check alone, `python -m pip install .` is sufficient. Install REBOUND first and build ASSIST in the same environment so its native library is available at runtime.
+
+The fetch command reconstructs two short ephemeris kernels using HTTP byte ranges and retrieves three versioned ASSIST headers. Every resulting file is checked against a pinned digest. Files default to `~/.cache/orbit-encounter-lab`, or set `ORBIT_LAB_CACHE` to an alternate directory before running commands. Native shared objects are built on first use with `cc`, or the compiler specified by `CC`. Fetch uses [JPL NAIF DE441 Part 2](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-2.bsp), [JPL SB441-N16](https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/asteroids_de441/sb441-n16.bsp), and [ASSIST source headers at the versioned commit](https://github.com/matthewholman/assist/tree/69e003ea075511dfdeb122c7c87787296ba08e88/src). Downloaded files are stored outside the clone by default.
+
+If WSL cannot reach the JPL hosts but Windows can, install the package on Windows with `python -m pip install .` and run `python -m orbit_encounter_lab fetch` there. Set `ORBIT_LAB_CACHE` to a directory accessible from both systems and use its Linux path in WSL for the integration.
+
+## Reproduce the CPU experiments
+
+```bash
+orbit-lab run Eros --method isolation --output eros.json
+orbit-lab run Apophis --method isolation --output apophis.json
+orbit-lab run Apophis --method adaptive --output adaptive.json
+orbit-lab run Apophis --method ias15 --output ias15.json
+orbit-lab clocks --output clocks.json
+orbit-lab postflyby --output postflyby.json
+```
+
+Each command integrates anew from the frozen SBDB covariance epoch using JPL ephemeris coefficients and reports its measured results. The Eros locator run is short. The Apophis isolation run uses a 45-minute step after November 25, 2028 and can take minutes. The clock and post-flyby comparisons repeat complete integrations and take longer. The adaptive profile uses local clocks, an eight-subinterval event scan and absolute full-step versus two-half-step discrepancy budgets of 2e-7 m in position and 5e-8 mm/s in velocity. The IAS15 command compares `global` and `prs23` control modes at a strict 1e-12 tolerance for Apophis, two time origins and two sampling protocols. `orbit-lab run --help` lists profile controls. `python -m orbit_encounter_lab` is equivalent to `orbit-lab`.
+
+The frozen data and published archives are described in [CPU data provenance](docs/data/CPU-PROVENANCE.md). The pipeline compares nominal minima of the Earth-relative distance with JPL CAD and independent Horizons or mission SPK measurements. Differences also reflect force models and input precision. Agreement on one numerical trajectory does not establish a general completeness guarantee, and nominal distances cannot estimate impact probability. Timing and low-order floating-point digits may vary across machines and builds.
+
+## Windows CPU/CUDA benchmark
+
+The standalone benchmark requires Windows x64, MSVC Build Tools with Windows SDK, and CUDA Toolkit. The archived run used CUDA 12.8 with an NVIDIA GeForce RTX 2060. It uses a different, historical uncertainty input and force configuration. See the [benchmark setup and reproduction guide](hardware/README.md).
+
+```powershell
+python -m pip install -r hardware/requirements.txt
+python hardware/ephemeris.py
+python hardware/build.py
+$env:OMP_NUM_THREADS = '6'
+python hardware/benchmark.py --cpu-model 'Intel Core i7-10750H' --output hardware-result.json
+```
+
+## Scientific software and methods
+
+The CPU experiments call [ASSIST](https://doi.org/10.3847/PSJ/acc9a9) and [REBOUND](https://rebound.readthedocs.io/en/latest/) at runtime. Dense event isolation uses Bernstein subdivision and sign variation as described by [Biscani and Izzo (2022)](https://doi.org/10.1093/mnras/stac1092). The native integrator implements an Everhart-type collocation reconstruction.
+
+

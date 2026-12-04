@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dll
+*.dylib
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+.cache/
+hardware/ephemeris_cache/packages/
+*.bsp
+*.440
+*.441
+.env
+Thumbs.db
+# Generated hardware benchmark files
+/hardware/ephemeris_cache/
+/hardware/de440s_025d.npz
+/hardware-result.json

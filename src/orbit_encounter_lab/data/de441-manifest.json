@@ -1,0 +1,219 @@
+{
+  "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de441_part-2.bsp",
+  "source_bytes": 1656830976,
+  "jds": [
+    2452640.5,
+    2465424.5
+  ],
+  "header": {
+    "first_byte": 0,
+    "stop_byte_exclusive": 1024,
+    "sha256": "cfeca92c145093150c1fd357ba6277d258d924d11716b1a9908a4ef080dbe364"
+  },
+  "source_metadata": {
+    "first_byte": 1024,
+    "stop_byte_exclusive": 64512,
+    "sha256": "82fd5f66311821102704c7970307c7121dc28be85534628e146efcaa3917a7d0"
+  },
+  "segments": [
+    {
+      "target_naif": 1,
+      "directory": {
+        "first_byte": 244687616,
+        "stop_byte_exclusive": 244687648,
+        "sha256": "31598797e077414ed9903da290d6dcbeb78dc52c66650beedc315840a9de8f31"
+      },
+      "coefficients": {
+        "first_byte": 603072,
+        "stop_byte_exclusive": 1165920,
+        "sha256": "0147e6a4e9eada7e58bd9b091d0dd63b7955ba9cbdbc1b80401a44aeab2c2206"
+      },
+      "records": 1599
+    },
+    {
+      "target_naif": 2,
+      "directory": {
+        "first_byte": 333641504,
+        "stop_byte_exclusive": 333641536,
+        "sha256": "1fb4403c988f9c7b7d217607485dd35483836e687e9379faf7c5189e38d18922"
+      },
+      "coefficients": {
+        "first_byte": 244883488,
+        "stop_byte_exclusive": 245088288,
+        "sha256": "cd2c5707a6902f709da80187db71a608d25755d0e9f88249c8b79c44ebb24d29"
+      },
+      "records": 800
+    },
+    {
+      "target_naif": 3,
+      "directory": {
+        "first_byte": 447613664,
+        "stop_byte_exclusive": 447613696,
+        "sha256": "da15dd1d801da2a75847eec7358e0249026bb3c63c30b0b7be608af3db51d150"
+      },
+      "coefficients": {
+        "first_byte": 333892456,
+        "stop_byte_exclusive": 334154856,
+        "sha256": "92702085fb97339cf76119bcd2b8b0d0f6cfa0d77f8db04be531d830590a1e97"
+      },
+      "records": 800
+    },
+    {
+      "target_naif": 4,
+      "directory": {
+        "first_byte": 496260336,
+        "stop_byte_exclusive": 496260368,
+        "sha256": "7a3d3ec0298db0c3b541faf5566f072b27527f7d69e9b581b338e8f5b5ce45eb"
+      },
+      "coefficients": {
+        "first_byte": 447720656,
+        "stop_byte_exclusive": 447832936,
+        "sha256": "f5de3b65c69eb5b96c640d2f423545d8c5674cf57aa4954a28df0befa609af5c"
+      },
+      "records": 401
+    },
+    {
+      "target_naif": 5,
+      "directory": {
+        "first_byte": 532397872,
+        "stop_byte_exclusive": 532397904,
+        "sha256": "e9ccb5ce4c977d247c432178a08418fd885926c5eda224b18a069950dd292faf"
+      },
+      "coefficients": {
+        "first_byte": 496339824,
+        "stop_byte_exclusive": 496423232,
+        "sha256": "b3ee604ab20b9e10243b978d5554b0e27274bd8521b9a2f65517d77a6a7fb2c8"
+      },
+      "records": 401
+    },
+    {
+      "target_naif": 6,
+      "directory": {
+        "first_byte": 564365696,
+        "stop_byte_exclusive": 564365728,
+        "sha256": "cc239af8067467d20c243b7bc6154856427d4d03a53476ff1a00c2cbb2c6ce19"
+      },
+      "coefficients": {
+        "first_byte": 532468192,
+        "stop_byte_exclusive": 532541976,
+        "sha256": "fba50da924da35bf4e3dff03374a51b82fc53d454904a1d781e5c03d2365ea2b"
+      },
+      "records": 401
+    },
+    {
+      "target_naif": 7,
+      "directory": {
+        "first_byte": 592163808,
+        "stop_byte_exclusive": 592163840,
+        "sha256": "2c4c3306fcb999516f55fc753c8c8558b6e279f96e97b15281f284a7e6bcd9ce"
+      },
+      "coefficients": {
+        "first_byte": 564426848,
+        "stop_byte_exclusive": 564491008,
+        "sha256": "593acf7142e255b1691d011f5648ef2cee06f97a72c043c172668cc71ce126a2"
+      },
+      "records": 401
+    },
+    {
+      "target_naif": 8,
+      "directory": {
+        "first_byte": 619961920,
+        "stop_byte_exclusive": 619961952,
+        "sha256": "2c4c3306fcb999516f55fc753c8c8558b6e279f96e97b15281f284a7e6bcd9ce"
+      },
+      "coefficients": {
+        "first_byte": 592224960,
+        "stop_byte_exclusive": 592289120,
+        "sha256": "f936483af0eb0d14150121740c054fced9f7a638d0cf748f2cbe4eaf4731a2f7"
+      },
+      "records": 401
+    },
+    {
+      "target_naif": 9,
+      "directory": {
+        "first_byte": 647760032,
+        "stop_byte_exclusive": 647760064,
+        "sha256": "2c4c3306fcb999516f55fc753c8c8558b6e279f96e97b15281f284a7e6bcd9ce"
+      },
+      "coefficients": {
+        "first_byte": 620023072,
+        "stop_byte_exclusive": 620087232,
+        "sha256": "056b2082231bec92c4c20de75bb856c1eb301c85afa7a9ebe803ad71b7d6cb2a"
+      },
+      "records": 401
+    },
+    {
+      "target_naif": 10,
+      "directory": {
+        "first_byte": 745053344,
+        "stop_byte_exclusive": 745053376,
+        "sha256": "59d5620e4736f05666ea3d48c336e10981a6b757b1b5654ac63d74846aa42cc7"
+      },
+      "coefficients": {
+        "first_byte": 647974264,
+        "stop_byte_exclusive": 648198264,
+        "sha256": "ac675c5749091b9a3f6a216f26e64133667b97034d027d3747a1ea1bdfd9b9dc"
+      },
+      "records": 800
+    },
+    {
+      "target_naif": 301,
+      "directory": {
+        "first_byte": 1200941888,
+        "stop_byte_exclusive": 1200941920,
+        "sha256": "e896efbe5d606c525fa0a26683230690471a804cb817562c2d6a0299b25cf11f"
+      },
+      "coefficients": {
+        "first_byte": 746057056,
+        "stop_byte_exclusive": 747105672,
+        "sha256": "a6d168eacedd855421e49fcbc872e04d0c9b778792b741b79956a849fa7a319d"
+      },
+      "records": 3197
+    },
+    {
+      "target_naif": 399,
+      "directory": {
+        "first_byte": 1656830432,
+        "stop_byte_exclusive": 1656830464,
+        "sha256": "e896efbe5d606c525fa0a26683230690471a804cb817562c2d6a0299b25cf11f"
+      },
+      "coefficients": {
+        "first_byte": 1201945600,
+        "stop_byte_exclusive": 1202994216,
+        "sha256": "f23c45e1dc606b74b15064c2d24d01bed4db3d59331d988df7583cd32ef27678"
+      },
+      "records": 3197
+    },
+    {
+      "target_naif": 199,
+      "directory": {
+        "first_byte": 1656830528,
+        "stop_byte_exclusive": 1656830560,
+        "sha256": "1ba2a3203a9aa91aafbfc9d49c2892c23971a4c73983e05b0e1924bb34db496b"
+      },
+      "coefficients": {
+        "first_byte": 1656830464,
+        "stop_byte_exclusive": 1656830528,
+        "sha256": "5a278361f03e05301b9d66de0689f05b9533104c397b13c62d6dc99f728e3b5e"
+      },
+      "records": 1
+    },
+    {
+      "target_naif": 299,
+      "directory": {
+        "first_byte": 1656830624,
+        "stop_byte_exclusive": 1656830656,
+        "sha256": "1ba2a3203a9aa91aafbfc9d49c2892c23971a4c73983e05b0e1924bb34db496b"
+      },
+      "coefficients": {
+        "first_byte": 1656830560,
+        "stop_byte_exclusive": 1656830624,
+        "sha256": "5a278361f03e05301b9d66de0689f05b9533104c397b13c62d6dc99f728e3b5e"
+      },
+      "records": 1
+    }
+  ],
+  "sha256": "1e98d6f2d9b756e5d02aa12a22a5edc4511e54a49d236a7baedecdfe63d3c413",
+  "subset_bytes": 3878912,
+  "http_body_bytes": 3878320
+}

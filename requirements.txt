@@ -1,0 +1,5 @@
+numpy==2.4.6
+scipy==1.17.1
+jplephem==2.23
+assist==1.2.3
+rebound==4.5.0

@@ -1,0 +1,538 @@
+{
+  "body": "Eros",
+  "solution": "659",
+  "epoch": 2453311.5,
+  "origin_jd": 2455957.5,
+  "a123": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_ssb_icrf_au_aud": [
+    0.3782155884406143,
+    0.976523662348798,
+    0.6223877227569845,
+    -0.016399645239458614,
+    0.003663622952901257,
+    -0.0008792345494736941
+  ],
+  "native_analytic_check": {
+    "iterations": 15,
+    "error_at_t1": 8.435092901937224e-17
+  },
+  "long_double_significand_bits": 64,
+  "stages": 14,
+  "endpoint_order": 27,
+  "iteration_tolerance_relative_acceleration": 7.105427357601002e-15,
+  "controller": "Reconstruction. Largest dyadic step <= 0.18 min(Sun,Earth relative distance/speed), capped; variable stages may halve on failed fixed-point convergence.",
+  "switch_convention": "2028-11-25 00:00 TDB in two Apophis fixed-segment trials",
+  "terminal_elements_axes": "Heliocentric ECLIPJ2000, solar GM, argument of perihelion and mean anomaly, common epoch.",
+  "independent_reference": "Horizons geometric minimum",
+  "checksums": {
+    "eros_inputs/sbdb.json": "7f401b3e1a1878c11fc05113833e58491b5db55ae394211de457f6243ce1b0eb",
+    "apophis_eph_de441.bsp": "1e98d6f2d9b756e5d02aa12a22a5edc4511e54a49d236a7baedecdfe63d3c413",
+    "assist_reference_cache/sb441_2003_2037.bsp": "fdbeb67641fb43d4ceef84880fde5ecffa2ceaa16443399fa393bbdbee22b617",
+    "everhart27_native.c": "5b4deca816a0d9f26814691fe4ba09835e018cbd267dec784fa1fead98cd57e7",
+    "everhart27_run.py": "25e90d88a7e16c3b8508ae512be2567e050ff617f4ccd59bcf6dea573dab6486",
+    "everhart27_table.py": "edd06f270c7abcd10bbff90db3279d3eba20485b935732fc910baf02b320815c",
+    "everhart27_events.py": "8c89fd0b35704e8a7abaf52ee84d4e5343a7671ce605a11241975b8fac9a901a",
+    "everhart27_isolation.py": "8a20c5c14cd69dd52e4d4a3bfc6b6ee80d7b417f9f4668302d0bef3227eff94d"
+  },
+  "runs": [
+    {
+      "variable_step_cap_days": 8.0,
+      "fixed_after_switch_days": null,
+      "clock_mode": "local",
+      "clock_epoch_jd": 2453311.5,
+      "report_epoch_jd": 2455957.5,
+      "event_subdivisions": 8,
+      "unresolved_event_brackets": [],
+      "event_ephemeris_queries": 4954,
+      "ephemeris_epoch_rebases": 331,
+      "max_abs_stage_clock_days": 8.0,
+      "max_stage_addition_roundoff_bound_s": 7.673861546209082e-11,
+      "switch_jd": null,
+      "endpoint_jd_tdb": 2455962.5,
+      "final_ssb_icrf_au_aud": [
+        -0.8680042851877982,
+        0.7032600236535415,
+        0.24348955311060733,
+        -0.011940867813986684,
+        -0.010383093272301237,
+        -0.008054932592020619
+      ],
+      "final_heliocentric_osculating_eclipj2000": {
+        "a_au": 1.4579513189348994,
+        "e": 0.22256001771724077,
+        "i_deg": 10.828927468580341,
+        "node_deg": -55.65065657987751,
+        "peri_deg": 178.75773235528177,
+        "M_deg": 10.25957179225773
+      },
+      "accepted_steps": 332,
+      "constant_segment_steps": 0,
+      "rhs_calls": 23277,
+      "rejected_steps": 0,
+      "ordered_steps_sha256_f64le": "9621c07c9e312084080eaa0d25a95e1a040b147873849e94552270d36f63cb02",
+      "step_histogram": {
+        "3.0": 1,
+        "8.0": 331
+      },
+      "iterations": {
+        "6": 105,
+        "5": 227
+      },
+      "seconds": 1.4844958400008181,
+      "all_geocentric_minima": [
+        {
+          "t_days_from_origin": -2519.078473747598,
+          "jd_tdb": 2453438.4215262523,
+          "time_tdb": {
+            "epoch_jd": 2453431.5,
+            "offset_days": 6.921526252402273
+          },
+          "distance_km": 54688078.04145213,
+          "direction": "minimum",
+          "accepted_step": 16,
+          "interval_days": [
+            5.0,
+            8.0
+          ],
+          "step_fraction": 0.8651907815502842,
+          "minimum_km": 54688078.04145213
+        },
+        {
+          "t_days_from_origin": -1670.0152468052163,
+          "jd_tdb": 2454287.4847531947,
+          "time_tdb": {
+            "epoch_jd": 2454279.5,
+            "offset_days": 7.984753194783663
+          },
+          "distance_km": 111871005.11780773,
+          "direction": "minimum",
+          "accepted_step": 122,
+          "interval_days": [
+            5.0,
+            8.0
+          ],
+          "step_fraction": 0.9980941493479579,
+          "minimum_km": 111871005.11780773
+        },
+        {
+          "t_days_from_origin": -1302.983184700947,
+          "jd_tdb": 2454654.516815299,
+          "time_tdb": {
+            "epoch_jd": 2454647.5,
+            "offset_days": 7.016815299052977
+          },
+          "distance_km": 318891768.32610214,
+          "direction": "minimum",
+          "accepted_step": 168,
+          "interval_days": [
+            5.0,
+            8.0
+          ],
+          "step_fraction": 0.8771019123816222,
+          "minimum_km": 318891768.32610214
+        },
+        {
+          "t_days_from_origin": -874.9264820855558,
+          "jd_tdb": 2455082.5735179144,
+          "time_tdb": {
+            "epoch_jd": 2455079.5,
+            "offset_days": 3.0735179144441895
+          },
+          "distance_km": 103051537.47144133,
+          "direction": "minimum",
+          "accepted_step": 222,
+          "interval_days": [
+            1.0,
+            5.0
+          ],
+          "step_fraction": 0.3841897393055237,
+          "minimum_km": 103051537.47144133
+        },
+        {
+          "t_days_from_origin": 0.45875486100861806,
+          "jd_tdb": 2455957.958754861,
+          "time_tdb": {
+            "epoch_jd": 2455951.5,
+            "offset_days": 6.458754861008618
+          },
+          "distance_km": 26729521.371072147,
+          "direction": "minimum",
+          "accepted_step": 331,
+          "interval_days": [
+            5.0,
+            8.0
+          ],
+          "step_fraction": 0.8073443576260773,
+          "minimum_km": 26729521.371072147
+        }
+      ],
+      "comparisons": [
+        {
+          "t_days_from_origin": 0.45875486100861806,
+          "jd_tdb": 2455957.958754861,
+          "time_tdb": {
+            "epoch_jd": 2455951.5,
+            "offset_days": 6.458754861008618
+          },
+          "distance_km": 26729521.371072147,
+          "direction": "minimum",
+          "accepted_step": 331,
+          "interval_days": [
+            5.0,
+            8.0
+          ],
+          "step_fraction": 0.8073443576260773,
+          "minimum_km": 26729521.371072147,
+          "date": "2012-Jan-31 11:01",
+          "minus_CAD_km": 0.1123252771794796,
+          "minus_CAD_s": 0.0838087446007718,
+          "minus_independent_km": 0.13749851658940315,
+          "minus_independent_s": 0.009705810136308765
+        }
+      ],
+      "event_locator_comparison": {
+        "common_propagation": true,
+        "common_earth_queries": 664,
+        "scan": {
+          "seconds": 0.20269800798814686,
+          "earth_queries": 2569,
+          "minima": [
+            {
+              "t_days_from_origin": -2519.078473747598,
+              "jd_tdb": 2453438.4215262523,
+              "time_tdb": {
+                "epoch_jd": 2453431.5,
+                "offset_days": 6.9215262524022805
+              },
+              "minimum_km": 54688078.04145211
+            },
+            {
+              "t_days_from_origin": -1670.0152468052163,
+              "jd_tdb": 2454287.4847531947,
+              "time_tdb": {
+                "epoch_jd": 2454279.5,
+                "offset_days": 7.984753194783671
+              },
+              "minimum_km": 111871005.11780772
+            },
+            {
+              "t_days_from_origin": -1302.983184700947,
+              "jd_tdb": 2454654.516815299,
+              "time_tdb": {
+                "epoch_jd": 2454647.5,
+                "offset_days": 7.016815299052915
+              },
+              "minimum_km": 318891768.32610214
+            },
+            {
+              "t_days_from_origin": -874.9264820855558,
+              "jd_tdb": 2455082.5735179144,
+              "time_tdb": {
+                "epoch_jd": 2455079.5,
+                "offset_days": 3.0735179144441886
+              },
+              "minimum_km": 103051537.47144133
+            },
+            {
+              "t_days_from_origin": 0.4587548610086216,
+              "jd_tdb": 2455957.958754861,
+              "time_tdb": {
+                "epoch_jd": 2455951.5,
+                "offset_days": 6.458754861008622
+              },
+              "minimum_km": 26729521.371072154
+            }
+          ],
+          "unresolved": []
+        },
+        "isolation": {
+          "seconds": 1.0602181269823632,
+          "earth_queries": 1721,
+          "roots": [
+            {
+              "t_days_from_origin": -2519.078473747598,
+              "jd_tdb": 2453438.4215262523,
+              "time_tdb": {
+                "epoch_jd": 2453431.5,
+                "offset_days": 6.921526252402273
+              },
+              "distance_km": 54688078.04145213,
+              "direction": "minimum",
+              "accepted_step": 16,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.8651907815502842
+            },
+            {
+              "t_days_from_origin": -2181.737289509297,
+              "jd_tdb": 2453775.7627104907,
+              "time_tdb": {
+                "epoch_jd": 2453775.5,
+                "offset_days": 0.2627104907027698
+              },
+              "distance_km": 400897825.20582056,
+              "direction": "maximum",
+              "accepted_step": 59,
+              "interval_days": [
+                0.0,
+                1.0
+              ],
+              "step_fraction": 0.032838811337846226
+            },
+            {
+              "t_days_from_origin": -1670.0152468052163,
+              "jd_tdb": 2454287.4847531947,
+              "time_tdb": {
+                "epoch_jd": 2454279.5,
+                "offset_days": 7.984753194783663
+              },
+              "distance_km": 111871005.11780773,
+              "direction": "minimum",
+              "accepted_step": 122,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.9980941493479579
+            },
+            {
+              "t_days_from_origin": -1425.341310533284,
+              "jd_tdb": 2454532.158689467,
+              "time_tdb": {
+                "epoch_jd": 2454527.5,
+                "offset_days": 4.658689466715948
+              },
+              "distance_km": 337742878.59362227,
+              "direction": "maximum",
+              "accepted_step": 153,
+              "interval_days": [
+                1.0,
+                5.0
+              ],
+              "step_fraction": 0.5823361833394936
+            },
+            {
+              "t_days_from_origin": -1302.983184700947,
+              "jd_tdb": 2454654.516815299,
+              "time_tdb": {
+                "epoch_jd": 2454647.5,
+                "offset_days": 7.016815299052977
+              },
+              "distance_km": 318891768.32610214,
+              "direction": "minimum",
+              "accepted_step": 168,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.8771019123816222
+            },
+            {
+              "t_days_from_origin": -1134.5989951320366,
+              "jd_tdb": 2454822.901004868,
+              "time_tdb": {
+                "epoch_jd": 2454815.5,
+                "offset_days": 7.401004867963471
+              },
+              "distance_km": 363913747.49849486,
+              "direction": "maximum",
+              "accepted_step": 189,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.9251256084954339
+            },
+            {
+              "t_days_from_origin": -874.9264820855558,
+              "jd_tdb": 2455082.5735179144,
+              "time_tdb": {
+                "epoch_jd": 2455079.5,
+                "offset_days": 3.0735179144441895
+              },
+              "distance_km": 103051537.47144133,
+              "direction": "minimum",
+              "accepted_step": 222,
+              "interval_days": [
+                1.0,
+                5.0
+              ],
+              "step_fraction": 0.3841897393055237
+            },
+            {
+              "t_days_from_origin": -380.3781158476991,
+              "jd_tdb": 2455577.1218841523,
+              "time_tdb": {
+                "epoch_jd": 2455575.5,
+                "offset_days": 1.6218841523009
+              },
+              "distance_km": 409528977.21685654,
+              "direction": "maximum",
+              "accepted_step": 284,
+              "interval_days": [
+                1.0,
+                5.0
+              ],
+              "step_fraction": 0.2027355190376125
+            },
+            {
+              "t_days_from_origin": 0.45875486100861806,
+              "jd_tdb": 2455957.958754861,
+              "time_tdb": {
+                "epoch_jd": 2455951.5,
+                "offset_days": 6.458754861008618
+              },
+              "distance_km": 26729521.371072147,
+              "direction": "minimum",
+              "accepted_step": 331,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.8073443576260773
+            }
+          ],
+          "minima": [
+            {
+              "t_days_from_origin": -2519.078473747598,
+              "jd_tdb": 2453438.4215262523,
+              "time_tdb": {
+                "epoch_jd": 2453431.5,
+                "offset_days": 6.921526252402273
+              },
+              "distance_km": 54688078.04145213,
+              "direction": "minimum",
+              "accepted_step": 16,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.8651907815502842,
+              "minimum_km": 54688078.04145213
+            },
+            {
+              "t_days_from_origin": -1670.0152468052163,
+              "jd_tdb": 2454287.4847531947,
+              "time_tdb": {
+                "epoch_jd": 2454279.5,
+                "offset_days": 7.984753194783663
+              },
+              "distance_km": 111871005.11780773,
+              "direction": "minimum",
+              "accepted_step": 122,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.9980941493479579,
+              "minimum_km": 111871005.11780773
+            },
+            {
+              "t_days_from_origin": -1302.983184700947,
+              "jd_tdb": 2454654.516815299,
+              "time_tdb": {
+                "epoch_jd": 2454647.5,
+                "offset_days": 7.016815299052977
+              },
+              "distance_km": 318891768.32610214,
+              "direction": "minimum",
+              "accepted_step": 168,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.8771019123816222,
+              "minimum_km": 318891768.32610214
+            },
+            {
+              "t_days_from_origin": -874.9264820855558,
+              "jd_tdb": 2455082.5735179144,
+              "time_tdb": {
+                "epoch_jd": 2455079.5,
+                "offset_days": 3.0735179144441895
+              },
+              "distance_km": 103051537.47144133,
+              "direction": "minimum",
+              "accepted_step": 222,
+              "interval_days": [
+                1.0,
+                5.0
+              ],
+              "step_fraction": 0.3841897393055237,
+              "minimum_km": 103051537.47144133
+            },
+            {
+              "t_days_from_origin": 0.45875486100861806,
+              "jd_tdb": 2455957.958754861,
+              "time_tdb": {
+                "epoch_jd": 2455951.5,
+                "offset_days": 6.458754861008618
+              },
+              "distance_km": 26729521.371072147,
+              "direction": "minimum",
+              "accepted_step": 331,
+              "interval_days": [
+                5.0,
+                8.0
+              ],
+              "step_fraction": 0.8073443576260773,
+              "minimum_km": 26729521.371072147
+            }
+          ],
+          "unresolved": [],
+          "stats": {
+            "earth_queries": 1712,
+            "pieces": 995,
+            "subdivisions": 0,
+            "power_exclusions": 976,
+            "max_position_disagreement_au": 2.871314297436811e-13,
+            "max_velocity_disagreement_au_per_day": 4.035810314412247e-13,
+            "coefficient_source": "dense_spk"
+          }
+        },
+        "match_window_seconds": 1.0,
+        "matched_minima": [
+          {
+            "scan_index": 0,
+            "isolation_index": 0,
+            "isolation_minus_scan_s": -6.139089236967266e-10,
+            "isolation_minus_scan_km": 2.2351741790771484e-08
+          },
+          {
+            "scan_index": 1,
+            "isolation_index": 1,
+            "isolation_minus_scan_s": -6.906475391588174e-10,
+            "isolation_minus_scan_km": 1.4901161193847656e-08
+          },
+          {
+            "scan_index": 2,
+            "isolation_index": 2,
+            "isolation_minus_scan_s": 5.371703082346357e-09,
+            "isolation_minus_scan_km": 0.0
+          },
+          {
+            "scan_index": 3,
+            "isolation_index": 3,
+            "isolation_minus_scan_s": 7.673861546209082e-11,
+            "isolation_minus_scan_km": 0.0
+          },
+          {
+            "scan_index": 4,
+            "isolation_index": 4,
+            "isolation_minus_scan_s": -3.069544618483633e-10,
+            "isolation_minus_scan_km": -7.450580596923828e-09
+          }
+        ],
+        "unmatched_scan_indices": [],
+        "unmatched_isolation_indices": []
+      },
+      "missing_cad_comparisons": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "eros_sbdb.json": {
+    "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=433&cov=mat&full-prec=true",
+    "sha256": "7f401b3e1a1878c11fc05113833e58491b5db55ae394211de457f6243ce1b0eb",
+    "retrieved_utc": "2026-12-03T22:28:46.903739+00:00"
+  },
+  "eros_cad.json": {
+    "url": "https://ssd-api.jpl.nasa.gov/cad.api?des=433&date-min=2012-01-27&date-max=2012-02-05&dist-max=1&body=Earth&fullname=true",
+    "sha256": "d240b37cf9d72af861912726a595a65c7ed1c8740a101ed460a2eb708e913614",
+    "retrieved_utc": "2026-12-03T22:28:47.525700+00:00"
+  },
+  "eros_horizons.json": {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27433%3B%27&CENTER=%27500%40399%27&EPHEM_TYPE=VECTORS&REF_PLANE=FRAME&REF_SYSTEM=ICRF&OUT_UNITS=KM-S&VEC_CORR=NONE&VEC_TABLE=2&CSV_FORMAT=YES&START_TIME=%272012-01-30%27&STOP_TIME=%272012-02-02%27&STEP_SIZE=%275+m%27&TIME_TYPE=TDB",
+    "sha256": "52c02470096011c11c2da2f74b052ba42ca1dde30064a4f049313f8aef3124ac",
+    "retrieved_utc": "2026-12-03T22:29:11.245070+00:00"
+  },
+  "apophis_sbdb.json": {
+    "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=99942&cov=mat&full-prec=true",
+    "sha256": "1ad84ebdba7504bd32044e1221de7f5b11f2df9bbf56ab3ce2e7d9e18f091770",
+    "retrieved_utc": "2026-12-03T20:08:12.397167+00:00"
+  },
+  "apophis_cad.json": {
+    "url": "https://ssd-api.jpl.nasa.gov/cad.api?des=99942&date-min=2026-12-03&date-max=2036-08-01&dist-max=1&fullname=true&body=Earth",
+    "sha256": "2c818b028412e3c1159f80710f4003d76b774c985b57a7ed9ff9794454e72b49",
+    "retrieved_utc": "2026-12-03T20:08:13.004225+00:00"
+  },
+  "apophis_eph_cad_all.json": {
+    "url": "https://ssd-api.jpl.nasa.gov/cad.api?des=99942&date-min=2021-01-01&date-max=2035-12-31&dist-max=1&body=ALL",
+    "sha256": "f66a142a0dac195cb391e84947478a079dec09f0172f2650c47ce37076484d7b"
+  },
+  "apophis_mission_events.json": {
+    "url": "https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/apophis/sb-99942-220.tsp",
+    "source_sha256": "c2b392e363ebfe639c658da587737a90c15e97d4cb49529bd5b2f452c7e21907",
+    "note": "Archived event measurements from mission SPK, used only for external comparison.",
+    "sha256": "b0066b54d356facc0a35fdb0024a8949832bf3730445216cde55d5c3181e7498"
+  },
+  "eros_benchmarks.json": {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27433%3B%27&CENTER=%27500%40399%27&EPHEM_TYPE=VECTORS&REF_PLANE=FRAME&REF_SYSTEM=ICRF&OUT_UNITS=KM-S&VEC_CORR=NONE&VEC_TABLE=2&CSV_FORMAT=YES&START_TIME=%272012-01-30%27&STOP_TIME=%272012-02-02%27&STEP_SIZE=%275+m%27&TIME_TYPE=TDB",
+    "source_sha256": "52c02470096011c11c2da2f74b052ba42ca1dde30064a4f049313f8aef3124ac",
+    "note": "Archived five-minute Horizons grid interpolated minimum and SBDB-derived initial vector, used for comparison and an initialization check.",
+    "sha256": "ecdc184c8d5880a0f54c1a393343ebca73624b4d96cbf05040f48f974c99efb8"
+  }
+}

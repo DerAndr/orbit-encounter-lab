@@ -1,0 +1,26 @@
+{
+  "everhart27_isolation_eros.json": {
+    "sha256": "3aaad182c810f637e0dd9854a460a004d2c633dfad18633526f13e9300d9f723",
+    "original_archive_sha256": "3aaad182c810f637e0dd9854a460a004d2c633dfad18633526f13e9300d9f723"
+  },
+  "everhart27_isolation_apophis.json": {
+    "sha256": "230cfc7296a1639656915c3c5072ddde40529ee7a49666ab58fa4d9461a5912c",
+    "original_archive_sha256": "b90e2847b5928df35d8eb1d6326c7b244cd8bb92042aa39cfce208d3a240fd90"
+  },
+  "everhart27_adaptive_apophis.json": {
+    "sha256": "4bdea8de4b86be330efbc67642f0ea2be5e6003324e1fe8511f944cf2c3c2509",
+    "original_archive_sha256": "6e43e30250368bf8ca71092e8509a82c3d8b36e81a5ff5a0b5b63dc343df2284"
+  },
+  "ias15_modes_strict_result.json": {
+    "sha256": "a007f73af9e9ae93fcdced42c99df1affac549ffae14675e3a87c1e583a9531b",
+    "original_archive_sha256": "a007f73af9e9ae93fcdced42c99df1affac549ffae14675e3a87c1e583a9531b"
+  },
+  "everhart27_postflyby.json": {
+    "sha256": "f6d67be827dfe0f7a32cd8e376d08111bad47ad3afede3ed9f351761786391b3",
+    "original_archive_sha256": "f6d67be827dfe0f7a32cd8e376d08111bad47ad3afede3ed9f351761786391b3"
+  },
+  "everhart27_clock_benchmark.json": {
+    "sha256": "93beae79c89371be3388f2126f2225a3d31eb31a67640fb92e3c45407dd395bc",
+    "original_archive_sha256": "93beae79c89371be3388f2126f2225a3d31eb31a67640fb92e3c45407dd395bc"
+  }
+}

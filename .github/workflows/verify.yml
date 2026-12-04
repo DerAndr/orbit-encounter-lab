@@ -1,0 +1,21 @@
+name: Verify public package and experiment records
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  public-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the package
+        run: python -m pip install .
+      - name: Verify the archived results and run the offline smoke check
+        run: python -m orbit_encounter_lab verify --archives docs/data
+      - name: Recompute CPU and GPU statistics from the recorded clone distances
+        run: python hardware/verify_archive.py

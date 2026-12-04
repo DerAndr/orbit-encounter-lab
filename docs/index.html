@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Archived numerical experiments on asteroid close encounters with Earth.">
+  <meta name="theme-color" content="#101821">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Orbit Encounter Lab</title>
+  <script src="content.js" defer></script>
+  <script src="measurements.js" defer></script>
+  <script src="gpu-content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-text="skip">Skip to content</a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="#main"><img src="icon.svg" width="32" height="32" alt=""><span>Orbit Encounter Lab</span></a>
+      <nav data-label="nav" aria-label="Sections">
+        <a href="#encounters" data-text="navEncounters">Encounters</a>
+        <a href="#method" data-text="navMethod">Method</a>
+        <a href="#sampling" data-text="navSampling">Sampling</a>
+        <a href="#sources" data-text="navSources">Data</a>
+      </nav>
+      <label class="locale">
+        <span class="sr" data-text="language">Language</span>
+        <select id="lang">
+          <option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="de" lang="de">Deutsch</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-wrap">
+        <div class="intro">
+          <p class="eyebrow" data-text="eyebrow">Celestial mechanics · Numerical experiments</p>
+          <h1 data-text="title">Tracing asteroid encounters with Earth</h1>
+          <p class="lead" data-text="lead">Archived experiments with two nominal orbits show how force models, numerical clocks and event detection affect computed close approaches.</p>
+          <a class="action" href="#encounters" data-text="explore">Explore the encounters</a>
+        </div>
+        <figure class="flyby">
+          <svg viewBox="0 0 640 420" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#92bfcd" stroke-opacity=".14"/></pattern>
+              <radialGradient id="earth" cx=".28" cy=".29" r=".82"><stop stop-color="#9de9d9"/><stop offset=".55" stop-color="#34858b"/><stop offset="1" stop-color="#142d3d"/></radialGradient>
+              <linearGradient id="orbit"><stop stop-color="#be8c59" stop-opacity=".35"/><stop offset=".6" stop-color="#ffbf81"/><stop offset="1" stop-color="#ffbf81" stop-opacity=".42"/></linearGradient>
+              <clipPath id="globe"><circle cx="350" cy="219" r="44"/></clipPath>
+            </defs>
+            <rect width="640" height="420" fill="url(#grid)"/>
+            <g fill="none" stroke="#8bd2d0" stroke-opacity=".3">
+              <circle cx="350" cy="219" r="76"/><circle cx="350" cy="219" r="111"/><circle cx="350" cy="219" r="146"/><circle cx="350" cy="219" r="181"/>
+              <path d="M350 17v404M135 219h432" stroke-dasharray="3 7"/>
+            </g>
+            <circle cx="350" cy="219" r="44" fill="url(#earth)" stroke="#a1ece3"/>
+            <g clip-path="url(#globe)" fill="none" stroke="#bce9df" stroke-opacity=".42">
+              <ellipse cx="350" cy="219" rx="26" ry="44"/><path d="M307 206q43 12 86 0m-86 26q43-12 86 0m-87-13h88m-44-44v88"/>
+            </g>
+            <path d="M29 344C161 300 227 213 279 150S430 67 611 92" fill="none" stroke="url(#orbit)" stroke-width="2.6"/>
+            <path d="M350 219L286 144" stroke="#ffbf81" stroke-dasharray="4 5"/>
+            <circle cx="286" cy="144" r="11" fill="#ffbf81" fill-opacity=".12" stroke="#ffbf81"/>
+            <circle cx="286" cy="144" r="3.5" fill="#ffe1b8"/>
+          </svg>
+          <figcaption data-text="schematic">Earth flyby schematic · geometry and scale are illustrative</figcaption>
+        </figure>
+      </div>
+    </section>
+    <noscript><p class="shell">Enable JavaScript to view the archived figures and change the language.</p></noscript>
+    <section class="shell section" id="encounters">
+      <p class="eyebrow" data-text="archive">Archived trajectories</p>
+      <div class="section-head">
+        <h2 data-text="encountersTitle">Two nominal orbits</h2>
+        <p data-text="encountersIntro"></p>
+      </div>
+      <div class="object-switch" role="group" data-label="objectLabel">
+        <button type="button" data-body="eros" aria-pressed="false" data-text="eros"></button>
+        <button type="button" data-body="apophis" aria-pressed="true" data-text="apophis"></button>
+      </div>
+      <div class="encounter-panel" id="object-panel" aria-live="polite">
+        <div id="object-note"></div>
+        <figure class="plot">
+          <div class="figure-title" data-text="minimaTitle"></div>
+          <svg id="minima" viewBox="0 0 640 300" role="img"></svg>
+          <figcaption data-text="minimaCaption"></figcaption>
+          <p class="caption"><a id="minima-source"></a></p>
+          <details><summary data-text="table"></summary><div id="minima-table"></div></details>
+        </figure>
+      </div>
+    </section>
+    <section class="section method" id="method">
+      <div class="shell">
+        <p class="eyebrow" data-text="methodLabel"></p>
+        <div class="section-head">
+          <h2 data-text="methodTitle"></h2>
+          <p data-text="methodIntro"></p>
+        </div>
+        <article class="formula-row">
+          <div><h3 data-text="forceTitle"></h3><p data-text="forceText"></p></div>
+          <div class="equation"><math display="block">
+            <mrow><mi mathvariant="bold">a</mi><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder>
+              <mfrac><mrow><mi>G</mi><msub><mi>m</mi><mi>j</mi></msub><mo>(</mo><msub><mi mathvariant="bold">r</mi><mi>j</mi></msub><mo>−</mo><mi mathvariant="bold">r</mi><mo>)</mo></mrow>
+                <msup><mrow><mo>‖</mo><msub><mi mathvariant="bold">r</mi><mi>j</mi></msub><mo>−</mo><mi mathvariant="bold">r</mi><mo>‖</mo></mrow><mn>3</mn></msup></mfrac>
+              <mo>+</mo><msub><mi mathvariant="bold">a</mi><mtext>EIH</mtext></msub><mo>+</mo><msub><mi mathvariant="bold">a</mi><msub><mi>J</mi><mn>2</mn></msub></msub><mo>+</mo><msub><mi mathvariant="bold">a</mi><mtext>NG</mtext></msub>
+            </mrow>
+          </math></div>
+        </article>
+        <article class="formula-row">
+          <div><h3 data-text="radauTitle"></h3><p data-text="radauText"></p></div>
+          <div class="equation">
+            <math display="block"><mrow>
+              <mi mathvariant="bold">q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><msub><mi mathvariant="bold">q</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi><mi>u</mi><msub><mi mathvariant="bold">v</mi><mn>0</mn></msub><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup>
+              <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>13</mn></munderover><msub><mi mathvariant="bold">a</mi><mi>i</mi></msub>
+              <msubsup><mo>∫</mo><mn>0</mn><mi>u</mi></msubsup><mo>(</mo><mi>u</mi><mo>−</mo><mi>s</mi><mo>)</mo><msub><mi>L</mi><mi>i</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mi>d</mi><mi>s</mi>
+            </mrow></math>
+          </div>
+        </article>
+        <article class="formula-row">
+          <div><h3 data-text="adaptiveTitle"></h3><p data-text="adaptiveText"></p><p><a href="data/everhart27_adaptive_apophis.json" data-text="sourceAdaptive"></a></p></div>
+          <div class="equation">
+            <math display="block"><mrow>
+              <mi>R</mi><mo>=</mo><mi>max</mi><mo>(</mo>
+              <mfrac><mrow><mo>‖</mo><msub><mi mathvariant="bold">r</mi><mi>h</mi></msub><mo>−</mo><msub><mi mathvariant="bold">r</mi><mrow><mi>h</mi><mo>/</mo><mn>2</mn><mo>×</mo><mn>2</mn></mrow></msub><mo>‖</mo></mrow><msub><mi>B</mi><mi>r</mi></msub></mfrac>
+              <mo>,</mo>
+              <mfrac><mrow><mo>‖</mo><msub><mi mathvariant="bold">v</mi><mi>h</mi></msub><mo>−</mo><msub><mi mathvariant="bold">v</mi><mrow><mi>h</mi><mo>/</mo><mn>2</mn><mo>×</mo><mn>2</mn></mrow></msub><mo>‖</mo></mrow><msub><mi>B</mi><mi>v</mi></msub></mfrac>
+              <mo>)</mo>
+            </mrow></math>
+          </div>
+        </article>
+        <div class="paired">
+          <article class="plot">
+            <h3 data-text="stepTitle"></h3><p data-text="stepText"></p>
+            <div id="step-chart"></div>
+            <p class="caption" data-text="stepCaption"></p>
+            <p class="caption"><a href="data/everhart27_postflyby.json" data-text="sourcePost"></a></p>
+          </article>
+          <article class="plot">
+            <h3 data-text="clockTitle"></h3><p data-text="clockText"></p>
+            <div class="equation clock-equation">
+              <math display="block"><mrow><mi>t</mi><mo>=</mo><msub><mi>T</mi><mi mathvariant="normal">ref</mi></msub><mo>+</mo><mi>δ</mi><mi>t</mi></mrow></math>
+            </div>
+            <div id="clock-chart"></div>
+            <p class="caption" data-text="clockCaption"></p>
+            <p class="caption"><a href="data/everhart27_clock_benchmark.json" data-text="sourceClock"></a></p>
+          </article>
+        </div>
+        <article class="formula-row locator">
+          <div><h3 data-text="rootTitle"></h3><p data-text="rootText"></p></div>
+          <div><div class="equation">
+            <math display="block"><mrow>
+              <mi>g</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi mathvariant="bold">r</mi><mo>·</mo><mi mathvariant="bold">v</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msup><mrow><mo>‖</mo><mi mathvariant="bold">r</mi><mo>‖</mo></mrow><mn>2</mn></msup>
+            </mrow></math>
+          </div><p data-text="rootTest"></p></div>
+        </article>
+        <div class="plot locator-results">
+          <h3 data-text="locTitle"></h3>
+          <div id="locator-table" class="table-wrap"></div>
+          <p class="caption" data-text="locCaption"></p>
+        </div>
+      </div>
+    </section>
+    <section class="section shell" id="sampling">
+      <p class="eyebrow" data-text="samplingLabel"></p>
+      <div class="section-head">
+        <h2 data-text="samplingTitle"></h2>
+        <p data-text="samplingIntro"></p>
+      </div>
+      <article class="formula-row">
+        <div><h3 data-text="estimateTitle"></h3><p data-text="estimateText"></p></div>
+        <div class="equation">
+          <math display="block"><mrow>
+            <mover><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+            <msub><mi mathvariant="double-struck">1</mi><mi>A</mi></msub><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>)</mo>
+            <mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>)</mo></mrow><mrow><mi>q</mi><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>)</mo></mrow></mfrac>
+          </mrow></math>
+          <math display="block"><mrow>
+            <mi>SE</mi><mo>(</mo><mover><mi>p</mi><mo>^</mo></mover><mo>)</mo><mo>=</mo><mfrac><msub><mi>s</mi><mi>Y</mi></msub><msqrt><mi>N</mi></msqrt></mfrac>
+          </mrow></math>
+        </div>
+      </article>
+      <p class="caption" data-text="samplingScope"></p>
+      <article class="formula-row">
+        <div><h3 data-text="dopTitle"></h3><p data-text="dopText"></p></div>
+        <div class="equation">
+          <math display="block"><mrow>
+            <msubsup><mi mathvariant="bold">k</mi><mi>i</mi><mrow><mo>(</mo><mi>ℓ</mi><mo>)</mo></mrow></msubsup>
+            <mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>t</mi><mi>n</mi></msub><mo>+</mo><msub><mi>c</mi><mi>i</mi></msub><mi>h</mi><mo>,</mo>
+            <msubsup><mi mathvariant="bold">y</mi><mi>n</mi><mrow><mo>(</mo><mi>ℓ</mi><mo>)</mo></mrow></msubsup><mo>+</mo><mi>h</mi>
+            <munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow></munder>
+            <msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msubsup><mi mathvariant="bold">k</mi><mi>j</mi><mrow><mo>(</mo><mi>ℓ</mi><mo>)</mo></mrow></msubsup><mo>)</mo>
+          </mrow></math>
+          <math display="block"><mrow>
+            <msubsup><mi mathvariant="bold">y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo>(</mo><mi>ℓ</mi><mo>)</mo></mrow></msubsup>
+            <mo>=</mo><msubsup><mi mathvariant="bold">y</mi><mi>n</mi><mrow><mo>(</mo><mi>ℓ</mi><mo>)</mo></mrow></msubsup><mo>+</mo><mi>h</mi>
+            <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>12</mn></munderover>
+            <msub><mi>b</mi><mi>i</mi></msub><msubsup><mi mathvariant="bold">k</mi><mi>i</mi><mrow><mo>(</mo><mi>ℓ</mi><mo>)</mo></mrow></msubsup>
+          </mrow></math>
+        </div>
+      </article>
+      <div class="gpu" id="gpu" hidden></div>
+    </section>
+    <footer id="sources">
+      <div class="shell foot">
+        <div><h2 data-text="sourcesTitle">Data and reproducibility</h2><p data-text="sourcesText"></p></div>
+        <ul class="source-links">
+          <li><a href="data/everhart27_isolation_eros.json" data-text="sourceEros"></a></li>
+          <li><a href="data/everhart27_isolation_apophis.json" data-text="sourceApophis"></a></li>
+          <li><a href="data/everhart27_adaptive_apophis.json" data-text="sourceAdaptive"></a></li>
+          <li><a href="data/everhart27_postflyby.json" data-text="sourcePost"></a></li>
+          <li><a href="data/everhart27_clock_benchmark.json" data-text="sourceClock"></a></li>
+          <li><a href="https://github.com/DerAndr/orbit-encounter-lab" data-text="sourceRepo"></a></li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

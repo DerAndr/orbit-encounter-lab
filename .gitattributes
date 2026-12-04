@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# The provenance manifests cover these exact bytes on every platform.
+/src/orbit_encounter_lab/data/*.json -text
+/docs/data/*.json -text
+/hardware/*.json -text
