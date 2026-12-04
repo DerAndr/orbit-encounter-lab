@@ -11,6 +11,9 @@
   <script src="content.js" defer></script>
   <script src="measurements.js" defer></script>
   <script src="gpu-content.js" defer></script>
+  <script src="apophis-clock-content.js" defer></script>
+  <script src="apophis-clock.js" defer></script>
+  <script src="lab-log.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -21,7 +24,9 @@
       <nav data-label="nav" aria-label="Sections">
         <a href="#encounters" data-text="navEncounters">Encounters</a>
         <a href="#method" data-text="navMethod">Method</a>
+        <a href="#apophis-clock" data-apophis-text="nav">Apophis clock</a>
         <a href="#sampling" data-text="navSampling">Sampling</a>
+        <a id="lab-log-nav" href="#versions">Lab log</a>
         <a href="#sources" data-text="navSources">Data</a>
       </nav>
       <label class="locale">
@@ -145,6 +150,7 @@
             <div id="clock-chart"></div>
             <p class="caption" data-text="clockCaption"></p>
             <p class="caption"><a href="data/everhart27_clock_benchmark.json" data-text="sourceClock"></a></p>
+            <p class="caption"><a href="#apophis-clock" data-apophis-text="explore">Explore the Apophis clock experiment</a></p>
           </article>
         </div>
         <article class="formula-row locator">
@@ -159,6 +165,69 @@
           <h3 data-text="locTitle"></h3>
           <div id="locator-table" class="table-wrap"></div>
           <p class="caption" data-text="locCaption"></p>
+        </div>
+      </div>
+    </section>
+    <section class="section clock-exhibit" id="apophis-clock" aria-labelledby="apophis-title">
+      <div class="shell">
+        <p class="eyebrow" data-apophis-text="eyebrow">Apophis · JPL orbit solution 220</p>
+        <h2 id="apophis-title" data-apophis-text="title">From nanoseconds to 5,571 km</h2>
+        <p class="lead" data-apophis-text="intro"></p>
+        <div class="clock-stages">
+          <article class="plot">
+            <h3 data-apophis-text="step"></h3>
+            <strong id="apophis-step"></strong>
+            <p data-apophis-text="stepText"></p>
+          </article>
+          <article class="plot">
+            <h3 data-apophis-text="flyby"></h3>
+            <strong id="apophis-drift"></strong>
+            <p data-apophis-value="driftText"></p>
+          </article>
+          <article class="plot">
+            <h3 data-apophis-text="return"></h3>
+            <strong id="apophis-minimum"></strong>
+            <p data-apophis-text="returnText"></p>
+          </article>
+        </div>
+        <p class="clock-growth" data-apophis-value="growth"></p>
+        <figure class="plot clock-figure" aria-labelledby="apophis-figure-title">
+          <div class="clock-figure-head">
+            <div>
+              <h3 id="apophis-figure-title" data-apophis-text="figure"></h3>
+              <p data-apophis-text="figureText"></p>
+            </div>
+            <div class="object-switch" role="group" data-apophis-label="window">
+              <button type="button" id="apophis-all" aria-pressed="true" disabled>2021–2036</button>
+              <button type="button" id="apophis-zoom" data-apophis-text="zoom" aria-pressed="false" disabled></button>
+            </div>
+          </div>
+          <svg id="apophis-plot" role="img" aria-labelledby="apophis-figure-title" aria-describedby="apophis-figure-status" hidden></svg>
+          <label for="apophis-epoch" data-apophis-text="epoch"></label>
+          <input type="range" id="apophis-epoch" min="0" max="0" step="1" value="0" disabled>
+          <output id="apophis-readout" for="apophis-epoch"></output>
+          <figcaption id="apophis-figure-status" role="status"></figcaption>
+        </figure>
+        <div class="clock-results">
+          <section class="plot">
+            <h3 data-apophis-text="results"></h3>
+            <dl class="metrics">
+              <div><dt data-apophis-text="position"></dt><dd id="apophis-position"></dd></div>
+              <div><dt data-apophis-text="geocentric"></dt><dd id="apophis-geocentric"></dd></div>
+              <div><dt data-apophis-text="minima"></dt><dd id="apophis-minima"></dd></div>
+              <div><dt data-apophis-text="timing"></dt><dd id="apophis-timing"></dd></div>
+            </dl>
+          </section>
+          <section class="plot">
+            <h3 data-apophis-text="control"></h3>
+            <p data-apophis-value="controlText"></p>
+            <p data-apophis-value="prsText"></p>
+            <p data-apophis-text="cadText"></p>
+            <p class="caption">
+              <a href="data/apophis-clock-trace.json" data-apophis-text="traceSource"></a> ·
+              <a href="data/ias15_modes_strict_result.json" data-apophis-text="modeSource"></a>
+            </p>
+          </section>
         </div>
       </div>
     </section>
@@ -201,6 +270,10 @@
         </div>
       </article>
       <div class="gpu" id="gpu" hidden></div>
+    </section>
+    <section class="section shell" id="versions" aria-labelledby="lab-log-title">
+      <h2 id="lab-log-title">Lab log</h2>
+      <div id="lab-log-content"></div>
     </section>
     <footer id="sources">
       <div class="shell foot">

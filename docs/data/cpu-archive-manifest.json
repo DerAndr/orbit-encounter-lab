@@ -22,5 +22,11 @@
   "everhart27_clock_benchmark.json": {
     "sha256": "93beae79c89371be3388f2126f2225a3d31eb31a67640fb92e3c45407dd395bc",
     "original_archive_sha256": "93beae79c89371be3388f2126f2225a3d31eb31a67640fb92e3c45407dd395bc"
+  },
+  "apophis-clock-trace.json": {
+    "sha256": "54ab89326cf9a97a9031c69f026fef26137f0f3efdb6bc8a35786319553388a9",
+    "original_archive_sha256": "eb907520b88a295a4417623fbb1699b0ea1e1f8c76ca7492ac4d2f6e992bdedc",
+    "floor_archive_sha256": "f161eb2ec2718d307d4e0dbd46b8430ffbac7445f681ca4dddc8dc778d26f29d",
+    "fixed_epoch_archive_sha256": "4ddb5a9ff129520bb217a34e2f62cec64537c669434dff522dabeae95d490884"
   }
 }

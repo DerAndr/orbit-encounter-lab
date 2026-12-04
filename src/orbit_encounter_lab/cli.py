@@ -92,6 +92,8 @@ def main():
     clocks = sub.add_parser("clocks", help="Compare clock arithmetic and step refinement")
     clocks.add_argument("--output", type=Path, required=True)
     clocks.add_argument("--jobs", type=int, default=1)
+    trace = sub.add_parser("apophis-clock-trace", help="Reintegrate the IAS15 clock-floor experiment")
+    trace.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "fetch":
@@ -106,6 +108,10 @@ def main():
             require_assets()
             from .everhart27_clock_benchmark import benchmark
             benchmark(args.output, args.jobs)
+        elif args.command == "apophis-clock-trace":
+            require_assets()
+            from .apophis_clock_trace import run as run_clock_trace
+            run_clock_trace(args.output)
         else:
             run(args)
     except (OSError, ValueError, ImportError) as error:

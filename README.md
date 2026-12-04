@@ -29,6 +29,7 @@ orbit-lab run Eros --method isolation --output eros.json
 orbit-lab run Apophis --method isolation --output apophis.json
 orbit-lab run Apophis --method adaptive --output adaptive.json
 orbit-lab run Apophis --method ias15 --output ias15.json
+orbit-lab apophis-clock-trace --output apophis-clock-trace.json
 orbit-lab clocks --output clocks.json
 orbit-lab postflyby --output postflyby.json
 ```
@@ -36,6 +37,8 @@ orbit-lab postflyby --output postflyby.json
 Each command integrates anew from the frozen SBDB covariance epoch using JPL ephemeris coefficients and reports its measured results. The Eros locator run is short. The Apophis isolation run uses a 45-minute step after November 25, 2028 and can take minutes. The clock and post-flyby comparisons repeat complete integrations and take longer. The adaptive profile uses local clocks, an eight-subinterval event scan and absolute full-step versus two-half-step discrepancy budgets of 2e-7 m in position and 5e-8 mm/s in velocity. The IAS15 command compares `global` and `prs23` control modes at a strict 1e-12 tolerance for Apophis, two time origins and two sampling protocols. `orbit-lab run --help` lists profile controls. `python -m orbit_encounter_lab` is equivalent to `orbit-lab`.
 
 The frozen data and published archives are described in [CPU data provenance](docs/data/CPU-PROVENANCE.md). The pipeline compares nominal minima of the Earth-relative distance with JPL CAD and independent Horizons or mission SPK measurements. Differences also reflect force models and input precision. Agreement on one numerical trajectory does not establish a general completeness guarantee, and nominal distances cannot estimate impact probability. Timing and low-order floating-point digits may vary across machines and builds.
+
+The Apophis clock trace command runs the strict IAS15 pair and four floor controls from the same frozen SBDB orbit 220 initial state. Compare the output with the [Apophis clock trace archive](docs/data/apophis-clock-trace.json). It reports the same 147 TDB samples, the two types of encounter comparison and the control runs. The command performs six propagations and requires the ASSIST and REBOUND runtimes and assets from the installation steps.
 
 ## Windows CPU/CUDA benchmark
 

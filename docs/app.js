@@ -191,6 +191,8 @@
     });
     document.getElementById("locator-table").replaceChildren(makeTable(lex.locCols, locatorRows, lex.locTitle));
     drawGpu(lex);
+    window.renderApophisClock(lang);
+    window.renderLabLog?.(lang);
   }
 
   for (const button of bodyButtons) {

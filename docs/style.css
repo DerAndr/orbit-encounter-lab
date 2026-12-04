@@ -100,6 +100,7 @@ td { font-variant-numeric: tabular-nums; color: var(--muted); }
 .gpu-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; margin-top: 1rem; }
 .gpu-group { border-top: 1px solid var(--line); padding-top: .85rem; min-width: 0; }
 .gpu-group table { margin-top: .55rem; }
+.gpu-group th, .gpu-group td { overflow-wrap: anywhere; }
 .gpu-group h4 { margin: 0 0 .4rem; }
 footer { border-top: 1px solid var(--line); background: var(--deep); }
 .foot { padding-block: 2.5rem 3rem; display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem 3rem; }
@@ -121,3 +122,34 @@ footer { border-top: 1px solid var(--line); background: var(--deep); }
 .gpu-chart { padding: .8rem 1rem 1rem; margin-top: 1rem; background: var(--deep); border: 1px solid var(--line); border-radius: .3rem; }
 .gpu-fill { background: var(--peach); }
 .clock-equation { margin-top: .8rem; }
+.clock-exhibit { border-bottom: 1px solid var(--line); }
+.clock-exhibit .lead { max-width: 54rem; }
+.clock-stages, .clock-results { display: grid; gap: 1rem; }
+.clock-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.clock-stages article, .clock-results section { background: var(--deep); }
+.clock-stages strong {
+  display: block;
+  color: var(--peach);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-block: .7rem;
+}
+.clock-growth { margin-block: 1.35rem; max-width: 68rem; }
+.clock-figure-head { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.clock-figure-head .object-switch { margin: 0; align-self: start; }
+.clock-figure button:disabled, .clock-figure input:disabled { opacity: .65; cursor: default; }
+.clock-figure svg text { font-size: 13px; }
+.clock-figure .clock-path { fill: none; stroke: var(--mint); stroke-width: 1.5; }
+.clock-figure .clock-flyby { stroke: var(--peach); stroke-dasharray: 4 5; }
+.clock-figure label { display: block; font-weight: 650; }
+.clock-figure input { display: block; width: 100%; margin: .55rem 0; accent-color: var(--peach); }
+.clock-figure output { display: block; min-height: 1.6em; color: var(--text); font-variant-numeric: tabular-nums; }
+.clock-results { margin-top: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lab-log-list { max-width: 76ch; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.lab-log-list li { padding: 1rem 0; border-top: 1px solid var(--line); }
+.lab-log-list h3 { margin: 0 0 .45rem; }
+.lab-log-list .caption { margin: .25rem 0; }
+@media (max-width: 47rem) {
+  .clock-stages, .clock-results { grid-template-columns: minmax(0, 1fr); }
+}

@@ -12,5 +12,18 @@ The [CPU archive manifest](cpu-archive-manifest.json) lists SHA-256 digests of t
 | [Apophis isolation](everhart27_isolation_apophis.json) | `orbit-lab run Apophis --method isolation --output apophis.json` |
 | [Apophis adaptive steps](everhart27_adaptive_apophis.json) | `orbit-lab run Apophis --method adaptive --output adaptive.json` |
 | [Apophis strict IAS15 controls](ias15_modes_strict_result.json) | `orbit-lab run Apophis --method ias15 --output ias15.json` |
+| [Apophis IAS15 clock trace and floor controls](apophis-clock-trace.json) | `orbit-lab apophis-clock-trace --output apophis-clock-trace.json` |
 | [Local clocks](everhart27_clock_benchmark.json) | `orbit-lab clocks --output clocks.json` |
 | [Apophis post-flyby step control](everhart27_postflyby.json) | `orbit-lab postflyby --output postflyby.json` |
+
+## Apophis IAS15 clock trace
+
+The compact JSON uses 147 same-epoch snapshots of a forward propagation from JD 2459215.5 TDB. Both trajectories start at the stored barycentric state in `initial_ssb_icrf_au_aud` from frozen SBDB solution 220 and use ASSIST 1.2.3, REBOUND 4.5.0, IAS15 `global`, ε = 10⁻¹² and a floor of 0.0001 days. Forces are identical across the pair, including the SBDB A₁/A₂ terms, the 11-source EIH configuration and the Earth J₂ gate with the pole of date. The independent variable uses a numerical origin of JD 2451545.0 or JD 2462240.5. Every signed pair difference is the J2000 result minus the encounter-near result.
+
+`samples` uses TDB throughout and gives the position and velocity separation norms and cumulative signed clock defects. The signed defect on one accepted step is the change in the stored clock minus the step size used for the state update. Each sample sums complete steps ending at or before that epoch. The passive observer computes the added samples in a separate buffer while preserving the original 751 requests, including the starting state. The archived replay returned exact matches at the original requests and at the archived heliocentric checkpoints. The fresh command validates equality with standard ASSIST dense output at the original requests and recomputes the 147 plotted samples without consuming the archive. The manifest preserves the SHA-256 digests of the original passive trace, floor runs and fixed-epoch baseline.
+
+`events` uses the 2029 and 2036 JPL CAD epochs for comparisons of fixed-epoch geocentric range and the norm of the position difference. The minima use independently located stationary points on each trajectory, with cubic Hermite interpolation on a 30-second grid and a bracket of ±1,200 seconds around each CAD epoch. In 2036, the fixed-epoch range difference is −5,570.841 km, the position difference norm is 5,889.280 km, and the difference between minimum ranges is −5,570.874 km.
+
+`controls` compares the original floor with the adjacent multiples of the binary clock tick at the 2029 flyby. Shifting that floor by −61.104 ns or +96.057 ns changes the signed 2036 minimum-range difference to +0.578493 km or +0.894176 km. These controls quantify a numerical mechanism for this pair of integrations. The difference between the JPL mission ephemeris and the CAD range is a separate comparison.
+
+On the checked WSL2 x86-64 build, a fresh run matched the published initial vector, all sample fields, both event comparisons, all control results and all step statistics it measured exactly. `archive_state_max_abs_AU_or_AUd` records the historical replay check against saved states. The public command regenerates the data from the frozen inputs without those saved states.
