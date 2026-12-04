@@ -102,6 +102,7 @@ class SiteTest(unittest.TestCase):
         expect(zoom).to_be_enabled()
         path = page.locator("#apophis-plot .clock-path")
         expect(path).to_be_visible()
+        expect(page.locator("#apophis-static-plot")).to_be_hidden()
         points = path.get_attribute("points")
         self.assertGreater(len(points.split()), 2)
         zoom.click()
@@ -179,6 +180,13 @@ class SiteTest(unittest.TestCase):
         eros.click()
         expect(eros).to_have_attribute("aria-pressed", "true")
         expect(page.locator("#minima circle:visible")).to_have_count(5)
+
+    def test_method_and_gpu_charts_render(self):
+        page = self.page()
+        self.visit(page, "ru", "method")
+        for chart in ("#step-chart", "#clock-chart", ".gpu-chart"):
+            with self.subTest(chart=chart):
+                expect(page.locator(f"{chart} .bar-fill:visible").first).to_be_visible()
 
 
 if __name__ == "__main__":
