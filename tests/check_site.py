@@ -12,17 +12,36 @@ from playwright.sync_api import expect, sync_playwright
 
 
 LOG_COPY = {
-    "en": ("Lab log", "Lab log", "Traced the IAS15 clock error"),
-    "ru": ("Журнал лаборатории", "Журнал", "Проследили ошибку часов IAS15"),
-    "de": ("Laborjournal", "Laborjournal", "Den IAS15-Uhrfehler nachverfolgt"),
+    "en": ("Lab log", "Lab log", "Published the calculation flow, the new mathematics and the updated results"),
+    "ru": ("Журнал лаборатории", "Журнал", "Опубликовали схему расчётов, новую математику и обновлённые результаты"),
+    "de": ("Laborjournal", "Laborjournal", "Ablauf der Rechnungen, neue Mathematik und aktualisierte Ergebnisse veröffentlicht"),
 }
+SECTIONS = {
+    "en": {"turnover": "Updated calculations", "math": "New mathematics", "flow": "Calculation flow"},
+    "ru": {"turnover": "Обновлённые расчёты", "math": "Новая математика", "flow": "Схема расчётов"},
+    "de": {"turnover": "Aktualisierte Rechnungen", "math": "Neue Mathematik", "flow": "Ablauf der Rechnungen"},
+}
+LOG_ROWS = 11
 TRACE = "**/data/apophis-clock-trace.json*"
 MODE_RESULTS = "**/data/ias15_modes_strict_result.json*"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
     def log_message(self, format, *args):
         pass
+
+
+class QuietServer(ThreadingHTTPServer):
+    request_queue_size = 128
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        import sys
+        if isinstance(sys.exception(), (ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
 
 
 class SiteTest(unittest.TestCase):
@@ -31,7 +50,7 @@ class SiteTest(unittest.TestCase):
         cls.base_url = os.environ.get("ORBIT_TEST_SITE_URL")
         if not cls.base_url:
             docs = Path(__file__).resolve().parents[1] / "docs"
-            server = ThreadingHTTPServer(
+            server = QuietServer(
                 ("127.0.0.1", 0), partial(QuietHandler, directory=docs)
             )
             cls.addClassCleanup(server.server_close)
@@ -59,13 +78,60 @@ class SiteTest(unittest.TestCase):
         expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
         expect(page.get_by_role("link", name=nav, exact=True)).to_have_attribute("href", "#versions")
         rows = page.locator("#versions .lab-log-list > li:visible")
-        expect(rows).to_have_count(6)
+        expect(rows).to_have_count(LOG_ROWS)
         expect(rows.first.get_by_role("heading", name=first, exact=True)).to_be_visible()
         for row in rows.all():
             headings = row.get_by_role("heading", level=3)
             expect(headings).to_have_count(1)
             self.assertTrue(headings.inner_text().strip())
             self.assertTrue(any(text.strip() for text in row.locator("p:visible").all_inner_texts()))
+
+    def check_sections(self, page, lang):
+        titles = SECTIONS[lang]
+        for key, title in titles.items():
+            expect(page.get_by_role("heading", name=title, exact=True, level=2)).to_be_visible()
+        expect(page.locator("#turnover table:visible")).to_have_count(7)
+        expect(page.locator("#math .formula-row:visible")).to_have_count(8)
+        expect(page.locator("#math math")).not_to_have_count(0)
+        expect(page.locator("#flow .flow-diagram svg:visible")).to_have_count(1)
+        expect(page.locator("#flow table:visible")).to_have_count(1)
+        expect(page.locator("#flow .flow-stage:visible")).to_have_count(21)
+        for table in page.locator("#turnover table:visible").all():
+            self.assertGreater(table.locator("tbody tr").count(), 0)
+            self.assertEqual(table.locator("thead th").count() > 1, True)
+        for stage in page.locator("#flow .flow-stage:visible").all():
+            self.assertGreater(stage.locator(".flow-mods li").count(), 0)
+            self.assertTrue(stage.get_by_role("heading", level=4).inner_text().strip())
+        for nav, key in (("#turnover", "turnover"), ("#math", "math"), ("#flow", "flow")):
+            expect(page.locator(f"header nav a[href='{nav}']")).to_have_count(1)
+
+    def test_new_sections_direct_links_and_language_switch(self):
+        page = self.page()
+        for lang in SECTIONS:
+            with self.subTest(lang=lang):
+                self.visit(page, lang, "turnover")
+                self.check_sections(page, lang)
+        for lang in ("de", "ru", "en"):
+            page.locator("#lang").select_option(lang)
+            expect(page).to_have_url(re.compile(rf"\?lang={lang}#turnover$"))
+            self.check_sections(page, lang)
+
+    def test_new_sections_without_javascript_and_main_app(self):
+        page = self.page(java_script_enabled=False)
+        self.visit(page, "ru", "flow")
+        self.check_sections(page, "en")
+        page = self.page()
+        page.route("**/app.js*", lambda route: route.abort())
+        page.route("**/apophis-clock.js*", lambda route: route.abort())
+        self.visit(page, "de", "math")
+        self.check_sections(page, "de")
+
+    def test_turnover_data_link_is_served(self):
+        page = self.page()
+        self.visit(page, "en", "turnover")
+        response = page.request.get(f"{self.base_url}data/turnover-studies.json")
+        self.assertEqual(response.status, 200)
+        self.assertEqual(response.json()["schema_version"], 1)
 
     def test_log_direct_links_and_language_switch(self):
         page = self.page()

@@ -21,7 +21,9 @@ python hardware/benchmark.py --repeats 5 --cpu-model 'Intel Core i7-10750H' --ou
 
 The benchmark fails if the CUDA path fails. For a quicker reproduction, use `--scales 0.5 --repeats 2`. OpenMP uses static scheduling with dynamic adjustment disabled. The run writes per-clone minimum distances, raw timing repetitions, uncertainty estimates, and the input and ephemeris hashes. See the [archived measurement](../docs/data/gpu-benchmark.json).
 
-Use python hardware/verify_archive.py from the repository root to recalculate class counts, weighted sampling errors, paired differences and warm timing ratios from the archived evidence. This offline consistency check uses only the Python standard library and runs without a GPU.
+Use python hardware/verify_archive.py from the repository root to recalculate class counts, weighted sampling errors, paired differences and warm timing ratios from the archived evidence. Use `python hardware/paired_transitions.py` to compute the paired directional transition counts and weighted probability-mass changes between mesh scales 0.50 and 0.25 (`598 -> 597` hits, zero-based clone 485 changing from impact to flyby with mass `4.601806385e-9`). Both offline consistency checks use only the Python standard library and run without a GPU.
+
+For a standalone rare-event estimator calibration check against an exact standard-normal probability (`|z|` in `[3.80, 3.95]`, total mass `0.000066544895`), run `python hardware/analytic_coverage.py`. It compares direct Monte Carlo, known-branch defensive importance sampling, an intentionally omitted branch, and blind branch discovery across 64 independent repeats of 32,768 draws, including empirical 95% confidence-interval coverage and a paired `0.01` coordinate-rounding perturbation.
 
 ## Recreate the importance sample
 

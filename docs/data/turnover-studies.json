@@ -1,0 +1,1219 @@
+{
+ "schema_version": 1,
+ "description": "Verified aggregates of the single-force, held-out-object, multi-fidelity, GRSS/ASSIST and CAD studies. Condensed from local result archives; per-clone arrays are not published.",
+ "event_radius_km": 6378.1363,
+ "source_result_sha256": {
+  "apophis_force_ladder_result.json": "6892b04d99d7b8f409db7ec160b778b8c93fb0e043f395766bf0f172c94b4591",
+  "paired_gm3_2013_result.json": "d0662c6d2eb6f70fb1f58225d7712345155fa0f2abdb262ef7bb7de00840de30",
+  "paired_os2026_result.json": "934e8d2806ec482127fbdbfd5d91a3cccf02e35b3d66749ed08207f42a211772",
+  "apophis_blind_discovery_result.json": "462a1bf35b267cf230a0b0be33b021e701039564aa7a2384485d4aee7becffeb",
+  "multifidelity_selective_result.json": "2d7c4d4ff409fea7a671c0fe36d24b77e03db0ca9895982eda42afff0b554cee",
+  "grss_continuous_result.json": "f5ffa7c7ef8180d76702a333fb4a51d563da019d250193930aa6afc0427036fb",
+  "apophis_cad214_forensics_result.json": "3c29463c879cc46e8f6dbbea63ea7fb4122d9ddc98b3783fc2357900293fd5c8",
+  "analytic_coverage_result.json": "3a1f80f754c54a3ae279f02faa460d9d4314f603811f92c2fc3a6d2a01068c44",
+  "paired_sx55_result.json": "f4d13a85b0f5aa8c3023b1b2c1b4b6209635a5a38ab508d6d47a890fde70155e"
+ },
+ "kernels_sha256": {
+  "de441": "1e98d6f2d9b756e5d02aa12a22a5edc4511e54a49d236a7baedecdfe63d3c413",
+  "sb441_n16": "fdbeb67641fb43d4ceef84880fde5ecffa2ceaa16443399fa393bbdbee22b617"
+ },
+ "turnover_law": {
+  "statement": "loss fraction b/P0 equals min(1, |shift of the keyhole in a0| / keyhole width)",
+  "transitions": 20,
+  "max_deviation": 0.0004313215240702717,
+  "rows": [
+   {
+    "object": "Apophis 2009",
+    "step": "newtonian_to_solar_1pn",
+    "before": "newtonian",
+    "after": "solar",
+    "shift_a0_m": -3399.7415768679566,
+    "width_a0_m": 4.120928313778028,
+    "ratio_R": 824.9941076386029,
+    "loss_fraction": 1.0,
+    "predicted_min1R": 1.0,
+    "deviation": 0.0,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "solar_1pn_to_eih11",
+    "before": "solar",
+    "after": "eih11",
+    "shift_a0_m": -2.05188852731761,
+    "width_a0_m": 4.1168686579441065,
+    "ratio_R": 0.4984100047394487,
+    "loss_fraction": 0.49880417335388294,
+    "predicted_min1R": 0.4984100047394487,
+    "deviation": 0.00039416861443425377,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "eih11_to_eih11_ast16",
+    "before": "eih11",
+    "after": "eih11_ast16",
+    "shift_a0_m": 2.0398039704166817,
+    "width_a0_m": 4.116994538744745,
+    "ratio_R": 0.49545947929253503,
+    "loss_fraction": 0.49502815776846476,
+    "predicted_min1R": 0.49545947929253503,
+    "deviation": 0.0004313215240702717,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "eih11_ast16_to_fixed_pole_j2",
+    "before": "eih11_ast16",
+    "after": "gravity_fixed_pole_j2",
+    "shift_a0_m": 3.2120584401293857,
+    "width_a0_m": 4.117277770547203,
+    "ratio_R": 0.7801413018831834,
+    "loss_fraction": 0.7798809279323358,
+    "predicted_min1R": 0.7801413018831834,
+    "deviation": 0.0002603739508476588,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "fixed_pole_to_dated_pole_j2",
+    "before": "gravity_fixed_pole_j2",
+    "after": "gravity_mission",
+    "shift_a0_m": 0.004909351240677311,
+    "width_a0_m": 4.117435121548834,
+    "ratio_R": 0.0011923323855144525,
+    "loss_fraction": 0.0012012597811874649,
+    "predicted_min1R": 0.0011923323855144525,
+    "deviation": 8.927395673012303e-06,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "fixed_pole_j2_plus_sun_j2",
+    "before": "gravity_fixed_pole_j2",
+    "after": "gravity_with_sun_j2",
+    "shift_a0_m": 1.3354064779395842,
+    "width_a0_m": 4.117435121548452,
+    "ratio_R": 0.32432969519077093,
+    "loss_fraction": 0.32396314780221,
+    "predicted_min1R": 0.32432969519077093,
+    "deviation": 0.0003665473885609005,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "mission_gravity_plus_a1",
+    "before": "gravity_mission",
+    "after": "mission_plus_a1",
+    "shift_a0_m": -261.4700721314009,
+    "width_a0_m": 4.1174351215486436,
+    "ratio_R": 63.503143197811255,
+    "loss_fraction": 1.0,
+    "predicted_min1R": 1.0,
+    "deviation": 0.0,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "mission_gravity_plus_a2",
+    "before": "gravity_mission",
+    "after": "mission_plus_a2",
+    "shift_a0_m": 2151.743128271255,
+    "width_a0_m": 4.11762394275029,
+    "ratio_R": 522.5691219470708,
+    "loss_fraction": 1.0,
+    "predicted_min1R": 1.0,
+    "deviation": 0.0,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "mission_a1_plus_a2",
+    "before": "mission_plus_a1",
+    "after": "active_mission",
+    "shift_a0_m": 2151.743370078428,
+    "width_a0_m": 4.117561002349566,
+    "ratio_R": 522.577168583683,
+    "loss_fraction": 1.0,
+    "predicted_min1R": 1.0,
+    "deviation": 0.0,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "mission_a2_plus_a1",
+    "before": "mission_plus_a2",
+    "after": "active_mission",
+    "shift_a0_m": -261.4698303242279,
+    "width_a0_m": 4.117749823551213,
+    "ratio_R": 63.49823120112047,
+    "loss_fraction": 1.0,
+    "predicted_min1R": 1.0,
+    "deviation": 0.0,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "mission_gravity_to_active_mission",
+    "before": "gravity_mission",
+    "after": "active_mission",
+    "shift_a0_m": 1890.273297947027,
+    "width_a0_m": 4.117561002349852,
+    "ratio_R": 459.0759667842848,
+    "loss_fraction": 1.0,
+    "predicted_min1R": 1.0,
+    "deviation": 0.0,
+    "note": ""
+   },
+   {
+    "object": "Apophis 2009",
+    "step": "solar_to_gravity_mission",
+    "before": "solar",
+    "after": "gravity_mission",
+    "shift_a0_m": 3.2048832344691345,
+    "width_a0_m": 4.117151889746661,
+    "ratio_R": 0.7784223949693386,
+    "loss_fraction": 0.7781646640883552,
+    "predicted_min1R": 0.7784223949693386,
+    "deviation": 0.0002577308809834644,
+    "note": ""
+   },
+   {
+    "object": "2013 GM3",
+    "step": "newtonian_to_solar_1pn",
+    "before": "newtonian",
+    "after": "solar",
+    "shift_a0_m": -15048.293537510584,
+    "width_a0_m": 97.49054943409327,
+    "ratio_R": 154.35643377601141,
+    "loss_fraction": 1.0,
+    "predicted_min1R": 1.0,
+    "deviation": 0.0,
+    "note": ""
+   },
+   {
+    "object": "2013 GM3",
+    "step": "solar_1pn_to_eih11",
+    "before": "solar",
+    "after": "eih11",
+    "shift_a0_m": 0.15578337819338456,
+    "width_a0_m": 97.49485731566837,
+    "ratio_R": 0.0015978625179068667,
+    "loss_fraction": 0.0016029989649458784,
+    "predicted_min1R": 0.0015978625179068667,
+    "deviation": 5.136447039011697e-06,
+    "note": ""
+   },
+   {
+    "object": "2013 GM3",
+    "step": "eih11_to_gravity_mission",
+    "before": "eih11",
+    "after": "gravity_mission",
+    "shift_a0_m": -84.25079495390156,
+    "width_a0_m": 97.49955083049772,
+    "ratio_R": 0.8641146983371336,
+    "loss_fraction": 0.864105989226464,
+    "predicted_min1R": 0.8641146983371336,
+    "deviation": 8.709110669635756e-06,
+    "note": ""
+   },
+   {
+    "object": "2013 GM3",
+    "step": "solar_to_gravity_mission",
+    "before": "solar",
+    "after": "gravity_mission",
+    "shift_a0_m": -84.09501157570818,
+    "width_a0_m": 97.50008801813992,
+    "ratio_R": 0.8625121606050477,
+    "loss_fraction": 0.8625044763997746,
+    "predicted_min1R": 0.8625121606050477,
+    "deviation": 7.68420527308411e-06,
+    "note": ""
+   },
+   {
+    "object": "2026 OS",
+    "step": "newtonian_to_solar_1pn",
+    "before": "newtonian",
+    "after": "solar",
+    "shift_a0_m": -11213.309103843783,
+    "width_a0_m": 259999.96133687504,
+    "ratio_R": 0.04312811835119851,
+    "loss_fraction": 0.042908702130917326,
+    "predicted_min1R": 0.04312811835119851,
+    "deviation": 0.00021941622028118224,
+    "note": ""
+   },
+   {
+    "object": "2026 OS",
+    "step": "solar_1pn_to_eih11",
+    "before": "solar",
+    "after": "eih11",
+    "shift_a0_m": -143.82528024539033,
+    "width_a0_m": 259895.79557079083,
+    "ratio_R": 0.0005533959482858005,
+    "loss_fraction": 0.0004883516701789337,
+    "predicted_min1R": 0.0005533959482858005,
+    "deviation": 6.504427810686685e-05,
+    "note": ""
+   },
+   {
+    "object": "2026 OS",
+    "step": "eih11_to_gravity_mission",
+    "before": "eih11",
+    "after": "gravity_mission",
+    "shift_a0_m": 39.67887160107877,
+    "width_a0_m": 259920.59825397583,
+    "ratio_R": 0.0001526576649469982,
+    "loss_fraction": 0.00011217593266828738,
+    "predicted_min1R": 0.0001526576649469982,
+    "deviation": 4.048173227871082e-05,
+    "note": ""
+   },
+   {
+    "object": "2026 OS",
+    "step": "solar_to_gravity_mission",
+    "before": "solar",
+    "after": "gravity_mission",
+    "shift_a0_m": -104.1464086443116,
+    "width_a0_m": 259905.7184708142,
+    "ratio_R": 0.0004007084155634175,
+    "loss_fraction": 0.00031534403437432333,
+    "predicted_min1R": 0.0004007084155634175,
+    "deviation": 8.536438118909417e-05,
+    "note": ""
+   }
+  ]
+ },
+ "apophis_2009": {
+  "ephemeris": "DE441 + SB441-N16",
+  "keyhole_width_a0_m": 4.120928313778028,
+  "sigma_a0_m": 3437.3850740092494,
+  "slices": 16,
+  "bracket_tolerance_mm": 1.2030847759032373,
+  "flyby_2029_at_keyhole_center_km": {
+   "newtonian": 36839.02705763377,
+   "solar": 36831.51565597856,
+   "eih11": 36831.51373166233,
+   "eih11_ast16": 36831.49272067279,
+   "gravity_fixed_pole_j2": 36831.84247386597,
+   "gravity_mission": 36831.843545750824,
+   "gravity_with_sun_j2": 36831.835427038095,
+   "mission_plus_a1": 36831.84110935521,
+   "mission_plus_a2": 36831.999187621084,
+   "active_mission": 36831.996665194216
+  },
+  "steps": [
+   {
+    "id": "newtonian_to_solar_1pn",
+    "description": "+ Solar 1PN relativity",
+    "before": "newtonian",
+    "after": "solar",
+    "shift_a0_m": -3399.7415768679566,
+    "width_a0_m": 4.120928313778028,
+    "edge_gap_a0_m": 3395.6206485541784,
+    "disjoint_slices": 16,
+    "total_slices": 16,
+    "lost_mass": 0.0001012178124020326,
+    "gained_mass": 1.1050702381786302e-05,
+    "turnover_mass": 0.0001122685147838189,
+    "net_delta_mass": -9.01671100202463e-05,
+    "before_mass": 0.0001012178124020326,
+    "after_mass": 1.1050702381786302e-05,
+    "archive_counts": {
+     "loss": 0,
+     "gain": 340,
+     "shared": 0,
+     "neither": 1196
+    }
+   },
+   {
+    "id": "solar_1pn_to_eih11",
+    "description": "Solar 1PN -> 11-body EIH relativity",
+    "before": "solar",
+    "after": "eih11",
+    "shift_a0_m": -2.05188852731761,
+    "width_a0_m": 4.1168686579441065,
+    "edge_gap_a0_m": -2.0649801306264965,
+    "disjoint_slices": 0,
+    "total_slices": 16,
+    "lost_mass": 5.512136466526702e-06,
+    "gained_mass": 5.49423898568088e-06,
+    "turnover_mass": 1.1006375452207582e-05,
+    "net_delta_mass": -1.7897480845822152e-08,
+    "before_mass": 1.1050702381786302e-05,
+    "after_mass": 1.103280490094048e-05,
+    "archive_counts": {
+     "loss": 222,
+     "gain": 34,
+     "shared": 118,
+     "neither": 1162
+    }
+   },
+   {
+    "id": "eih11_to_eih11_ast16",
+    "description": "+ 16 massive SB441-N16 asteroids",
+    "before": "eih11",
+    "after": "eih11_ast16",
+    "shift_a0_m": 2.0398039704166817,
+    "width_a0_m": 4.116994538744745,
+    "edge_gap_a0_m": -2.0771905683280623,
+    "disjoint_slices": 0,
+    "total_slices": 16,
+    "lost_mass": 5.4615490851314555e-06,
+    "gained_mass": 5.479976830928462e-06,
+    "turnover_mass": 1.0941525916059917e-05,
+    "net_delta_mass": 1.8427745797006188e-08,
+    "before_mass": 1.103280490094048e-05,
+    "after_mass": 1.1051232646737486e-05,
+    "archive_counts": {
+     "loss": 34,
+     "gain": 216,
+     "shared": 118,
+     "neither": 1168
+    }
+   },
+   {
+    "id": "eih11_ast16_to_fixed_pole_j2",
+    "description": "+ Gated (<1 AU) fixed-pole Earth J2",
+    "before": "eih11_ast16",
+    "after": "gravity_fixed_pole_j2",
+    "shift_a0_m": 3.2120584401293857,
+    "width_a0_m": 4.117277770547203,
+    "edge_gap_a0_m": -0.9052193304178167,
+    "disjoint_slices": 0,
+    "total_slices": 16,
+    "lost_mass": 8.618645571333754e-06,
+    "gained_mass": 8.647810593148309e-06,
+    "turnover_mass": 1.7266456164482063e-05,
+    "net_delta_mass": 2.916502181455488e-08,
+    "before_mass": 1.1051232646737486e-05,
+    "after_mass": 1.1080397668552041e-05,
+    "archive_counts": {
+     "loss": 213,
+     "gain": 541,
+     "shared": 121,
+     "neither": 661
+    }
+   },
+   {
+    "id": "fixed_pole_to_dated_pole_j2",
+    "description": "Fixed-pole -> pole-of-date Earth J2",
+    "before": "gravity_fixed_pole_j2",
+    "after": "gravity_mission",
+    "shift_a0_m": 0.004909351240677311,
+    "width_a0_m": 4.117435121548834,
+    "edge_gap_a0_m": -4.112525770308156,
+    "disjoint_slices": 0,
+    "total_slices": 16,
+    "lost_mass": 1.331043607879492e-08,
+    "gained_mass": 1.3224995993246368e-08,
+    "turnover_mass": 2.6535432072041288e-08,
+    "net_delta_mass": -8.544008554855261e-11,
+    "before_mass": 1.1080397668552041e-05,
+    "after_mass": 1.1080312228466493e-05,
+    "archive_counts": {
+     "loss": 0,
+     "gain": 0,
+     "shared": 662,
+     "neither": 874
+    }
+   },
+   {
+    "id": "fixed_pole_j2_plus_sun_j2",
+    "description": "+ Solar J2 (diagnostic)",
+    "before": "gravity_fixed_pole_j2",
+    "after": "gravity_with_sun_j2",
+    "shift_a0_m": 1.3354064779395842,
+    "width_a0_m": 4.117435121548452,
+    "edge_gap_a0_m": -2.782028643608868,
+    "disjoint_slices": 0,
+    "total_slices": 16,
+    "lost_mass": 3.5896405076043885e-06,
+    "gained_mass": 3.6013272959840653e-06,
+    "turnover_mass": 7.190967803588454e-06,
+    "net_delta_mass": 1.1686788379676764e-08,
+    "before_mass": 1.1080397668552041e-05,
+    "after_mass": 1.1092084456931718e-05,
+    "archive_counts": {
+     "loss": 347,
+     "gain": 66,
+     "shared": 315,
+     "neither": 808
+    }
+   },
+   {
+    "id": "mission_gravity_plus_a1",
+    "description": "+ Radial SRP A1 (5e-13 AU/d^2)",
+    "before": "gravity_mission",
+    "after": "mission_plus_a1",
+    "shift_a0_m": -261.4700721314009,
+    "width_a0_m": 4.1174351215486436,
+    "edge_gap_a0_m": 257.3526370098523,
+    "disjoint_slices": 16,
+    "total_slices": 16,
+    "lost_mass": 1.1080312228466493e-05,
+    "gained_mass": 8.980176689806475e-06,
+    "turnover_mass": 2.0060488918272968e-05,
+    "net_delta_mass": -2.1001355386600178e-06,
+    "before_mass": 1.1080312228466493e-05,
+    "after_mass": 8.980176689806475e-06,
+    "archive_counts": {
+     "loss": 662,
+     "gain": 0,
+     "shared": 0,
+     "neither": 874
+    }
+   },
+   {
+    "id": "mission_gravity_plus_a2",
+    "description": "+ Transverse Yarkovsky A2 (-2.90e-14 AU/d^2)",
+    "before": "gravity_mission",
+    "after": "mission_plus_a2",
+    "shift_a0_m": 2151.743128271255,
+    "width_a0_m": 4.11762394275029,
+    "edge_gap_a0_m": 2147.6255043285046,
+    "disjoint_slices": 16,
+    "total_slices": 16,
+    "lost_mass": 1.1080312228466493e-05,
+    "gained_mass": 5.027691600420026e-05,
+    "turnover_mass": 6.135722823266675e-05,
+    "net_delta_mass": 3.9196603775733764e-05,
+    "before_mass": 1.1080312228466493e-05,
+    "after_mass": 5.027691600420026e-05,
+    "archive_counts": {
+     "loss": 662,
+     "gain": 0,
+     "shared": 0,
+     "neither": 874
+    }
+   },
+   {
+    "id": "mission_a1_plus_a2",
+    "description": "+ Transverse A2 on top of A1",
+    "before": "mission_plus_a1",
+    "after": "active_mission",
+    "shift_a0_m": 2151.743370078428,
+    "width_a0_m": 4.117561002349566,
+    "edge_gap_a0_m": 2147.6258090760784,
+    "disjoint_slices": 16,
+    "total_slices": 16,
+    "lost_mass": 8.980176689806475e-06,
+    "gained_mass": 4.2710120606918715e-05,
+    "turnover_mass": 5.169029729672519e-05,
+    "net_delta_mass": 3.372994391711224e-05,
+    "before_mass": 8.980176689806475e-06,
+    "after_mass": 4.2710120606918715e-05,
+    "archive_counts": {
+     "loss": 0,
+     "gain": 223,
+     "shared": 0,
+     "neither": 1313
+    }
+   },
+   {
+    "id": "mission_a2_plus_a1",
+    "description": "+ Radial A1 on top of A2",
+    "before": "mission_plus_a2",
+    "after": "active_mission",
+    "shift_a0_m": -261.4698303242279,
+    "width_a0_m": 4.117749823551213,
+    "edge_gap_a0_m": 257.3520805006768,
+    "disjoint_slices": 16,
+    "total_slices": 16,
+    "lost_mass": 5.027691600420026e-05,
+    "gained_mass": 4.2710120606918715e-05,
+    "turnover_mass": 9.298703661111897e-05,
+    "net_delta_mass": -7.566795397281542e-06,
+    "before_mass": 5.027691600420026e-05,
+    "after_mass": 4.2710120606918715e-05,
+    "archive_counts": {
+     "loss": 0,
+     "gain": 223,
+     "shared": 0,
+     "neither": 1313
+    }
+   },
+   {
+    "id": "mission_gravity_to_active_mission",
+    "description": "+ Combined A1 + A2 (#220)",
+    "before": "gravity_mission",
+    "after": "active_mission",
+    "shift_a0_m": 1890.273297947027,
+    "width_a0_m": 4.117561002349852,
+    "edge_gap_a0_m": 1886.1557369446773,
+    "disjoint_slices": 16,
+    "total_slices": 16,
+    "lost_mass": 1.1080312228466493e-05,
+    "gained_mass": 4.2710120606918715e-05,
+    "turnover_mass": 5.379043283538521e-05,
+    "net_delta_mass": 3.162980837845222e-05,
+    "before_mass": 1.1080312228466493e-05,
+    "after_mass": 4.2710120606918715e-05,
+    "archive_counts": {
+     "loss": 662,
+     "gain": 223,
+     "shared": 0,
+     "neither": 651
+    }
+   },
+   {
+    "id": "solar_to_gravity_mission",
+    "description": "Net gravitational upgrade (solar -> mission)",
+    "before": "solar",
+    "after": "gravity_mission",
+    "shift_a0_m": 3.2048832344691345,
+    "width_a0_m": 4.117151889746661,
+    "edge_gap_a0_m": -0.9122686552775265,
+    "disjoint_slices": 0,
+    "total_slices": 16,
+    "lost_mass": 8.599266106863125e-06,
+    "gained_mass": 8.628875953543315e-06,
+    "turnover_mass": 1.722814206040644e-05,
+    "net_delta_mass": 2.9609846680190362e-08,
+    "before_mass": 1.1050702381786302e-05,
+    "after_mass": 1.1080312228466493e-05,
+    "archive_counts": {
+     "loss": 213,
+     "gain": 535,
+     "shared": 127,
+     "neither": 661
+    }
+   }
+  ],
+  "archive_profiles": {
+   "newtonian": {
+    "source": "apophis_ladder_replay_newtonian.json",
+    "sha256": "9a22b96d3e85f4e6c8a38868c0c6e83efb163137183d2ef307bd12b6ff23ab98",
+    "seconds": 30.834217104999993,
+    "hits_in_sample": 0,
+    "estimate": 0.0,
+    "se": 0.0,
+    "effective_hits": 0.0,
+    "strict_96_disagreements": 0
+   },
+   "solar": {
+    "source": "apophis_replay_solar.json",
+    "sha256": "69ab040a62859e951014c6714e5cbf244eae8ecf7ecb3622bbdec8867c919976",
+    "seconds": 78.79758285599999,
+    "hits_in_sample": 340,
+    "estimate": 1.1619572980054e-05,
+    "se": 6.753843983167001e-07,
+    "effective_hits": 248.3037790392712,
+    "strict_96_disagreements": 0
+   },
+   "eih11": {
+    "source": "apophis_ladder_replay_eih11.json",
+    "sha256": "83c64fa65e393301ef055ce206fbf45fe391db54d0c63e15c3ac683e1627863c",
+    "seconds": 120.89230543099995,
+    "hits_in_sample": 152,
+    "estimate": 1.0362653131911156e-05,
+    "se": 1.0867228946022768e-06,
+    "effective_hits": 85.90013036351583,
+    "strict_96_disagreements": 0
+   },
+   "eih11_ast16": {
+    "source": "apophis_ladder_replay_eih11_ast16.json",
+    "sha256": "0369df77c83f32bb7aaaa035321c32c21a6343c93e982ccf203707325304171b",
+    "seconds": 138.32165267000005,
+    "hits_in_sample": 334,
+    "estimate": 1.1572648229382734e-05,
+    "se": 6.756189503103943e-07,
+    "effective_hits": 246.47994116316076,
+    "strict_96_disagreements": 0
+   },
+   "gravity_fixed_pole_j2": {
+    "source": "apophis_replay_gravity_no_solar_j2.json",
+    "sha256": "3108fff84da96bb64402fd54b0e39a971f30f0afcce7aaab17be84c146e96363",
+    "seconds": 1128.8233856410002,
+    "hits_in_sample": 662,
+    "estimate": 1.1222473826028317e-05,
+    "se": 5.242581573232471e-07,
+    "effective_hits": 353.11799764421585,
+    "strict_96_disagreements": 0
+   },
+   "gravity_mission": {
+    "source": "apophis_replay_gravity_mission.json",
+    "sha256": "4da228b74566fc7d0714948cababbc5723cca8d13dc2ba5a6dc84e9f1a2c7f00",
+    "seconds": 676.4999416179999,
+    "hits_in_sample": 662,
+    "estimate": 1.1222473826028317e-05,
+    "se": 5.242581573232471e-07,
+    "effective_hits": 353.11799764421585,
+    "strict_96_disagreements": 0
+   },
+   "gravity_with_sun_j2": {
+    "source": "apophis_replay_gravity.json",
+    "sha256": "d8d7313be476bd64a5407ade43f83d36be356703a2a1da45bff5903d0dd5a4d1",
+    "seconds": 770.326699751,
+    "hits_in_sample": 381,
+    "estimate": 1.0373728811821856e-05,
+    "se": 5.997601987400913e-07,
+    "effective_hits": 250.53401915629465,
+    "strict_96_disagreements": 0
+   },
+   "mission_plus_a1": {
+    "source": "apophis_ladder_replay_mission_plus_a1.json",
+    "sha256": "939357f8d82320aa0b11d2522fecadf96c537e9362b6cf8677085b00b554555b",
+    "seconds": 125.88088324500018,
+    "hits_in_sample": 0,
+    "estimate": 0.0,
+    "se": 0.0,
+    "effective_hits": 0.0,
+    "strict_96_disagreements": 0
+   },
+   "mission_plus_a2": {
+    "source": "apophis_ladder_replay_mission_plus_a2.json",
+    "sha256": "54cd88e281111ec679cbcc1e78c087e54178c84c933918c537db44ca58f406b0",
+    "seconds": 119.73459578200004,
+    "hits_in_sample": 0,
+    "estimate": 0.0,
+    "se": 0.0,
+    "effective_hits": 0.0,
+    "strict_96_disagreements": 0
+   },
+   "active_mission": {
+    "source": "apophis_replay_active_mission.json",
+    "sha256": "6aba73400a0c466e260f24551bcdb0d2b898d0689c2273e9db1a4f97c627beb9",
+    "seconds": 670.535870679,
+    "hits_in_sample": 223,
+    "estimate": 4.7603645608388213e-05,
+    "se": 3.482721408434611e-06,
+    "effective_hits": 166.6649582550486,
+    "strict_96_disagreements": 0
+   }
+  },
+  "strict_disagreements": "0/960"
+ },
+ "gm3_2013": {
+  "orbit_id": "20",
+  "epoch_jd_tdb": 2456388.5,
+  "horizons_epoch_pos_error_m": 0.3585767984440375,
+  "nominal_2026_flyby": {
+   "cad_calendar_tdb": "2026-Apr-14 16:16",
+   "cad_jd_tdb": 2461145.177587259,
+   "cad_dist_km": 261061.21095703763,
+   "cad_dist_re": 40.93064159777169,
+   "cad_dist_min_km": 7781.628993215829,
+   "cad_dist_max_km": 1127226.77078223,
+   "integrated_min_km": 261061.12403109574,
+   "integrated_min_jd": 2461145.177587372,
+   "integrated_minus_cad_km": -0.08692594189778902,
+   "integrated_minus_cad_s": 0.009736418724060059
+  },
+  "sentry_reference": {
+   "date": "2034-04-14.69",
+   "energy": "2.045e-01",
+   "sigma_vi": "1.3392",
+   "ts": "0",
+   "ps": "-5.87",
+   "ip": "1.162e-06"
+  },
+  "resonance": {
+   "k": 9,
+   "a_res_au": 0.9246164928140396,
+   "anchor_norm_sigma": 1.3256094401562082
+  },
+  "flyby_2026_at_keyhole": {
+   "mean_km": 49174.60237780237,
+   "std_km": 27.787921651777133,
+   "mean_re": 7.7098701038738175,
+   "min_km": 49132.675875349465,
+   "max_km": 49227.563838138514
+  },
+  "ensemble_n": 1024,
+  "ensemble_profiles": {
+   "newtonian": {
+    "hits_in_sample": 106,
+    "preimpacts_in_sample": 0,
+    "estimate": 1.2081232155520274e-06,
+    "se": 1.1138422264980379e-07,
+    "effective_hits": 105.61470511643147,
+    "strict_disagreements_out_of_64": 0,
+    "strict_n_checked": 64
+   },
+   "solar": {
+    "hits_in_sample": 191,
+    "preimpacts_in_sample": 0,
+    "estimate": 1.2571954408613181e-06,
+    "se": 8.236056198031137e-08,
+    "effective_hits": 189.965727680822,
+    "strict_disagreements_out_of_64": 0,
+    "strict_n_checked": 64
+   },
+   "eih11": {
+    "hits_in_sample": 191,
+    "preimpacts_in_sample": 0,
+    "estimate": 1.2590277414874864e-06,
+    "se": 8.249026820452104e-08,
+    "effective_hits": 189.92945370887463,
+    "strict_disagreements_out_of_64": 0,
+    "strict_n_checked": 64
+   },
+   "gravity_mission": {
+    "hits_in_sample": 172,
+    "preimpacts_in_sample": 0,
+    "estimate": 1.1368837902109025e-06,
+    "se": 7.94002209920714e-08,
+    "effective_hits": 170.95605819877025,
+    "strict_disagreements_out_of_64": 0,
+    "strict_n_checked": 64
+   }
+  },
+  "steps": [
+   {
+    "id": "newtonian_to_solar_1pn",
+    "before": "newtonian",
+    "after": "solar",
+    "shift_a0_m": -15048.293537510584,
+    "width_a0_m": 97.49054943409327,
+    "ratio_R": 154.35643377601141,
+    "loss_fraction": 1.0,
+    "lost_mass": 1.1557335960477033e-06,
+    "gained_mass": 1.1542017176041641e-06,
+    "turnover_mass": 2.3099353136518674e-06,
+    "net_delta_mass": -1.5318784435391919e-09,
+    "disjoint_fibers": 16,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 106,
+     "gain": 191,
+     "shared": 0,
+     "neither": 727
+    },
+    "archive_loss_given_before_hit": {
+     "value": 1.0,
+     "se": null
+    }
+   },
+   {
+    "id": "solar_1pn_to_eih11",
+    "before": "solar",
+    "after": "eih11",
+    "shift_a0_m": 0.15578337819338456,
+    "width_a0_m": 97.49485731566837,
+    "ratio_R": 0.0015978625179068667,
+    "loss_fraction": 0.0016029989649458784,
+    "lost_mass": 1.8501841586582302e-09,
+    "gained_mass": 1.837561797168874e-09,
+    "turnover_mass": 3.687745955827104e-09,
+    "net_delta_mass": -1.2622361489356138e-11,
+    "disjoint_fibers": 0,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 1,
+     "gain": 1,
+     "shared": 190,
+     "neither": 832
+    },
+    "archive_loss_given_before_hit": {
+     "value": 0.004885132455102179,
+     "se": 0.004876495122415034
+    }
+   },
+   {
+    "id": "eih11_to_gravity_mission",
+    "before": "eih11",
+    "after": "gravity_mission",
+    "shift_a0_m": -84.25079495390156,
+    "width_a0_m": 97.49955083049772,
+    "ratio_R": 0.8641146983371336,
+    "loss_fraction": 0.864105989226464,
+    "lost_mass": 9.97341709899069e-07,
+    "gained_mass": 9.974563785000723e-07,
+    "turnover_mass": 1.994798088399141e-06,
+    "net_delta_mass": 1.1466860100339815e-10,
+    "disjoint_fibers": 0,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 167,
+     "gain": 148,
+     "shared": 24,
+     "neither": 685
+    },
+    "archive_loss_given_before_hit": {
+     "value": 0.8828275493973596,
+     "se": 0.022601126547535173
+    }
+   },
+   {
+    "id": "solar_to_gravity_mission",
+    "before": "solar",
+    "after": "gravity_mission",
+    "shift_a0_m": -84.09501157570818,
+    "width_a0_m": 97.50008801813992,
+    "ratio_R": 0.8625121606050477,
+    "loss_fraction": 0.8625044763997746,
+    "lost_mass": 9.955041481019e-07,
+    "gained_mass": 9.95606194341414e-07,
+    "turnover_mass": 1.991110342443314e-06,
+    "net_delta_mass": 1.0204623951404201e-10,
+    "disjoint_fibers": 0,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 166,
+     "gain": 147,
+     "shared": 25,
+     "neither": 686
+    },
+    "archive_loss_given_before_hit": {
+     "value": 0.8777716438487263,
+     "se": 0.023036813862883646
+    }
+   }
+  ]
+ },
+ "os2026": {
+  "orbit_id": "1",
+  "epoch_jd_tdb": 2461241.5,
+  "horizons_epoch_pos_error_m": 0.12485238529939326,
+  "flyby_2026": {
+   "cad_calendar_tdb": "2026-Aug-01 20:03",
+   "cad_jd_tdb": 2461254.335623307,
+   "cad_dist_km": 1178434.7507218448,
+   "integrated_min_km": 1178434.7512969454,
+   "integrated_minus_cad_km": 0.0005751005373895168,
+   "integrated_minus_cad_s": -0.0020116567611694336
+  },
+  "sentry_reference": {
+   "date": "2036-08-03.50",
+   "ts": "0",
+   "energy": "1.347e-02",
+   "ip": "6.148e-05",
+   "ps": "-5.18",
+   "sigma_vi": "2.9520"
+  },
+  "ensemble_n": 1024,
+  "ensemble_profiles": {
+   "newtonian": {
+    "hits_in_sample": 331,
+    "estimate": 4.843100623824882e-05,
+    "se": 2.3129615575200074e-06,
+    "effective_hits": 307.2055986624431,
+    "strict_disagreements_out_of_64": 0
+   },
+   "solar": {
+    "hits_in_sample": 337,
+    "estimate": 4.920844299711147e-05,
+    "se": 2.317134275905379e-06,
+    "effective_hits": 313.31358435494394,
+    "strict_disagreements_out_of_64": 0
+   },
+   "eih11": {
+    "hits_in_sample": 337,
+    "estimate": 4.920844299711147e-05,
+    "se": 2.317134275905379e-06,
+    "effective_hits": 313.31358435494394,
+    "strict_disagreements_out_of_64": 0
+   },
+   "gravity_mission": {
+    "hits_in_sample": 337,
+    "estimate": 4.920844299711147e-05,
+    "se": 2.317134275905379e-06,
+    "effective_hits": 313.31358435494394,
+    "strict_disagreements_out_of_64": 0
+   }
+  },
+  "steps": [
+   {
+    "id": "newtonian_to_solar_1pn",
+    "before": "newtonian",
+    "after": "solar",
+    "shift_a0_m": -11213.309103843783,
+    "width_a0_m": 259999.96133687504,
+    "ratio_R": 0.04312811835119851,
+    "loss_fraction": 0.042908702130917326,
+    "lost_mass": 2.2521809668945778e-06,
+    "gained_mass": 2.2046605182811374e-06,
+    "turnover_mass": 4.456841485175715e-06,
+    "net_delta_mass": -4.752044861344035e-08,
+    "disjoint_fibers": 0,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 8,
+     "gain": 14,
+     "shared": 323,
+     "neither": 679
+    }
+   },
+   {
+    "id": "solar_1pn_to_eih11",
+    "before": "solar",
+    "after": "eih11",
+    "shift_a0_m": -143.82528024539033,
+    "width_a0_m": 259895.79557079083,
+    "ratio_R": 0.0005533959482858005,
+    "loss_fraction": 0.0004883516701789337,
+    "lost_mass": 2.5609270688439767e-08,
+    "gained_mass": 3.1694626498844636e-08,
+    "turnover_mass": 5.73038971872844e-08,
+    "net_delta_mass": 6.085355810404869e-09,
+    "disjoint_fibers": 0,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 0,
+     "gain": 0,
+     "shared": 337,
+     "neither": 687
+    }
+   },
+   {
+    "id": "eih11_to_gravity_mission",
+    "before": "eih11",
+    "after": "gravity_mission",
+    "shift_a0_m": 39.67887160107877,
+    "width_a0_m": 259920.59825397583,
+    "ratio_R": 0.0001526576649469982,
+    "loss_fraction": 0.00011217593266828738,
+    "lost_mass": 5.883213601183546e-09,
+    "gained_mass": 1.0225092203497432e-08,
+    "turnover_mass": 1.6108305804680978e-08,
+    "net_delta_mass": 4.341878602313887e-09,
+    "disjoint_fibers": 0,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 0,
+     "gain": 0,
+     "shared": 337,
+     "neither": 687
+    }
+   },
+   {
+    "id": "solar_to_gravity_mission",
+    "before": "solar",
+    "after": "gravity_mission",
+    "shift_a0_m": -104.1464086443116,
+    "width_a0_m": 259905.7184708142,
+    "ratio_R": 0.0004007084155634175,
+    "loss_fraction": 0.00031534403437432333,
+    "lost_mass": 1.6536711614639765e-08,
+    "gained_mass": 2.696394602735852e-08,
+    "turnover_mass": 4.3500657641998286e-08,
+    "net_delta_mass": 1.0427234412718756e-08,
+    "disjoint_fibers": 0,
+    "fibers": 16,
+    "archive_counts": {
+     "loss": 0,
+     "gain": 0,
+     "shared": 337,
+     "neither": 687
+    }
+   }
+  ]
+ },
+ "sx55_2022": {
+  "n": 512,
+  "counts": {
+   "loss": 0,
+   "gain": 0,
+   "shared": 232,
+   "neither": 280
+  },
+  "ip": 0.00406258059384116,
+  "ip_se": 0.00019905096590057446,
+  "strict": "0/64"
+ },
+ "blind_discovery": {
+  "apophis_2009": {
+   "lov_densified_propagations": 398,
+   "first_hit_propagations": 86,
+   "confirmed_anchors": 8,
+   "uniform_propagations": 398,
+   "uniform_hits": 0,
+   "uniform_closest_miss_km": 586891.6211899496,
+   "branches_confirmed": 1,
+   "branch_probability": 1.1380970075163077e-05,
+   "branch_se": 4.638249719777001e-07
+  },
+  "gm3_2013": {
+   "curved_lov_propagations": 1987,
+   "resonant_crossings": 14,
+   "hits": 1,
+   "baseline_propagations": 343,
+   "baseline_hits": 0
+  },
+  "os2026": {
+   "lov_propagations": 117,
+   "lov_hits": 1,
+   "multistart_propagations": 462,
+   "multistart_hits": 0
+  }
+ },
+ "multifidelity": {
+  "gravity_mission": {
+   "S1_direct_full": {
+    "total_seconds": 124.87006280399964,
+    "ess": 274.92408606323727,
+    "ess_per_second": 2.2016813308948806,
+    "p": 1.128550342717737e-05,
+    "se": 4.636046770302378e-07
+   },
+   "S3_broad3x_solar": {
+    "total_seconds": 133.9376775450005,
+    "ess": 97.07049003100175,
+    "ess_per_second": 0.7247437152132784,
+    "p": 1.1232007178149487e-05,
+    "se": 1.0272838789212937e-06
+   },
+   "S4_broad3x_prescott_baker": {
+    "total_seconds": 153.08069980400023,
+    "ess": 97.07049003100175,
+    "ess_per_second": 0.6341131844529571,
+    "p": 1.1232007178149487e-05,
+    "se": 1.0272838789212937e-06
+   },
+   "S5_anchor_recentered_mfis": {
+    "total_seconds": 84.31889791599997,
+    "ess": 223.44305008246957,
+    "ess_per_second": 2.6499759319087355,
+    "p": 1.079914365718373e-05,
+    "se": 5.428892127726698e-07,
+    "speedup_vs_S1": 1.480926173019926,
+    "speedup_vs_S4": 1.815496924028846,
+    "ess_per_sec_ratio_vs_S1": 1.2036146624505573,
+    "ess_per_sec_ratio_vs_S4": 4.179026705137574
+   }
+  },
+  "active_mission": {
+   "S1_direct_active": {
+    "total_seconds": 213.67375244300047,
+    "ess": 289.3908307276582,
+    "ess_per_second": 1.3543583496754288,
+    "p": 4.2268010713994026e-05,
+    "se": 1.639949595347747e-06
+   },
+   "S3_broad3x_solar": {
+    "total_seconds": 112.80297937800015,
+    "hits": 0,
+    "p": 0.0
+   },
+   "S5_anchor_recentered_mfis": {
+    "total_seconds": 94.24627707900027,
+    "ess": 257.3499765456218,
+    "ess_per_second": 2.730611590417548,
+    "p": 4.147845598304755e-05,
+    "se": 1.8252481851239975e-06,
+    "speedup_vs_S1": 2.2671850715534605,
+    "ess_per_sec_ratio_vs_S1": 2.016166246600789
+   }
+  },
+  "verified": {
+   "gravity_mission": {
+    "p_hat": 1.079914365718373e-05,
+    "se_hat": 5.428892127726698e-07,
+    "ess": 223.44305008246957,
+    "total_seconds": 84.31889791599997,
+    "ess_per_sec": 2.6499759319087355,
+    "speedup_vs_s1": 1.480926173019926,
+    "ess_per_sec_vs_s1": 1.2036146624505573,
+    "missed_tail_hits": 0,
+    "strict_flips": "0/64",
+    "cond_upper95_tail": 0.5790417609163032,
+    "flank_upper95_tail": 4.462649927110886e-05,
+    "ess_per_sec_vs_s4": 4.179026705137574
+   },
+   "active_mission": {
+    "p_hat": 4.147845598304755e-05,
+    "se_hat": 1.8252481851239975e-06,
+    "ess": 257.3499765456218,
+    "total_seconds": 94.24627707900027,
+    "ess_per_sec": 2.730611590417548,
+    "speedup_vs_s1": 2.2671850715534605,
+    "ess_per_sec_vs_s1": 2.016166246600789,
+    "missed_tail_hits": 0,
+    "strict_flips": "0/64",
+    "cond_upper95_tail": 0.6258470464271708,
+    "flank_upper95_tail": 0.001361656294049734
+   },
+   "offline_1024_s5_coverages": {
+    "S5_safe_coord_pi0.05": 0.9482421875,
+    "S5_safe_coord_pi0.10": 0.94140625,
+    "S5_leaky8pct_ht_neyman": 0.9453125,
+    "S5_leaky15pct_ht_neyman": 0.9560546875,
+    "S5_leaky15pct_pb_recentered_pi0.10": 0.9453125
+   },
+   "max_rms_se_vs_emp_sd_rel_diff_1024": 0.04453748093471729,
+   "zero_tail_hit_bounds_100pct_valid": true
+  },
+  "surrogate_p_true": 1.1188402820984433e-05
+ },
+ "analytic_coverage": {
+  "analytic": {
+   "lower": 3.8,
+   "upper": 3.95,
+   "branch_exact": 3.3272447327332595e-05,
+   "total_exact": 6.654489465466519e-05,
+   "rounded_0p01_branch_exact": 3.555440222518338e-05,
+   "rounded_0p01_total_exact": 7.110880445036676e-05,
+   "rounding_miss_to_hit_exact": 4.563909795701575e-06,
+   "rounding_hit_to_miss_exact": 0.0,
+   "rounding_net_delta_exact": 4.563909795701575e-06
+  },
+  "methods": {
+   "direct_mc": {
+    "mean_estimate": 7.152557373046875e-05,
+    "rmse": 5.1199751343320577e-05,
+    "coverage_95": 61,
+    "repeats": 64,
+    "mean_effective_hits": 2.34375
+   },
+   "known_two_branch_is": {
+    "mean_estimate": 6.64327295017032e-05,
+    "rmse": 4.0639658429831953e-07,
+    "coverage_95": 61,
+    "repeats": 64,
+    "mean_effective_hits": 15490.519489824746
+   },
+   "omitted_negative_branch_is": {
+    "mean_estimate": 6.66673835213628e-05,
+    "rmse": 9.52420126044265e-05,
+    "coverage_95": 7,
+    "repeats": 64,
+    "mean_effective_hits": 13817.142815894933
+   },
+   "blind_discovery_then_is": {
+    "mean_estimate": 6.647745341027065e-05,
+    "rmse": 4.144541093640803e-07,
+    "coverage_95": 60,
+    "repeats": 64,
+    "mean_effective_hits": 15498.823140932664
+   }
+  }
+ },
+ "grss_vs_assist": {
+  "diag_force_checks": "15/15 exact 0.0",
+  "eros_max_dr_cad_m": 0.1017697333144673,
+  "apophis_pre2029_1e12_max_dr_m": {
+   "native": 0.16411527449689214,
+   "matched": 0.19233470959209067,
+   "mission_matched": 0.13875497994715824
+  },
+  "mission_matched_full_1e12_dmin_diff_km": -3.8173213228583336,
+  "pre2029_assist_split_spread_m": 0.35771727561950684,
+  "pre2029_assist_mjd_spread_km": 4.039958693087101,
+  "post2029_dt0_001_max_dr_m": 1.2055074924617306,
+  "post2029_dt0_1_min_dr_m": 1396.7946041656069
+ },
+ "cad_vs_mission_spk": {
+  "test1_sbdb26_2036_minus_cad_km": -232.85217666625977,
+  "test2_variants_checked": 51,
+  "solitary_physical_explainers": 0,
+  "cos8_M_minus_CAD_vs_H_minus_M": 0.9999999994859965,
+  "wcos8_M_minus_CAD_vs_H_minus_M": 0.9936780352793825,
+  "two_param_fit_wcos8_cad_minus_M": 0.9960040487259079
+ },
+ "law_check": {
+  "total_fiber_transitions_verified": 20,
+  "max_loss_fraction_vs_min1_R_diff": 0.0004313215240563384,
+  "strict_disagreements": {
+   "apophis_2009": "0/960",
+   "gm3_2013": "0/256",
+   "os2026": "0/256",
+   "sx55_2022": "0/64"
+  },
+  "sx55_before_after_ip": 0.00406258059384116,
+  "sx55_shared_count": 232,
+  "gm3_ast16_m": -65.05549748147843,
+  "gm3_j2_m": -18.920381964868614,
+  "gm3_dated_pole_m": -0.26756615778300574
+ }
+}

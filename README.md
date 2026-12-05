@@ -55,6 +55,10 @@ $env:OMP_NUM_THREADS = '6'
 python hardware/benchmark.py --cpu-model 'Intel Core i7-10750H' --output hardware-result.json
 ```
 
+## Archived turnover studies
+
+The site's *Updated calculations*, *New mathematics* and *Calculation flow* sections describe how many impact orbits change class when the force model or numerical settings change, on Apophis, 2013 GM3, 2026 OS and 2022 SX55. The verified aggregates are in [docs/data/turnover-studies.json](docs/data/turnover-studies.json) ([provenance](docs/data/TURNOVER-PROVENANCE.md)). Recompute their identities offline with `python -m unittest tests.test_turnover_archive`.
+
 ## Scientific software and methods
 
 The CPU experiments call [ASSIST](https://doi.org/10.3847/PSJ/acc9a9) and [REBOUND](https://rebound.readthedocs.io/en/latest/) at runtime. Dense event isolation uses Bernstein subdivision and sign variation as described by [Biscani and Izzo (2022)](https://doi.org/10.1093/mnras/stac1092). The native integrator implements an Everhart-type collocation reconstruction.

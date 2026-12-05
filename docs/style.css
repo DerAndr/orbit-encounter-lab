@@ -168,3 +168,30 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
   p { orphans: 3; widows: 3; }
   figure, .formula-row, .clock-stages article, .gpu-chart, tr { break-inside: avoid; }
 }
+/* turnover-section:start */
+.note-list { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--muted); max-width: 76ch; }
+.note-list li + li { margin-top: .5rem; }
+#turnover h3, #math > h3, #flow > h3 { margin-top: 2.2rem; margin-bottom: .6rem; }
+#turnover .table-wrap { margin-top: 1rem; }
+#turnover table { min-width: 44rem; }
+#turnover caption { text-align: left; caption-side: top; padding-bottom: .4rem; }
+#math .formula-row { align-items: start; }
+#math .formula-row p { max-width: 62ch; }
+.flow-diagram { margin: 1.5rem 0 2rem; padding: clamp(.85rem, 2.4vw, 1.45rem); border: 1px solid var(--line); border-radius: .2rem; background: var(--paper); overflow-x: auto; }
+.flow-diagram svg { display: block; width: 100%; min-width: 56rem; height: auto; margin-block: .65rem .35rem; }
+#flow .table-wrap { margin-top: .85rem; }
+#flow table { min-width: 48rem; }
+#flow caption { text-align: left; caption-side: top; padding-bottom: .4rem; }
+.flow { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 62rem; }
+.flow-stage { position: relative; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: .2rem; background: var(--paper); padding: 1rem 1.2rem; margin-bottom: 1.7rem; }
+.flow-stage:not(:last-child)::after { content: "\2193"; position: absolute; left: 1.2rem; bottom: -1.65rem; color: var(--blue); font-size: 1.25rem; line-height: 1.4; }
+.flow-head { display: flex; gap: .7rem; align-items: baseline; margin-bottom: .35rem; }
+.flow-head h4 { margin: 0; font-size: 1.15rem; line-height: 1.3; color: var(--ink); }
+.flow-num { flex: 0 0 auto; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--blue); color: var(--paper); text-align: center; font-weight: 650; font-size: .92rem; line-height: 1.7rem; }
+.flow-io { font-size: .9rem; margin-top: .55rem; }
+.flow-mods { list-style: none; margin: .65rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.mod { display: inline-block; padding: .08rem .45rem; border: 1px solid var(--control-line); border-radius: .2rem; background: var(--surface); color: var(--ink); font-size: .8rem; }
+.mod.lab { border-style: dashed; border-color: var(--warm); }
+.flow-compact .flow-stage { border-left-color: var(--warm); }
+@media print { .flow-stage { break-inside: avoid; } .table-wrap { overflow: visible; } }
+/* turnover-section:end */
