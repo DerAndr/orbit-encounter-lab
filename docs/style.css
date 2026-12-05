@@ -171,10 +171,10 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 /* turnover-section:start */
 .note-list { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--muted); max-width: 76ch; }
 .note-list li + li { margin-top: .5rem; }
-#turnover h3, #math > h3, #flow > h3 { margin-top: 2.2rem; margin-bottom: .6rem; }
-#turnover .table-wrap { margin-top: 1rem; }
-#turnover table { min-width: 44rem; }
-#turnover caption { text-align: left; caption-side: top; padding-bottom: .4rem; }
+#turnover h3, #wave2 h3, #math > h3, #flow > h3 { margin-top: 2.2rem; margin-bottom: .6rem; }
+#turnover .table-wrap, #wave2 .table-wrap { margin-top: 1rem; }
+#turnover table, #wave2 table { min-width: 44rem; }
+#turnover caption, #wave2 caption { text-align: left; caption-side: top; padding-bottom: .4rem; }
 #math .formula-row { align-items: start; }
 #math .formula-row p { max-width: 62ch; }
 .flow-diagram { margin: 1.5rem 0 2rem; padding: clamp(.85rem, 2.4vw, 1.45rem); border: 1px solid var(--line); border-radius: .2rem; background: var(--paper); overflow-x: auto; }

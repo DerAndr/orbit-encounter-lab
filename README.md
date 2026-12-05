@@ -55,9 +55,9 @@ $env:OMP_NUM_THREADS = '6'
 python hardware/benchmark.py --cpu-model 'Intel Core i7-10750H' --output hardware-result.json
 ```
 
-## Archived turnover studies
+## Archived turnover and second-wave studies
 
-The site's *Updated calculations*, *New mathematics* and *Calculation flow* sections describe how many impact orbits change class when the force model or numerical settings change, on Apophis, 2013 GM3, 2026 OS and 2022 SX55. The verified aggregates are in [docs/data/turnover-studies.json](docs/data/turnover-studies.json) ([provenance](docs/data/TURNOVER-PROVENANCE.md)). Recompute their identities offline with `python -m unittest tests.test_turnover_archive`. A chronological summary and detailed specifications of open 2026 research directions are recorded in [RESEARCH-LOG.md](RESEARCH-LOG.md).
+The site's *Updated calculations*, *Second-wave studies*, *New mathematics* and *Calculation flow* sections describe how many impact orbits change class when the force model or numerical settings change, how much of that shift is absorbed by orbit refitting, how short-arc non-Gaussianity and 2029 spin–orbit reshaping contribute, and how Bernstein certification and split-clock GPU screening reduce full-physics cost. The verified aggregates are in [docs/data/turnover-studies.json](docs/data/turnover-studies.json) ([provenance](docs/data/TURNOVER-PROVENANCE.md)) and [docs/data/wave2-studies.json](docs/data/wave2-studies.json) ([provenance](docs/data/WAVE2-PROVENANCE.md)). Recompute their identities offline with `python -m unittest tests.test_turnover_archive tests.test_wave2_archive`. Completed results and open directions are documented in [RESEARCH-LOG.md](RESEARCH-LOG.md).
 
 ## Scientific software and methods
 

@@ -12,16 +12,16 @@ from playwright.sync_api import expect, sync_playwright
 
 
 LOG_COPY = {
-    "en": ("Lab log", "Lab log", "Published the calculation flow, the new mathematics and the updated results"),
-    "ru": ("Журнал лаборатории", "Журнал", "Опубликовали схему расчётов, новую математику и обновлённые результаты"),
-    "de": ("Laborjournal", "Laborjournal", "Ablauf der Rechnungen, neue Mathematik und aktualisierte Ergebnisse veröffentlicht"),
+    "en": ("Lab log", "Lab log", "Completed five second-wave studies (joint OD, short-arc likelihood, 2029 spin–orbit, Bernstein certificate, split-clock CUDA)"),
+    "ru": ("Журнал лаборатории", "Журнал", "Завершили пять исследований второй волны (совместная подгонка орбит, короткие дуги, вращение 2029, сертификат Бернштейна, раздельные часы на CUDA)"),
+    "de": ("Laborjournal", "Laborjournal", "Fünf Studien der zweiten Welle abgeschlossen (gemeinsame Bahnbestimmung, kurze Bögen, Rotation 2029, Bernstein-Zertifikat, geteilte Uhr auf CUDA)"),
 }
 SECTIONS = {
-    "en": {"turnover": "Updated calculations", "math": "New mathematics", "flow": "Calculation flow"},
-    "ru": {"turnover": "Обновлённые расчёты", "math": "Новая математика", "flow": "Схема расчётов"},
-    "de": {"turnover": "Aktualisierte Rechnungen", "math": "Neue Mathematik", "flow": "Ablauf der Rechnungen"},
+    "en": {"turnover": "Updated calculations", "wave2": "Second-wave studies", "math": "New mathematics", "flow": "Calculation flow"},
+    "ru": {"turnover": "Обновлённые расчёты", "wave2": "Исследования второй волны", "math": "Новая математика", "flow": "Схема расчётов"},
+    "de": {"turnover": "Aktualisierte Rechnungen", "wave2": "Studien der zweiten Welle", "math": "Neue Mathematik", "flow": "Ablauf der Rechnungen"},
 }
-LOG_ROWS = 11
+LOG_ROWS = 12
 TRACE = "**/data/apophis-clock-trace.json*"
 MODE_RESULTS = "**/data/ias15_modes_strict_result.json*"
 
@@ -91,18 +91,19 @@ class SiteTest(unittest.TestCase):
         for key, title in titles.items():
             expect(page.get_by_role("heading", name=title, exact=True, level=2)).to_be_visible()
         expect(page.locator("#turnover table:visible")).to_have_count(7)
-        expect(page.locator("#math .formula-row:visible")).to_have_count(8)
+        expect(page.locator("#wave2 table:visible")).to_have_count(10)
+        expect(page.locator("#math .formula-row:visible")).to_have_count(12)
         expect(page.locator("#math math")).not_to_have_count(0)
         expect(page.locator("#flow .flow-diagram svg:visible")).to_have_count(1)
         expect(page.locator("#flow table:visible")).to_have_count(1)
-        expect(page.locator("#flow .flow-stage:visible")).to_have_count(21)
-        for table in page.locator("#turnover table:visible").all():
+        expect(page.locator("#flow .flow-stage:visible")).to_have_count(26)
+        for table in page.locator("#turnover table:visible, #wave2 table:visible").all():
             self.assertGreater(table.locator("tbody tr").count(), 0)
             self.assertEqual(table.locator("thead th").count() > 1, True)
         for stage in page.locator("#flow .flow-stage:visible").all():
             self.assertGreater(stage.locator(".flow-mods li").count(), 0)
             self.assertTrue(stage.get_by_role("heading", level=4).inner_text().strip())
-        for nav, key in (("#turnover", "turnover"), ("#math", "math"), ("#flow", "flow")):
+        for nav in ("#turnover", "#wave2", "#math", "#flow"):
             expect(page.locator(f"header nav a[href='{nav}']")).to_have_count(1)
 
     def test_new_sections_direct_links_and_language_switch(self):
@@ -129,9 +130,10 @@ class SiteTest(unittest.TestCase):
     def test_turnover_data_link_is_served(self):
         page = self.page()
         self.visit(page, "en", "turnover")
-        response = page.request.get(f"{self.base_url}data/turnover-studies.json")
-        self.assertEqual(response.status, 200)
-        self.assertEqual(response.json()["schema_version"], 1)
+        for fname in ("turnover-studies.json", "wave2-studies.json"):
+            response = page.request.get(f"{self.base_url}data/{fname}")
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.json()["schema_version"], 1)
 
     def test_log_direct_links_and_language_switch(self):
         page = self.page()

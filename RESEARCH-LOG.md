@@ -1,6 +1,6 @@
-# Research Log and Open Directions (2026)
+# Research Log: Baseline, Second-Wave Results, and Open Directions (2026)
 
-This document records the scientific progression of the **Orbit Encounter Lab** repository and sets out five open research directions for 2026 in near-Earth asteroid close-encounter dynamics, rare-event impact probability estimation, and numerical verification.
+This document records the scientific progression of the **Orbit Encounter Lab** repository: the completed baseline studies (Part I), the five completed second-wave studies archived on 5 December 2026 (`W2-D1` through `W2-D5`, Part II, verified in [docs/data/wave2-studies.json](docs/data/wave2-studies.json) and [WAVE2-PROVENANCE.md](docs/data/WAVE2-PROVENANCE.md)), and the remaining open extensions (Part III).
 
 All probability statements in this log refer to well-defined mathematical models (specified observation sets, force profiles, and encounter sphere criteria) and do not represent operational impact hazard assessments.
 
@@ -36,137 +36,53 @@ All probability statements in this log refer to well-defined mathematical models
 
 ---
 
-## Part II — Open Research Directions for 2026
+## Part II — Completed Second-Wave Studies (2026-12-05)
 
-### Direction 1 · Joint Orbit Determination and Propagation Turnover ("The Frozen-Covariance Paradox")
+All five directions outlined for 2026 were implemented, independently verified against `0` NaN/Inf tokens and exact algebraic identities (`tests/test_wave2_archive.py`), and published in aggregate form in [docs/data/wave2-studies.json](docs/data/wave2-studies.json).
 
-#### 1. Motivation
-When a force term $\delta \mathbf{f}$ (such as the `16` massive main-belt perturbers, full 11-body EIH relativity, or transverse nongravitational acceleration $A_2$) is added to a forward propagation from a *frozen* epoch state $\hat{\mathbf{x}}_0$, the initial semi-major axis of a resonant keyhole shifts by $\Delta a_0^{\mathrm{frozen}}$. However, if the orbit is **refitted to the raw optical and radar observations** under the updated force model $\mathcal{M}_B$, the least-squares solution $(\hat{\mathbf{x}}_0(\mathcal{M}_B), \Sigma_0(\mathcal{M}_B))$ adjusts to absorb the secular and long-period signature of $\delta \mathbf{f}$ over the observation arc. Quantifying how much keyhole turnover survives full orbit re-determination is essential for interpreting force-model sensitivity in real impact monitoring pipelines (`Sentry-II`, `Aegis`, `GRSS`).
+### D1 · Joint Orbit Determination and Propagation Turnover ($\kappa_{\mathrm{OD}}$)
 
-#### 2. Mathematical Formulation
-Let $\mathbf{r}(\mathbf{x}_0; \mathcal{M})$ denote the whitened astrometric/radar residual vector on an observation arc $[t_{\mathrm{obs,1}}, t_{\mathrm{obs,m}}]$ under force model $\mathcal{M} \in \{\mathcal{M}_A, \mathcal{M}_B\}$, with differentially corrected Gaussian posteriors $p_A = \mathcal{N}(\hat{\mathbf{x}}_{0,A}, \Sigma_{0,A})$ and $p_B = \mathcal{N}(\hat{\mathbf{x}}_{0,B}, \Sigma_{0,B})$ at a common reference epoch $t_0$.
+- **Code validation on real MPC ADES observations:** Using topocentric `DE441` light-time astrometry, MPC `ObsCodes.txt` station parallax, and IAU 2006 Earth orientation, weighted nonlinear least-squares (WLS) fits reproduce JPL SBDB solutions to **`0.304 σ`** on `2026 OS` (`12` exposures, `χ²/dof = 1.404`, RMS `0.066"`) and **`0.326 σ`** on `2013 GM3` (`63` exposures, `χ²/dof = 0.646`, RMS `0.653"`).
+- **Observational absorption across four synthetic arc-length regimes (`N = 256` paired draws per transition, `14` symmetric positive-definite covariances):**
+  $$\kappa_{\mathrm{OD}} = 1 - \frac{\left|\left(a_0^{\mathrm{kh}}(\mathcal{M}_B) - \hat{a}_{0,B}\right) - \left(a_0^{\mathrm{kh}}(\mathcal{M}_A) - \hat{a}_{0,A}\right)\right|}{\left|\Delta a_0^{\mathrm{frozen}}\right|}$$
+  1. **Conservative global physics (`newtonian → solar` 1PN):** $\kappa_{\mathrm{OD}}$ rises cleanly with arc length from **`−0.018`** (`1 d`, `2026 OS`) and **`+0.026`** (`12 d`, `2013 GM3`) through **`+0.361`** (`180 d`, `Apophis`) to **`+0.936` (`93.6%`)** on a `1,500 d` optical + `2` delay-Doppler radar arc, where the `−3.06 km` frozen shift collapses to `+195 m`.
+  2. **Localized future encounter physics (`solar → gravity_mission`):** Earth's $J_2$ at the future `2029` flyby cannot be observed prior to `2029` ($\kappa_{\mathrm{OD}} = -2.52$ on `1,500 d + radar`; `13` frozen shared hits drop to `0` refitted shared hits).
+  3. **Unmodeled secular Yarkovsky drag (`gravity_mission → active_mission`, $A_2 < 0$):** Fitting a gravity-only model over the past arc biases $\hat{a}_0$ opposite to the future keyhole shift, producing **anti-absorption** ($\kappa_{\mathrm{OD}} = -0.172$ at `180 d`, **`−0.402`** at `1,500 d + radar`) and inflating refitted turnover `F_refit = 1.985 × 10⁻⁴` versus `F_frozen = 3.114 × 10⁻⁵` (`6.4×` larger).
 
-Define a common standardized latent vector $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, I_6)$ mapped into each model's physical state via Cholesky factors $\mathbf{x}_{0,m}(\mathbf{z}) = \hat{\mathbf{x}}_{0,m} + L_m \mathbf{z}$, or evaluate both posteriors on a shared defensive proposal $q(\mathbf{x}_0)$ with paired weights $w_A(\mathbf{x}_0) = p_A(\mathbf{x}_0)/q(\mathbf{x}_0)$ and $w_B(\mathbf{x}_0) = p_B(\mathbf{x}_0)/q(\mathbf{x}_0)$. Measuring the effective shift of the keyhole strip relative to the posterior mean in $a_0$ defines the **observational absorption (shielding) coefficient**:
-$$\kappa_{\mathrm{OD}} = 1 - \frac{\left|\left(a_0^{\mathrm{keyhole}}(\mathcal{M}_B) - \hat{a}_{0,B}\right) - \left(a_0^{\mathrm{keyhole}}(\mathcal{M}_A) - \hat{a}_{0,A}\right)\right|}{\left|\Delta a_0^{\mathrm{frozen}}\right|}$$
-- $\kappa_{\mathrm{OD}} \approx 1$: the observation arc absorbs the force perturbation into the fitted epoch state, suppressing keyhole turnover;
-- $\kappa_{\mathrm{OD}} \approx 0$: the observation arc is too short or geometrically degenerate to constrain $\delta \mathbf{f}$, so the frozen-covariance turnover law applies almost unattenuated;
-- $\kappa_{\mathrm{OD}} < 0$: differential refitting amplifies the post-encounter keyhole shift via lever-arm projection.
+### D2 · Non-Gaussian Short-Arc Posteriors (Rubin / LSST Regime)
 
-#### 3. Experimental Design
-Use the `GRSS 4.6.0` orbit-determination filter (with ADES optical weights following Vereš et al. 2017 and debiasing tables) coupled to our verified `DE441` force ladder across three arc-length regimes:
-1. **Ultra-short discovery arc (`1 d`, optical only):** `2026 OS` (`12` exposures).
-2. **Intermediate single-apparition arc (`12 d`, optical only):** `2013 GM3` (`61` exposures prior to the 2026 flyby).
-3. **Multi-year optical + delay-Doppler radar arc:** `99942 Apophis` (truncating observation cutoffs at `2004`, `2006`, `2009`, and `2013` to trace $\kappa_{\mathrm{OD}}(T_{\mathrm{arc}})$ as a function of arc length and radar inclusion).
+- **Exact attributable-plus-range parameterization:** The mapping $(\alpha, \delta, \dot{\alpha}, \dot{\delta}, \rho, \dot{\rho}) \leftrightarrow \mathbf{x}_{\mathrm{SSB}}$ inside the bound heliocentric Admissible Region ($\mathcal{E}_{\mathrm{helio}} < 0$, $\rho > 0$) has exact Jacobian determinant $|\det \partial\mathbf{x}_0 / \partial(\mathcal{A}, \rho, \dot{\rho})| = \rho^4 \cos^2\delta$, verified against central finite differences to **`4.60 × 10⁻¹⁰`** (`roundtrip 1.73 × 10⁻¹⁸`).
+- **Synthetic 1-night Rubin `X05` direct impactor (`0.30 d`, `6` exposures, `64` noise trials):** Exact astrometric likelihood $p_{\mathrm{exact}}$ cuts RMSE by `1.37×` ($\rho$), `2.22×` ($\dot{\rho}$, 95% CI coverage `95.3%` vs. `89.1%`), `3.82×` ($e$, `0.201` vs. `0.770`), and `3.95×` ($1/a$), shifts mean impact probability by `+17.6%`, and achieves **`95.3%` (`61/64`)** empirical 95% CI coverage across `64` defensive-IS replicates against a `4,096`-clone reference.
+- **`2026 OS` 1-day arc (`N = 512`, `185` hits, `0/64` strict `1e-10` flips):** Linearized Keplerian keyhole coordinates depart from the sky manifold ($\chi^2_{\mathrm{exact}} = 1.28 \times 10^6$), whereas the attributable LOV stays on-manifold (`−1.388 σ`). Exact two-factor paired decomposition (`identity error = 0.0`) shows that the entire probability shift ($\Delta P_{\mathrm{total}} = -1.806 \times 10^{-6}$ on synthetic `0.21"`, `−1.650 × 10⁻⁶` on public MPC ADES) comes from posterior non-Gaussianity ($F_{\mathrm{posterior}} = 2.405 \times 10^{-6}$), while `solar → gravity_mission` produces `0` flips (`0 / 512`).
 
-#### 4. Verification Criteria
-- Exact agreement between `GRSS` differential correction covariance and finite-difference Fisher information $J_{\mathrm{obs}}^\top W J_{\mathrm{obs}}$ at the converged minimum.
-- Conservation of probability identities $P_B - P_A = a - b$ under both latent-coupled ($\mathbf{z}$-paired) and physical-state-paired ($\mathbf{x}_0$-paired) coupling definitions.
+### D3 · Spin–Orbit Tidal Reshaping at the 2029 Apophis Flyby and $\Delta A_2$
 
----
+- **Rigid-body quaternion `DOP853` validation:** Conserves torque-free energy to `4.52 × 10⁻¹⁶`, angular momentum magnitude to `3.69 × 10⁻¹⁶`, and unit quaternion norm to `2.22 × 10⁻¹⁶` across all `768` flyby runs (`128` rotational phases × `6` shape/pole variants along the `DE441` `#220` `38,011 km = 5.96 R_E` encounter).
+- **Post-flyby spin & $A_2$ dispersion:** Nominal tumbling period shifts from `30 h` to `[18.59, 48.95] h`, effective obliquity spans `[148.4°, 174.7°]`, and scaled $A_2^{\mathrm{post}}$ spans `[−2.979, −2.432] × 10⁻¹⁴ au/d²` (`[−3.135, −2.237] × 10⁻¹⁴ au/d²` envelope; `11/128` elongated and `26/128` rounded phases cross the $I_3/I_2$ separatrix into Long-Axis Mode tumbling).
+- **Range spread vs. keyhole timing (`DE441` → 2036, `DE442s` → 2044/2051):** Unknown 2029 spin phase spreads the nominal 2036 close-approach distance monotonically by **`7.19 km`** (`11.81 km` envelope), growing to `26.20 km` in `2044` and **`51.81 km`** (`85.06 km` envelope) in `2051`. Because the `2029` flyby amplification precedes the post-flyby $\Delta A_2$ jump, the 2009-referenced 2036 keyhole shifts by only **`1.26 mm`** (`0.00031 w`), versus **`405.7 m` (`98.5 w`)** had the same $\Delta A_2$ acted pre-2029.
 
-### Direction 2 · Non-Gaussian Short-Arc Posteriors for Survey-Era Discoveries (Vera C. Rubin / LSST Regime)
+### D4 · Hybrid 6D Chebyshev–Bernstein Surrogate + Unbiased $1/\pi_i$ Audit (`S6`)
 
-#### 1. Motivation
-In 2026, first-year operations of the **Vera C. Rubin Observatory Legacy Survey of Space and Time (LSST)** dramatically expand the rate of near-Earth objects discovered on short tracklets and 1–3 night arcs. In this regime (`2026 OS` in our archive), the mapping from attributable observables $\mathcal{A} = (\alpha, \delta, \dot{\alpha}, \dot{\delta})$ and unconstrained topocentric range/range-rate $(\rho, \dot{\rho})$ inside the **Admissible Region** (Milani et al. 2004) to Cartesian or Keplerian elements is strongly nonlinear. Epoch-frozen Gaussian covariances assign unphysical probability mass to unbound orbits or misweight curved filaments, producing ~`20%` discrepancies against nonlinear impact monitors even under identical dynamics.
+- **Exact 6D Bernstein convex-hull bounds:** Anisotropic `(7, 3, 3, 3, 3, 3)` Chebyshev-to-Bernstein tensor conversion and de Casteljau subdivision pass 2D and 6D enclosure tests with **`0.0`** violation (`basis error ≤ 1.95 × 10⁻¹⁴`).
+- **Unbiasedness under severe polynomial degradation (`1,024` repeats × `512` clones, $\pi_{\mathrm{cert}} = 0.05$):** Empirical 95% CI coverage holds at **`94.53%`** (`d_par = 6`, `0.0` wrong certifications), **`93.26%`** (`d_par = 2`, `113.5` wrong certifications/512), and **`95.31%`** (`d_par = 1` linear surrogate, `154.9` wrong certifications/512).
+- **Live `DE441` `gravity_mission` benchmark (`N = 512`, `workers = 2`):** Fitted from `48` `DE441` calls (`RMS = 4.20 × 10⁻⁸ σ`), `S6` certifies `502/512` clones with **`0` false certifications**, uses **`86` total `DE441` calls** (`8.36×` fewer than `S1`'s `719`, `3.74×` fewer than `S5`'s `322`), and achieves **`3.90×` higher `ESS/s`** than same-session `S1` (`p = 1.080 × 10⁻⁵ ± 5.43 × 10⁻⁷`).
 
-#### 2. Mathematical Formulation
-Instead of adopting $p_{\mathrm{Gauss}}(\mathbf{x}_0) = \mathcal{N}(\hat{\mathbf{x}}_0, \Sigma_0)$, define the exact Bayesian short-arc target posterior directly from the ADES astrometric likelihood and an explicit admissible-region prior $\pi_{\mathrm{AR}}(\mathcal{A}, \rho, \dot{\rho})$:
-$$p_{\mathrm{exact}}(\mathbf{x}_0 \mid \mathbf{y}_{\mathrm{obs}}) = \frac{1}{Z} \, \pi_{\mathrm{AR}}(\mathbf{x}_0) \exp\!\left(-\frac{1}{2} \mathbf{r}(\mathbf{x}_0)^\top W \mathbf{r}(\mathbf{x}_0)\right) \left|\det \frac{\partial(\mathcal{A}, \rho, \dot{\rho})}{\partial \mathbf{x}_0}\right|$$
-where the normalizing constant $Z$ is estimated simultaneously via self-normalized defensive importance sampling or Sequential Monte Carlo (SMC) bridging from $\pi_{\mathrm{AR}}$ to $p_{\mathrm{exact}}$.
+### D5 · Split-Clock `SplitTime` CUDA Integration and Warp-Compacted `S5` on GPU
 
-Evaluating impact indicators $I_{\mathcal{M}}(\mathbf{x}_0)$ on paired draws allows an **exact two-factor decomposition** between Gaussian short-arc error and dynamical force-model error:
-$$P(p_{\mathrm{exact}}, \mathcal{M}_{\mathrm{full}}) - P(p_{\mathrm{Gauss}}, \mathcal{M}_{\mathrm{solar}}) = \underbrace{\left[P(p_{\mathrm{exact}}, \mathcal{M}_{\mathrm{solar}}) - P(p_{\mathrm{Gauss}}, \mathcal{M}_{\mathrm{solar}})\right]}_{\Delta P_{\mathrm{posterior\,(non\text{-}Gaussian)}}} + \underbrace{\left[P(p_{\mathrm{exact}}, \mathcal{M}_{\mathrm{full}}) - P(p_{\mathrm{exact}}, \mathcal{M}_{\mathrm{solar}})\right]}_{\Delta P_{\mathrm{dynamics}}}$$
-together with the corresponding directional turnovers $F_{\mathrm{posterior}}$ and $F_{\mathrm{dynamics}}$.
-
-#### 3. Experimental Design
-- Construct an offline ADES likelihood module (two-body/perturbed light-time-corrected topocentric astrometry validated against `GRSS` residuals to `< 1 mas`).
-- Benchmark on `2026 OS` (`1 d` arc) and synthetic 1-, 2-, and 4-night sub-arcs extracted from multi-week NEO discoveries, comparing Gaussian covariance IS, systematic ranging / semilinear boundary methods (Vavilov & Hestroffer 2025), and SMC + curved-LOV defensive IS.
-
-#### 4. Verification Criteria
-- Recover JPL `Sentry-II` published impact probability on `2026 OS` within Monte Carlo standard error once non-Gaussian ranging replaces the SBDB linear covariance.
-- Empirical 95% confidence interval coverage verified on a synthetic short-arc impactor with a known ground-truth trajectory and injected Gaussian astrometric noise.
+- **Two-word FP64 clock (`t = T_ref + δt`, `2⁻¹⁶ d` grid):** At sub-ULP `2⁻³² d` steps near `JD 2461000.5`, single-`double` JD stalls (`2.012 s` cumulative drift), whereas `SplitTime` achieves **`0.000000 ns`** drift on both CPU and RTX 2060 GPU; over `200,000` `1e-5 d` close-encounter steps, single-`double` JD accumulates a `44.68 km` position residual relative to `SplitTime`.
+- **Warp-compacted `GPU-S5` (`DE440s` 10-body + solar 1PN + Earth $J_2$):** Matches OpenMP CPU classifications identically (`0` flips, `max |d_cpu − d_gpu| = 0.0 km`, `0` outside-core oracle hits at `N = 4,096` and `N = 16,384`). At `N = 16,384`, compacting `3,885/16,384` (`23.7%`) active clones via Volta+ `__ballot_sync`/`__shfl_sync` runs in **`6.301 s`** (`313.06 ESS/s`, `Time-to-1%-SE = 28.10 s`), achieving **`1.62×`** speedup over uncompacted `GPU-S1` (`10.183 s`), **`7.84×`** over `CPU-S5`, and **`8.44×`** over `CPU-S1`.
 
 ---
 
-### Direction 3 · Spin–Orbit Tidal Reshaping at the 2029 Apophis Flyby and the Post-Encounter Yarkovsky Jump $\Delta A_2$ (`OSIRIS-APEX` / `ESA Ramses` Context)
+## Part III — Summary of Second-Wave Deliverables & Remaining Open Extensions
 
-#### 1. Motivation
-During its `38,012 km` (`5.96 R_E`) closest approach on `13 April 2029`, `99942 Apophis` experiences terrestrial gravitational tidal torques strong enough to alter its non-principal-axis (tumbling) rotation state — a primary measurement objective of **NASA OSIRIS-APEX** and **ESA Ramses**. Because the diurnal Yarkovsky transverse parameter $A_2$ depends on the obliquity, spin rate, and non-principal-axis excitation state, $A_2$ undergoes a **physical step change across the 2029 flyby**:
-$$A_2(t) = \begin{cases} A_2^{\mathrm{pre}}, & t < t_{2029} \\ A_2^{\mathrm{pre}} + \Delta A_2(\boldsymbol{\omega}_0, \mathbf{q}_0), & t > t_{2029} \end{cases}$$
-Our force-ladder study established that constant baseline $A_2$ (`−2.901 × 10⁻¹⁴ au/d²`) shifts the 2036 keyhole strip by `+2,151.4 m` in $a_0$ (`522.6` strip widths!). Consequently, even a `10%–30%` tidal jump $\Delta A_2$ induced by the 2029 flyby shifts post-2029 resonant keyholes by many tens to hundreds of keyhole widths, coupling unknown rotational phase at the 2029 entry to post-2029 orbital encounter dispersion.
-
-#### 2. Mathematical Formulation
-Couple the translational equations of motion during $t \in [t_{2029} - 2\text{ d}, t_{2029} + 2\text{ d}]$ to rigid-body Euler–Poinsot attitude equations in body-fixed principal axes $(I_1 \le I_2 \le I_3)$ with unit quaternion $\mathbf{q}$ and angular velocity $\boldsymbol{\omega}$:
-$$\mathbf{I}\dot{\boldsymbol{\omega}} + \boldsymbol{\omega} \times (\mathbf{I}\boldsymbol{\omega}) = \frac{3 GM_\oplus}{\|\mathbf{r}_\oplus\|^5} \, \mathbf{r}_{\oplus,\mathrm{body}} \times (\mathbf{I}\,\mathbf{r}_{\oplus,\mathrm{body}})$$
-Using published radar shape principal-moment ratios $(I_1/I_3, I_2/I_3)$ and pre-encounter tumbling period parameters for Apophis (Pravec et al. 2014; Benson et al. 2023), propagate an ensemble of uniform initial rotational phases $\phi_{\mathrm{spin}} \in [0, 2\pi)$ across the 2029 encounter, map the post-flyby effective obliquity and excitation energy to $A_2^{\mathrm{post}}(\phi_{\mathrm{spin}})$ via a linearized thermal lag model, and propagate the joint 7D distribution $(\mathbf{x}_0, \phi_{\mathrm{spin}})$ to post-2029 close approaches (`2036`, `2051`).
-
-#### 3. Experimental Design
-- Add a standalone, dependency-free C/Python rigid-body attitude + gravity-gradient torque module validated by exact conservation of total spin-orbit angular momentum and rotational energy in the torque-free limit (`< 10⁻¹⁴` relative drift).
-- Compute:
-  1. Nominal Apophis 2036 and 2051 geocentric minimum-distance distributions induced purely by unknown 2029 rotational phase $\phi_{\mathrm{spin}}$ (`#220` orbital state held fixed);
-  2. Joint keyhole smearing and turnover in the historical/hypothetical resonant benchmark when $\Delta A_2(\phi_{\mathrm{spin}})$ is marginalized versus fixed.
-
-#### 4. Verification Criteria
-- Reproduce published orders of magnitude for Apophis 2029 spin-period and spin-axis changes (`~hours` in apparent period, tens of degrees in orientation) across principal-moment uncertainty bounds.
-- Quantify the minimum post-2029 tracking baseline (or spacecraft radio-science precision from `OSIRIS-APEX` / `Ramses`) needed to re-converge $A_2^{\mathrm{post}}$.
-
----
-
-### Direction 4 · Hybrid Algebra-Statistical Keyhole Certification (Multivariate Taylor / Bernstein Jet Transport + Unbiased $1/\pi_i$ Residual Audit)
-
-#### 1. Motivation
-High-order Differential Algebra (DA) / Taylor jet transport represents the post-encounter B-plane coordinates $(\xi, \zeta, t_{\mathrm{min}})$ as degree-$d$ multivariate polynomials $\mathcal{P}_d(\delta \mathbf{z})$ over initial uncertainty boxes, enabling rapid algebraic root bounding. However, pure Taylor maps suffer radius-of-convergence breakdown across very deep planetary encounters (`< 6 R_E`), lunar double flybys, or piecewise force gates (such as the `1 au` Earth $J_2$ cutoff). Conversely, pure Monte Carlo / importance sampling is immune to smoothness breakdown but cannot algebraically certify the absence of narrow inter-fibre folds without dense propagation.
-
-Combining **multivariate Bernstein polynomial enclosure** with **Strategy `S5` randomized $1/\pi_i$ N-body auditing** solves both limitations simultaneously.
-
-#### 2. Mathematical Formulation
-Partition the standardized 6D domain $B_0 \subset \mathbb{R}^6$ (e.g., $\|\mathbf{z}\|_\infty \le 5$) into subdomains $\{B_k\}$ along the curved LOV. On each subdomain, construct a degree-$d$ polynomial surrogate $\tilde{g}_k(\mathbf{z}) \approx \|\mathbf{r}_\oplus(\mathbf{z})\|_{\min} - R_\oplus$ via variational/Chebyshev interpolation and convert $\tilde{g}_k$ into the **multivariate tensor-product Bernstein basis**. By the Bernstein convex-hull property:
-$$\min_{\alpha} b_\alpha(B_k) > \tau_k \implies \text{certified surrogate miss}, \qquad \max_{\alpha} b_\alpha(B_k) < -\tau_k \implies \text{certified surrogate hit}$$
-Define the algebraic surrogate indicator $\tilde{I}(\mathbf{z}) \in \{0, 1\}$ from the Bernstein classification. Instead of trusting the Taylor truncation bound $\tau_k$ deterministically, attach our **unbiased Horvitz–Thompson / Prescott–Baker $1/\pi(\mathbf{z})$ N-body audit**:
-$$Y_i = w(\mathbf{z}_i) \left[\tilde{I}(\mathbf{z}_i) + \frac{\xi_i}{\pi(\mathbf{z}_i)} \left(I_{\mathrm{N\text{-}body}}(\mathbf{z}_i) - \tilde{I}(\mathbf{z}_i)\right)\right], \qquad \xi_i \sim \mathrm{Bernoulli}(\pi(\mathbf{z}_i))$$
-where $\pi(\mathbf{z}) = 1$ inside the thin Bernstein boundary layer $|\tilde{g}_k(\mathbf{z})| \le \tau_k$, and $\pi(\mathbf{z}) = \pi_{\mathrm{cert}} \ll 1$ inside algebraically certified interior/exterior cells.
-
-- **Exactness regardless of Taylor convergence:** Even if $\mathcal{P}_d$ suffers unexpected truncation error, $\mathbb{E}[Y_i] = P_{\mathrm{N\text{-}body}}$ remains **strictly unbiased**, and the single-sample variance of $Y_i$ rigorously accounts for both Monte Carlo and surrogate-discrepancy variance.
-- **Order-of-magnitude speedup:** When $\mathcal{P}_d$ is accurate (`I = \tilde{I}` everywhere outside the ultra-thin boundary), $Y_i - w_i \tilde{I}_i = 0$ almost surely in the exterior/interior, collapsing variance and reducing full N-body propagations to the boundary layer plus a small audit fraction (`10×–30×` fewer N-body runs than `S1`).
-
-#### 3. Experimental Design
-- Extend `src/orbit_encounter_lab/everhart27_isolation.py` from 1D Bernstein root isolation to low-rank / anisotropic 6D Chebyshev–Bernstein patches (1 high-order degree along $u_1$ LOV $\times$ quadratic/cubic transverse fibres).
-- Benchmark against `S1` and `S5` on `Apophis 2009` and `2013 GM3` at matched target standard error.
-
-#### 4. Verification Criteria
-- Zero bias and `95%` empirical coverage across `1,024` trials even under deliberately under-resolved polynomial degree ($d = 2$ stress test).
-- At least `5×` improvement in `ESS / wall-clock second` over `S5` (`> 10×` over `S1`) under full `DE441` mission physics.
-
----
-
-### Direction 5 · Split-Clock Adaptive CUDA Integration and Warp-Compacted Multi-Fidelity Screening on GPU
-
-#### 1. Motivation
-Scaling full-physics rare-event verification (`DE441 + 11-body EIH + SB441-N16 + gated Earth J₂`) to thousands of survey-era candidates requires bringing adaptive close-encounter integration onto GPUs without sacrificing either the sub-metre accuracy of split local clocks or SIMT execution efficiency when only a small subset of clones enters Earth's `4 R_E` encounter sphere.
-
-#### 2. Technical Architecture
-Extend the `hardware/` CUDA suite with three algorithmic components:
-1. **Two-word FP64 time representation on device (`double2` clock $t = T_{\mathrm{ref}} + \delta t$):** Anchor $T_{\mathrm{ref}}$ to Chebyshev segment midpoints or encounter epochs so stage time increments $c_i h$ retain full 53-bit significand precision throughout 15-year integrations on GPU, eliminating the MJD/J2000 clock drift quantified on CPU.
-2. **Device-resident `DE441` + `SB441-N16` Chebyshev evaluator and EIH kernel:** Compact binary Chebyshev tables in read-only global/constant memory with shared-memory planet state staging per warp when clone epochs remain synchronized during interplanetary cruise.
-3. **Two-phase warp compaction for Strategy `S5`:**
-   - *Phase A (Cruise & cheap B-plane screen):* Advance large clone batches (`4,096–65,536` clones) synchronously up to the pre-encounter sphere boundary (`4 R_E`), applying the calibrated `S5` signed B-plane screen on GPU.
-   - *Phase B (Compacted adaptive flyby & $1/\pi_i$ audit):* Stream-compact only the `core` clones ($\pi = 1$) and Bernoulli-selected `tail` audit clones ($\xi_i = 1$) into dense active warps for fine adaptive sub-stepping and Hermite/Bernstein minimum bracketing through the encounter window.
-
-#### 3. Verification Criteria
-- Clone-by-clone position agreement `< 1 m` over `2021 → 2036` and `0` impact classification differences against the CPU `ASSIST` `DE441` mission reference (`ε = 10⁻¹⁰` strict baseline).
-- End-to-end **wall-clock time to 1% relative standard error** (`Time-to-1%-SE`) curve comparing multi-core CPU (`S1` and `S5`) against CUDA (`S1-GPU` and `S5-GPU`), including host–device transfer and pilot calibration overhead.
-
----
-
-## Part III — Summary Prioritization Matrix
-
-| # | Direction | Primary Scientific Novelty | Main Dependencies in Repository | Target Deliverable |
+| # | Study | Headline Verified Result | Public Archive & Test | Remaining Open Extension |
 |---|---|---|---|---|
-| **1** | **Joint OD + Propagation Turnover ($\kappa_{\mathrm{OD}}$)** | Bridges frozen-covariance sensitivity and operational orbit re-determination across arc lengths | `DE441` force ladder, `paired_transitions.py`, `GRSS` OD filter | Curve of $\kappa_{\mathrm{OD}}(T_{\mathrm{arc}})$ across `1 d`, `12 d`, and multi-year radar arcs |
-| **2** | **Non-Gaussian Short-Arc Posteriors (LSST Regime)** | Exact separation of short-arc non-Gaussianity vs. force-model turnover via paired $(a,b,F,\Delta)$ | `paired_transitions.py`, `analytic_coverage.py`, ADES residual evaluator | Exact vs. Gaussian turnover audit on `2026 OS` and 1–3 night discovery arcs |
-| **3** | **2029 Tidal Spin Torque & $\Delta A_2$ Jump** | Links unknown 2029 rotational phase to post-2029 Yarkovsky shift and keyhole dispersion | Apophis `DE441` nominal & keyhole pipelines, rigid-body Euler–Poinsot module | Post-2029 range/keyhole dispersion predictions for `OSIRIS-APEX` / `Ramses` |
-| **4** | **Multivariate Bernstein Jets + $1/\pi_i$ Audit** | Mathematically unbiased rare-event probabilities from Taylor maps even past convergence breakdown | `everhart27_isolation.py`, `S5` $1/\pi_i$ estimator | Certified 6D surrogate + audit achieving `> 10×` `ESS/s` over direct IS |
-| **5** | **Split-Clock Warp-Compacted CUDA `S5`** | Eliminates FP64 clock drift and SIMT flyby divergence for full `DE441` EIH ensembles on GPU | `hardware/orbit.cu`, `apophis-clock-trace` split-clock design | `Time-to-1%-SE` benchmark on full `DE441` physics (CPU vs. CUDA) |
+| **D1** | **Joint OD + Propagation Turnover ($\kappa_{\mathrm{OD}}$)** | $\kappa_{\mathrm{OD}}$ spans `-0.018` (`1 d`) to `+0.936` (`1,500 d + radar`); unmodeled $A_2$ gives `-0.402` (`6.4×` `F` inflation) | `wave2-studies.json` (`test_joint_od_absorption_is_recomputed`) | Full multi-year MPC/radar refit on raw archival observations rather than synthetic cadence |
+| **D2** | **Non-Gaussian Short-Arc Posteriors (LSST)** | `3.8×–4.0×` lower $e, 1/a$ RMSE; `95.3%` CI coverage; `100%` of `2026 OS` shift is non-Gaussian (`0` dynamics flips) | `wave2-studies.json` (`test_short_arc_identities`) | Multi-night (`2–4 d`) tracklet linking and non-Gaussian SMC bridging |
+| **D3** | **2029 Tidal Spin Torque & $\Delta A_2$** | `7.19 km` 2036 & `51.81 km` 2051 range spread; `1.26 mm` post-2029 2036 keyhole shift (`< 10⁻¹⁵` conservation) | `wave2-studies.json` (`test_spin_orbit_flyby`) | Coupling post-2029 $\Delta A_2$ dispersion to `2051+` secondary resonant returns & `Ramses`/`OSIRIS-APEX` radio science |
+| **D4** | **6D Bernstein Certificate + $1/\pi_i$ Audit (`S6`)** | `8.36×` fewer `DE441` runs (`86` vs `719`), `0` false certs, `93.3%–95.3%` coverage even at $d_\parallel=1$ | `wave2-studies.json` (`test_bernstein_audit`) | Multi-branch patching across disconnected resonant strips |
+| **D5** | **Split-Clock Warp-Compacted CUDA (`S5`)** | `0.0 ns` `SplitTime` drift; `0` CPU/GPU flips; `8.44×` vs `CPU-S1` (`1.62×` vs `GPU-S1`) at `N = 16,384` | `wave2-studies.json` (`test_split_clock_cuda`) | Porting full `DE441` + 11-body `EIH` + `SB441-N16` tables onto device |
 
 ---
 
