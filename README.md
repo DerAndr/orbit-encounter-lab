@@ -57,7 +57,7 @@ python hardware/benchmark.py --cpu-model 'Intel Core i7-10750H' --output hardwar
 
 ## Archived turnover studies
 
-The site's *Updated calculations*, *New mathematics* and *Calculation flow* sections describe how many impact orbits change class when the force model or numerical settings change, on Apophis, 2013 GM3, 2026 OS and 2022 SX55. The verified aggregates are in [docs/data/turnover-studies.json](docs/data/turnover-studies.json) ([provenance](docs/data/TURNOVER-PROVENANCE.md)). Recompute their identities offline with `python -m unittest tests.test_turnover_archive`.
+The site's *Updated calculations*, *New mathematics* and *Calculation flow* sections describe how many impact orbits change class when the force model or numerical settings change, on Apophis, 2013 GM3, 2026 OS and 2022 SX55. The verified aggregates are in [docs/data/turnover-studies.json](docs/data/turnover-studies.json) ([provenance](docs/data/TURNOVER-PROVENANCE.md)). Recompute their identities offline with `python -m unittest tests.test_turnover_archive`. A chronological summary and detailed specifications of open 2026 research directions are recorded in [RESEARCH-LOG.md](RESEARCH-LOG.md).
 
 ## Scientific software and methods
 
