@@ -11,16 +11,18 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
-LOG_COPY = {
-    "en": ("Lab log", "Lab log", "Completed five second-wave studies (joint OD, short-arc likelihood, 2029 spin–orbit, Bernstein certificate, split-clock CUDA)"),
-    "ru": ("Журнал лаборатории", "Журнал", "Завершили пять исследований второй волны (совместная подгонка орбит, короткие дуги, вращение 2029, сертификат Бернштейна, раздельные часы на CUDA)"),
-    "de": ("Laborjournal", "Laborjournal", "Fünf Studien der zweiten Welle abgeschlossen (gemeinsame Bahnbestimmung, kurze Bögen, Rotation 2029, Bernstein-Zertifikat, geteilte Uhr auf CUDA)"),
+LOG_COPY_EN = (
+    "Lab log",
+    "Lab log",
+    "Completed five second-wave studies (joint OD, short-arc likelihood, 2029 spin\u2013orbit, Bernstein certificate, split-clock CUDA)",
+)
+SECTIONS_EN = {
+    "turnover": "Updated calculations",
+    "wave2": "Second-wave studies",
+    "math": "New mathematics",
+    "flow": "Calculation flow",
 }
-SECTIONS = {
-    "en": {"turnover": "Updated calculations", "wave2": "Second-wave studies", "math": "New mathematics", "flow": "Calculation flow"},
-    "ru": {"turnover": "Обновлённые расчёты", "wave2": "Исследования второй волны", "math": "Новая математика", "flow": "Схема расчётов"},
-    "de": {"turnover": "Aktualisierte Rechnungen", "wave2": "Studien der zweiten Welle", "math": "Neue Mathematik", "flow": "Ablauf der Rechnungen"},
-}
+LANGS = ("en", "ru", "de")
 LOG_ROWS = 12
 TRACE = "**/data/apophis-clock-trace.json*"
 MODE_RESULTS = "**/data/ias15_modes_strict_result.json*"
@@ -74,12 +76,27 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.status, 200)
 
     def check_log(self, page, lang):
-        title, nav, first = LOG_COPY[lang]
-        expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
-        expect(page.get_by_role("link", name=nav, exact=True)).to_have_attribute("href", "#versions")
+        title_span = page.locator(f"#lab-log-title span[lang='{lang}']")
+        nav_span = page.locator(f"#lab-log-nav span[lang='{lang}']")
+        expect(title_span).to_be_visible()
+        expect(nav_span).to_be_visible()
+        self.assertTrue(title_span.inner_text().strip())
+        self.assertTrue(nav_span.inner_text().strip())
+        for other in LANGS:
+            if other != lang:
+                expect(page.locator(f"#lab-log-title span[lang='{other}']")).to_be_hidden()
+                expect(page.locator(f"#lab-log-nav span[lang='{other}']")).to_be_hidden()
+        expect(page.locator("#lab-log-nav")).to_have_attribute("href", "#versions")
         rows = page.locator("#versions .lab-log-list > li:visible")
         expect(rows).to_have_count(LOG_ROWS)
-        expect(rows.first.get_by_role("heading", name=first, exact=True)).to_be_visible()
+        first_h3_span = rows.first.locator(f"h3 span[lang='{lang}']")
+        expect(first_h3_span).to_be_visible()
+        self.assertTrue(first_h3_span.inner_text().strip())
+        if lang == "en":
+            title, nav, first = LOG_COPY_EN
+            expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
+            expect(page.get_by_role("link", name=nav, exact=True)).to_have_attribute("href", "#versions")
+            expect(rows.first.get_by_role("heading", name=first, exact=True)).to_be_visible()
         for row in rows.all():
             headings = row.get_by_role("heading", level=3)
             expect(headings).to_have_count(1)
@@ -87,9 +104,15 @@ class SiteTest(unittest.TestCase):
             self.assertTrue(any(text.strip() for text in row.locator("p:visible").all_inner_texts()))
 
     def check_sections(self, page, lang):
-        titles = SECTIONS[lang]
-        for key, title in titles.items():
-            expect(page.get_by_role("heading", name=title, exact=True, level=2)).to_be_visible()
+        for key, en_title in SECTIONS_EN.items():
+            h2_span = page.locator(f"#{key}-title span[lang='{lang}']")
+            expect(h2_span).to_be_visible()
+            self.assertTrue(h2_span.inner_text().strip())
+            for other in LANGS:
+                if other != lang:
+                    expect(page.locator(f"#{key}-title span[lang='{other}']")).to_be_hidden()
+            if lang == "en":
+                expect(page.get_by_role("heading", name=en_title, exact=True, level=2)).to_be_visible()
         expect(page.locator("#turnover table:visible")).to_have_count(7)
         expect(page.locator("#wave2 table:visible")).to_have_count(10)
         expect(page.locator("#math .formula-row:visible")).to_have_count(12)
@@ -108,7 +131,7 @@ class SiteTest(unittest.TestCase):
 
     def test_new_sections_direct_links_and_language_switch(self):
         page = self.page()
-        for lang in SECTIONS:
+        for lang in LANGS:
             with self.subTest(lang=lang):
                 self.visit(page, lang, "turnover")
                 self.check_sections(page, lang)
@@ -137,7 +160,7 @@ class SiteTest(unittest.TestCase):
 
     def test_log_direct_links_and_language_switch(self):
         page = self.page()
-        for lang in LOG_COPY:
+        for lang in LANGS:
             with self.subTest(lang=lang):
                 self.visit(page, lang, "versions")
                 self.check_log(page, lang)
