@@ -9,10 +9,10 @@
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=3">
   <title>Orbit Encounter Lab</title>
-  <script src="content.js?v=3" defer></script>
-  <script src="measurements.js?v=3" defer></script>
-  <script src="gpu-content.js?v=3" defer></script>
-  <script src="apophis-clock-content.js?v=3" defer></script>
+  <script src="content.js?v=4" defer></script>
+  <script src="measurements.js?v=4" defer></script>
+  <script src="gpu-content.js?v=4" defer></script>
+  <script src="apophis-clock-content.js?v=4" defer></script>
   <script src="apophis-clock.js?v=2" defer></script>
   <script src="app.js?v=2" defer></script>
 </head>
@@ -886,7 +886,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>The searches received no centre of any known impact branch. Their method (leading singular vector of the post-flyby velocity Jacobian, a resonance scan with Del Vigna-type local densification, then a B-plane Newton step) is shown in the flow diagram. The baselines spent comparable or larger numbers of propagations on straight chords, uniform and Latin-hypercube draws, or multi-start Gauss–Newton.</span>
-  <span lang="ru" data-lab-log-lang hidden>Алгоритму заранее не сообщалось положение каких-либо известных резонансных полос. Поиск строится по старшему сингулярному вектору матрицы Якоби послепролётной скорости, сканированию соизмеримостей периодов с адаптивным сгущением узлов вдоль линии вариаций (LOV) по схеме Дель Виньи и последующему уточнению методом Ньютона в картинной плоскости мишени (B-плоскости). Прямые методы сравнения (равномерный перебор, латинский гиперкуб, прямолинейная хорда и многостартовый метод Гаусса–Ньютона) при сопоставимом или большем числе интегрирований не обнаружили узких ветвей.</span>
+  <span lang="ru" data-lab-log-lang hidden>Алгоритму заранее не сообщалось положение каких-либо известных резонансных полос. Поиск строится по старшему сингулярному вектору матрицы Якоби послепролётной скорости, сканированию соизмеримостей периодов с адаптивным сгущением узлов вдоль линии вариаций (LOV) по схеме Дель Виньи и последующему уточнению методом Ньютона в прицельной плоскости (B-плоскости). Прямые методы сравнения (равномерный перебор, латинский гиперкуб, прямолинейная хорда и многостартовый метод Гаусса–Ньютона) при сопоставимом или большем числе интегрирований не обнаружили узких ветвей.</span>
   <span lang="de" data-lab-log-lang hidden>Die Suchen erhielten keinen Mittelpunkt eines bekannten Einschlagszweigs. Ihr Verfahren (führender Singulärvektor der Jacobi-Matrix der Geschwindigkeit nach dem Vorbeiflug, Resonanzscan mit lokaler Verdichtung nach Del Vigna, dann ein Newton-Schritt in der B-Ebene) steht im Ablaufdiagramm. Die Vergleichsverfahren verbrauchten ähnlich viele oder mehr Integrationen für gerade Sehnen, gleichmäßige und Latin-Hypercube-Stichproben oder Gauß–Newton mit vielen Startpunkten.</span>
 </p>
 <div class="table-wrap">
@@ -950,12 +950,12 @@
 </div>
 <h3>
   <span lang="en" data-lab-log-lang>Calibrating the estimators</span>
-  <span lang="ru" data-lab-log-lang hidden>Проверка статистического покрытия оценок выборки по значимости</span>
+  <span lang="ru" data-lab-log-lang hidden>Проверка статистического покрытия оценок существенной выборки</span>
   <span lang="de" data-lab-log-lang hidden>Kalibrierung der Schätzer</span>
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>On the exact problem |z| ∈ [3.80, 3.95] under a standard normal law (total probability 6.6545 × 10⁻⁵), 64 repeats of 32,768 draws compare direct Monte Carlo with defensive importance sampling. With known or blindly found branch centres importance sampling lowers the RMSE 126-fold at nominal coverage. If one of the two branches is missed, the mean stays unbiased but the 95% intervals cover the truth in only 7 of 64 repeats.</span>
-  <span lang="ru" data-lab-log-lang hidden>На модельной задаче с аналитически известным ответом |z| ∈ [3,80; 3,95] для стандартного нормального распределения (истинная вероятность 6,6545 × 10⁻⁵) по 64 сериям из 32 768 реализаций сопоставлены прямой метод Монте-Карло и защитная выборка по значимости. Когда центры обеих ветвей известны или предварительно найдены алгоритмом поиска, среднеквадратичная погрешность (RMSE) снижается в 126 раз при сохранении номинальной 95%-ной накрывающей способности доверительного интервала. Если же одна из двух симметричных ветвей пропущена вспомогательным распределением, оценка математического ожидания формально остаётся несмещённой, но 95%-ные интервалы накрывают истинное значение лишь в 7 сериях из 64.</span>
+  <span lang="ru" data-lab-log-lang hidden>На модельной задаче с аналитически известным ответом |z| ∈ [3,80; 3,95] для стандартного нормального распределения (истинная вероятность 6,6545 × 10⁻⁵) по 64 сериям из 32 768 реализаций сопоставлены прямой метод Монте-Карло и защитная существенная выборка. Когда центры обеих ветвей известны или предварительно найдены алгоритмом поиска, среднеквадратичная погрешность (RMSE) снижается в 126 раз при сохранении номинальной 95%-ной накрывающей способности доверительного интервала. Если же одна из двух симметричных ветвей пропущена вспомогательным распределением, оценка математического ожидания формально остаётся несмещённой, но 95%-ные интервалы накрывают истинное значение лишь в 7 сериях из 64.</span>
   <span lang="de" data-lab-log-lang hidden>Beim exakten Problem |z| ∈ [3,80; 3,95] unter einer Standardnormalverteilung (Gesamtwahrscheinlichkeit 6,6545 × 10⁻⁵) vergleichen 64 Wiederholungen mit je 32.768 Ziehungen direktes Monte-Carlo und defensives Importance Sampling. Mit bekannten oder blind gefundenen Zweigmitten senkt Importance Sampling den RMSE um den Faktor 126 bei nominaler Überdeckung. Wird einer der beiden Zweige übersehen, bleibt der Mittelwert unverzerrt, aber die 95-%-Intervalle überdecken die Wahrheit nur in 7 von 64 Wiederholungen.</span>
 </p>
 <div class="table-wrap">
@@ -989,7 +989,7 @@
 <span lang="ru" data-lab-log-lang hidden>2,3</span>
 <span lang="de" data-lab-log-lang hidden>2,3</span></td><td>61 / 64</td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Importance sampling, both branches known</span>
-<span lang="ru" data-lab-log-lang hidden>Выборка по значимости (обе ветви учтены)</span>
+<span lang="ru" data-lab-log-lang hidden>Метод существенной выборки (обе ветви учтены)</span>
 <span lang="de" data-lab-log-lang hidden>Importance Sampling, beide Zweige bekannt</span></td><td><span lang="en" data-lab-log-lang>6.643 × 10⁻⁵</span>
 <span lang="ru" data-lab-log-lang hidden>6,643 × 10⁻⁵</span>
 <span lang="de" data-lab-log-lang hidden>6,643 × 10⁻⁵</span></td><td><span lang="en" data-lab-log-lang>4.06 × 10⁻⁷</span>
@@ -998,7 +998,7 @@
 <span lang="ru" data-lab-log-lang hidden>15 490,5</span>
 <span lang="de" data-lab-log-lang hidden>15.490,5</span></td><td>61 / 64</td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Importance sampling, one branch missed</span>
-<span lang="ru" data-lab-log-lang hidden>Выборка по значимости (одна ветвь пропущена)</span>
+<span lang="ru" data-lab-log-lang hidden>Метод существенной выборки (одна ветвь пропущена)</span>
 <span lang="de" data-lab-log-lang hidden>Importance Sampling, ein Zweig übersehen</span></td><td><span lang="en" data-lab-log-lang>6.667 × 10⁻⁵</span>
 <span lang="ru" data-lab-log-lang hidden>6,667 × 10⁻⁵</span>
 <span lang="de" data-lab-log-lang hidden>6,667 × 10⁻⁵</span></td><td><span lang="en" data-lab-log-lang>9.52 × 10⁻⁵</span>
@@ -1007,7 +1007,7 @@
 <span lang="ru" data-lab-log-lang hidden>13 817,1</span>
 <span lang="de" data-lab-log-lang hidden>13.817,1</span></td><td>7 / 64</td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Blind discovery, then importance sampling</span>
-<span lang="ru" data-lab-log-lang hidden>Априорный поиск ветвей + выборка по значимости</span>
+<span lang="ru" data-lab-log-lang hidden>Априорный поиск ветвей + существенная выборка</span>
 <span lang="de" data-lab-log-lang hidden>Blinde Suche, dann Importance Sampling</span></td><td><span lang="en" data-lab-log-lang>6.648 × 10⁻⁵</span>
 <span lang="ru" data-lab-log-lang hidden>6,648 × 10⁻⁵</span>
 <span lang="de" data-lab-log-lang hidden>6,648 × 10⁻⁵</span></td><td><span lang="en" data-lab-log-lang>4.14 × 10⁻⁷</span>
@@ -1201,7 +1201,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>The mission SPK minimum of March 2036 is 214.394 km closer than JPL's CAD table. Starting from the SBDB standard-epoch elements (JD 2461200.5) instead of the 2021 covariance epoch gives −232.9 km relative to CAD, not zero. Among 51 force and ephemeris variants none reproduces the offset alone. The offsets of the mission SPK and of Horizons relative to CAD follow the same pattern over the eight encounters from 2024 to 2036 (weighted cosine 0.994), so the cause is more likely a difference between unpublished JPL pipelines than one omitted force. The question remains open.</span>
-  <span lang="ru" data-lab-log-lang hidden>В марте 2036 года минимальное геоцентрическое расстояние в эталонном SPK-файле миссии JPL оказывается на 214,394 км меньше табличного значения в сервисе JPL CAD (при том что формальная наблюдательная неопределённость 1σ на эту эпоху в самом каталоге CAD составляет около 41,5 тыс. км). Перенос старта интегрирования со стандартной эпохи элементов SBDB (JD 2461200,5) на эпоху ковариационной матрицы 2021 года даёт смещение −232,9 км относительно CAD, а не ноль. Систематический перебор 51 вариантов модели сил и эфемерид показал, что ни одно отдельное слагаемое не объясняет эту разность. Вместе с тем профили разностей SPK − CAD и Horizons − CAD на восьми последовательных сближениях 2024–2036 годов коррелируют с взвешенным косинусом 0,994, что указывает скорее на различие внутренних вычислительных конвейеров JPL, чем на неучтённое возмущение.</span>
+  <span lang="ru" data-lab-log-lang hidden>В марте 2036 года минимальное геоцентрическое расстояние в эталонном SPK-файле миссии JPL оказывается на 214,394 км меньше табличного значения в сервисе JPL CAD (при том что формальная наблюдательная неопределённость 1σ на эту эпоху в самом каталоге CAD составляет около 41,5 тыс. км). Перенос старта интегрирования со стандартной эпохи элементов SBDB (JD 2461200,5) на эпоху ковариационной матрицы 2021 года даёт смещение −232,9 км относительно CAD, а не ноль. Систематический перебор 51 вариантов модели сил и эфемерид показал, что ни одно отдельное слагаемое не объясняет эту разность. Вместе с тем профили разностей SPK − CAD и Horizons − CAD на восьми последовательных сближениях 2024–2036 годов коррелируют с взвешенным косинусом 0,994, что указывает скорее на различие внутренних программных комплексов JPL, чем на неучтённое возмущение.</span>
   <span lang="de" data-lab-log-lang hidden>Das Minimum der Mission-SPK im März 2036 liegt 214,394 km näher als in der CAD-Tabelle von JPL. Der Start von den SBDB-Standardepochenelementen (JD 2461200,5) statt von der Kovarianzepoche 2021 ergibt −232,9 km relativ zu CAD, nicht null. Unter 51 Kraft- und Ephemeridenvarianten reproduziert keine das Offset allein. Die Abweichungen von Mission-SPK und Horizons gegenüber CAD folgen über die acht Begegnungen von 2024 bis 2036 demselben Muster (gewichteter Kosinus 0,994); die Ursache liegt daher eher in Unterschieden unveröffentlichter JPL-Verfahren als in einer ausgelassenen Kraft. Die Frage bleibt offen.</span>
 </p>
 <h3>
@@ -1553,7 +1553,7 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>The mean impact probability changes from 5.12 × 10⁻⁴ to 6.02 × 10⁻⁴ (17.6% larger). Defensive importance sampling of the exact posterior covers the pooled reference in 61 of 64 replicates.</span>
-<span lang="ru" data-lab-log-lang hidden>Средняя оценка вероятности столкновения возрастает с 5,12 × 10⁻⁴ до 6,02 × 10⁻⁴ (на 17,6 %). Защитная выборка по значимости из точного апостериорного распределения накрывает эталонное значение в 61 независимых сериях из 64.</span>
+<span lang="ru" data-lab-log-lang hidden>Средняя оценка вероятности столкновения возрастает с 5,12 × 10⁻⁴ до 6,02 × 10⁻⁴ (на 17,6 %). Защитная существенная выборка из точного апостериорного распределения накрывает эталонное значение в 61 независимых сериях из 64.</span>
 <span lang="de" data-lab-log-lang hidden>Die mittlere Einschlagswahrscheinlichkeit ändert sich von 5,12 × 10⁻⁴ auf 6,02 × 10⁻⁴ (17,6 % größer). Defensives Importance Sampling der exakten Posterior-Verteilung überdeckt die gepoolte Referenz in 61 von 64 Wiederholungen.</span></p>
 <div class="table-wrap">
 <table>
@@ -1893,7 +1893,7 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>A jump after the flyby moves the 2036 keyhole by only 1.26 mm (0.00031 strip widths) over the nominal range, because the strong 2029 amplification has already happened; the same range of ΔA₂ acting over a 20-year arc before the flyby would move it by 405.7 m (98.5 widths). The strip edges are bracketed to 1.2 mm.</span>
-<span lang="ru" data-lab-log-lang hidden>Скачок ΔA₂, возникающий уже после перигея 2029 года, сдвигает проекцию резонансной полосы 2036 года на начальную полуось a₀ всего на 1,26 мм (0,00031 ширины полосы), так как гиперболическое усиление ошибок 2029 года уже пройдено; напротив, такая же неопределённость ΔA₂ на двадцатилетнем участке до сближения смещает полосу на 405,7 м (98,5 её ширины). Границы полосы определены дихотомией с точностью 1,2 мм.</span>
+<span lang="ru" data-lab-log-lang hidden>Скачок ΔA₂, возникающий уже после перигея 2029 года, сдвигает проекцию резонансной полосы 2036 года на начальную полуось a₀ всего на 1,26 мм (0,00031 ширины полосы), так как усиление ошибок в сфере действия Земли в 2029 году уже пройдено; напротив, такая же неопределённость ΔA₂ на двадцатилетнем участке до сближения смещает полосу на 405,7 м (98,5 её ширины). Границы полосы определены дихотомией с точностью 1,2 мм.</span>
 <span lang="de" data-lab-log-lang hidden>Ein Sprung nach dem Vorbeiflug verschiebt das Schlüsselloch 2036 über den nominellen Bereich nur um 1,26 mm (0,00031 Streifenbreiten), weil die starke Verstärkung 2029 schon geschehen ist; derselbe ΔA₂-Bereich über einen 20-jährigen Bogen vor dem Vorbeiflug würde es um 405,7 m (98,5 Breiten) verschieben. Die Streifenränder sind auf 1,2 mm eingegrenzt.</span></p>
 <h3>
   <span lang="en" data-lab-log-lang>D4 · A Bernstein certificate with an unbiased audit</span>
@@ -2030,18 +2030,18 @@
 <span lang="de" data-lab-log-lang hidden>S6 braucht 8,36-mal weniger volle Rechnungen als S1 und 3,74-mal weniger als S5 für dieselbe Schätzung (1,080 ± 0,054) × 10⁻⁵, mit 502 von 512 zertifizierten Klonen und 0 durch die Prüfung widerlegten zertifizierten Klonen. Die Zeitmessung lief, während andere Aufgaben um die Kerne konkurrierten; verlässlich ist daher der Vergleich der Rechenzahlen; die effektiven Stichproben pro Sekunde stiegen um das 3,90-Fache gegenüber S1.</span></p>
 <h3>
   <span lang="en" data-lab-log-lang>D5 · Split-clock screen on the GPU</span>
-  <span lang="ru" data-lab-log-lang hidden>D5 · Двухкомпонентное время и уплотнение потоков варпа на GPU (CUDA)</span>
+  <span lang="ru" data-lab-log-lang hidden>D5 · Двухкомпонентное время и переупаковка активных потоков на GPU (CUDA)</span>
   <span lang="de" data-lab-log-lang hidden>D5 · Filter mit geteilter Uhr auf der GPU</span>
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>The time is stored in two words, t = T_ref + δt, with T_ref on a grid of 2⁻¹⁶ day and |δt| below one grid step, so the sum and every step difference stay exact in double precision. A single double near JD 2461000 cannot resolve steps below about 40 µs and stalls. The CUDA program (NVIDIA GeForce RTX 2060) runs the same 12-stage Dormand–Prince step as an OpenMP reference, screens all clones on a coarse schedule, packs the core and the audited tail clones into a dense array with warp ballot and shuffle, and refines only those through the close approach. Both sides use a reduced force model (ten bodies on DE440s, solar 1PN, Earth J₂), not the mission profile of the studies above.</span>
-  <span lang="ru" data-lab-log-lang hidden>Переменная времени представлена парой чисел двойной точности t = T_ref + δt, где опорная эпоха T_ref кратна двоично-точному шагу 2⁻¹⁶ суток, а малое смещение |δt| не превосходит одного шага этой сетки; благодаря этому приращения времени вычисляются без потери младших битов мантиссы. Напротив, хранение полной юлианской даты (около JD 2461000) в одном числе double полностью теряет приращения короче ~40 мкс. Ядро на CUDA (видеокарта NVIDIA GeForce RTX 2060) реализует тот же 12-стадийный метод Дормана–Принса DOP853, что и эталонный код на OpenMP, выполняет предварительный отбор всего ансамбля на крупном шаге, упаковывает отобранное ядро и контрольную выборку в непрерывный массив примитивами внутриварпового голосования (__ballot_sync / __shfl_sync) и проводит детальное интегрирование тесного сближения только для активных клонов (в эталонной модели 10 тел на DE440s с солнечной поправкой 1PN и сжатием Земли J₂).</span>
+  <span lang="ru" data-lab-log-lang hidden>Переменная времени представлена парой чисел двойной точности t = T_ref + δt, где опорная эпоха T_ref кратна двоично-точному шагу 2⁻¹⁶ суток, а малое смещение |δt| не превосходит одного шага этой сетки; благодаря этому приращения времени вычисляются без потери младших битов мантиссы. Напротив, хранение полной юлианской даты (около JD 2461000) в одном числе double полностью теряет приращения короче ~40 мкс. Ядро на CUDA (видеокарта NVIDIA GeForce RTX 2060) реализует тот же 12-стадийный метод Дормана–Принса DOP853, что и эталонный код на OpenMP, выполняет предварительный отбор всего ансамбля на крупном шаге, упаковывает отобранное ядро и контрольную выборку в непрерывный массив примитивами синхронного обмена внутри групп потоков (__ballot_sync / __shfl_sync) и проводит детальное интегрирование тесного сближения только для активных клонов (в эталонной модели 10 тел на DE440s с солнечной поправкой 1PN и сжатием Земли J₂).</span>
   <span lang="de" data-lab-log-lang hidden>Die Zeit wird in zwei Wörtern gespeichert, t = T_ref + δt, mit T_ref auf einem Raster von 2⁻¹⁶ Tag und |δt| unter einem Rasterschritt; Summe und jede Schrittdifferenz bleiben so in doppelter Genauigkeit exakt. Ein einzelnes double nahe JD 2461000 löst Schritte unter etwa 40 µs nicht auf und bleibt stehen. Das CUDA-Programm (NVIDIA GeForce RTX 2060) führt denselben 12-stufigen Dormand–Prince-Schritt aus wie eine OpenMP-Referenz, siebt alle Klone auf einem groben Zeitplan, packt Kern und geprüfte Randklone per Warp-Ballot und -Shuffle in ein dichtes Feld und verfeinert nur diese durch die Annäherung. Beide Seiten verwenden ein vereinfachtes Kraftmodell (zehn Körper auf DE440s, solare 1PN, Erd-J₂), nicht das Missionsprofil der obigen Studien.</span>
 </p>
 <div class="table-wrap">
 <table>
 <caption class="caption"><span lang="en" data-lab-log-lang>Clock drift after 100,000 steps from JD 2461000.5</span>
-<span lang="ru" data-lab-log-lang hidden>Накопленная погрешность шкалы времени за 100 000 шагов от эпохи JD 2461000,5</span>
+<span lang="ru" data-lab-log-lang hidden>Накопленная погрешность аргумента времени за 100 000 шагов от эпохи JD 2461000,5</span>
 <span lang="de" data-lab-log-lang hidden>Uhrendrift nach 100.000 Schritten ab JD 2461000,5</span></caption>
 <thead><tr>
 <th scope="col"><span lang="en" data-lab-log-lang>Step</span>
@@ -2080,7 +2080,7 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>CPU and GPU return identical drifts. Over a two-day close approach with 200,000 sub-steps of 10⁻⁵ d the single double ends 44.7 km from the split-clock orbit; the minimum distance differs by only 2.2 mm because the error is almost along the track.</span>
-<span lang="ru" data-lab-log-lang hidden>Погрешности округления на CPU и GPU побитово совпадают. На двухсуточном участке тесного сближения (200 000 подшагов по 10⁻⁵ сут) однокомпонентное представление времени уводит конечное положение вдоль орбиты на 44,7 км относительно двухкомпонентной шкалы (при отличии прицельного расстояния в минимуме на 2,2 мм из-за трансверсального характера сдвига фазы).</span>
+<span lang="ru" data-lab-log-lang hidden>Погрешности округления на CPU и GPU побитово совпадают. На двухсуточном участке тесного сближения (200 000 подшагов по 10⁻⁵ сут) однокомпонентное представление времени уводит конечное положение вдоль орбиты на 44,7 км относительно двухкомпонентного представления времени (при отличии прицельного расстояния в минимуме на 2,2 мм из-за трансверсального характера сдвига фазы).</span>
 <span lang="de" data-lab-log-lang hidden>CPU und GPU liefern identische Drifts. Bei einer zweitägigen Annäherung mit 200.000 Teilschritten von 10⁻⁵ d endet das einzelne double 44,7 km von der Bahn mit geteilter Uhr; der Minimalabstand weicht nur um 2,2 mm ab, weil der Fehler fast entlang der Bahn liegt.</span></p>
 <div class="table-wrap">
 <table>
@@ -2205,7 +2205,7 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>Every clone is classified identically on CPU and GPU (0 flips, 0 km difference), and no impact lies outside the screened core. With 16,384 clones the compacted GPU screen refines only 3,885 of them (23.7%) and is 1.62× faster than the uncompacted GPU run, 7.84× faster than the CPU screen and 8.44× faster than the full CPU run.</span>
-<span lang="ru" data-lab-log-lang hidden>Классификация каждого клона на CPU и GPU совпала без единого расхождения (0 смен класса, разность расстояний 0,000 км), и ни одно соударение не оказалось вне отобранного ядра. На ансамбле из 16 384 клонов ядро GPU с уплотнением потоков детально интегрирует лишь 3 885 траекторий (23,7 %), опережая полный расчёт на GPU в 1,62 раза, аналогичный отбор на CPU — в 7,84 раза и полный расчёт на CPU — в 8,44 раза.</span>
+<span lang="ru" data-lab-log-lang hidden>Классификация каждого клона на CPU и GPU совпала без единого расхождения (0 смен класса, разность расстояний 0,000 км), и ни одно соударение не оказалось вне отобранного ядра. На ансамбле из 16 384 клонов ядро GPU с переупаковкой активных потоков детально интегрирует лишь 3 885 траекторий (23,7 %), опережая полный расчёт на GPU в 1,62 раза, аналогичный отбор на CPU — в 7,84 раза и полный расчёт на CPU — в 8,44 раза.</span>
 <span lang="de" data-lab-log-lang hidden>Jeder Klon wird auf CPU und GPU identisch klassifiziert (0 Wechsel, 0 km Unterschied), und kein Einschlag liegt außerhalb des gesiebten Kerns. Bei 16.384 Klonen verfeinert der verdichtete GPU-Filter nur 3.885 davon (23,7 %) und ist 1,62-mal schneller als der unverdichtete GPU-Lauf, 7,84-mal schneller als der CPU-Filter und 8,44-mal schneller als der volle CPU-Lauf.</span></p>
 <h3>
   <span lang="en" data-lab-log-lang>Limits of the second-wave results</span>
@@ -2340,7 +2340,7 @@
 <div>
 <h3>
   <span lang="en" data-lab-log-lang>Defensive importance sampling</span>
-  <span lang="ru" data-lab-log-lang hidden>Защитная смесь для выборки по значимости</span>
+  <span lang="ru" data-lab-log-lang hidden>Защитная смесь для существенной выборки</span>
   <span lang="de" data-lab-log-lang hidden>Defensives Importance Sampling</span>
 </h3>
 <p>
@@ -2548,7 +2548,7 @@
 <rect x="36" y="202" width="534" height="92" rx="4" fill="#f8fafc" stroke="#cdd7e0"/><line x1="36" y1="202" x2="36" y2="294" stroke="#245486" stroke-width="4"/><text x="48" y="223" fill="#1d2730" font-weight="650" font-size="13.3">1. Барицентрический вектор состояния и полная модель сил</text><text x="48" y="242" fill="#455564" font-size="11.3">Точное представление эпохи; Ньютон + EIH-11 + сжатие Земли J₂ + параметры A₁, A₂</text><text x="48" y="269" fill="#245486" font-family="Consolas, monospace" font-size="10.6">case_inputs.py · assist_reference.py · apophis_forces_gate.c</text><text x="48" y="283" fill="#245486" font-family="Consolas, monospace" font-size="10.6">apophis_forces_native.py</text>
 <line x1="166" y1="294" x2="166" y2="320" stroke="#245486" stroke-width="1.8" marker-end="url(#arr-blue-ru)"/>
 <line x1="440" y1="294" x2="440" y2="320" stroke="#245486" stroke-width="1.8" marker-end="url(#arr-blue-ru)"/>
-<rect x="36" y="322" width="260" height="150" rx="4" fill="#f8fafc" stroke="#cdd7e0"/><line x1="36" y1="322" x2="36" y2="472" stroke="#245486" stroke-width="4"/><text x="48" y="343" fill="#1d2730" font-weight="650" font-size="12.2">2а. Опорные орбиты (Радо-27)</text><text x="48" y="362" fill="#455564" font-size="10.8">Эверхарт–Радо 27-го пор., сгущение h</text><text x="48" y="377" fill="#455564" font-size="10.8">и 2×(h/2), время IAS15 T_ref + δt</text><text x="48" y="433" fill="#245486" font-family="Consolas, monospace" font-size="10.0">everhart27_native.c</text><text x="48" y="447" fill="#245486" font-family="Consolas, monospace" font-size="10.0">everhart27_adaptive.py</text><text x="48" y="461" fill="#245486" font-family="Consolas, monospace" font-size="10.0">apophis_clock_trace.py</text>
+<rect x="36" y="322" width="260" height="150" rx="4" fill="#f8fafc" stroke="#cdd7e0"/><line x1="36" y1="322" x2="36" y2="472" stroke="#245486" stroke-width="4"/><text x="48" y="343" fill="#1d2730" font-weight="650" font-size="12.2">2а. Опорные орбиты (Радо-27)</text><text x="48" y="362" fill="#455564" font-size="10.8">Эверхарт (Гаусс–Радо) 27-го пор.,</text><text x="48" y="377" fill="#455564" font-size="10.8">сгущение h и 2×(h/2), время IAS15</text><text x="48" y="392" fill="#455564" font-size="10.8">T_ref + δt</text><text x="48" y="433" fill="#245486" font-family="Consolas, monospace" font-size="10.0">everhart27_native.c</text><text x="48" y="447" fill="#245486" font-family="Consolas, monospace" font-size="10.0">everhart27_adaptive.py</text><text x="48" y="461" fill="#245486" font-family="Consolas, monospace" font-size="10.0">apophis_clock_trace.py</text>
 <rect x="310" y="322" width="260" height="150" rx="4" fill="#f8fafc" stroke="#cdd7e0"/><line x1="310" y1="322" x2="310" y2="472" stroke="#245486" stroke-width="4"/><text x="322" y="343" fill="#1d2730" font-weight="650" font-size="12.2">2б. 1 536 клонов (CPU / CUDA)</text><text x="322" y="362" fill="#455564" font-size="10.8">Единый 12-стадийный шаг DOP853 (FP64)</text><text x="322" y="377" fill="#455564" font-size="10.8">в потоках OpenMP и CUDA</text><text x="322" y="433" fill="#245486" font-family="Consolas, monospace" font-size="10.0">hardware/propagate.py</text><text x="322" y="447" fill="#245486" font-family="Consolas, monospace" font-size="10.0">hardware/orbit.cu</text><text x="322" y="461" fill="#245486" font-family="Consolas, monospace" font-size="10.0">hardware/benchmark.py</text>
 <line x1="166" y1="472" x2="166" y2="498" stroke="#245486" stroke-width="1.8" marker-end="url(#arr-blue-ru)"/>
 <line x1="440" y1="472" x2="440" y2="498" stroke="#245486" stroke-width="1.8" marker-end="url(#arr-blue-ru)"/>
@@ -2632,7 +2632,7 @@
 <div class="table-wrap">
 <table>
 <caption class="caption"><span lang="en" data-lab-log-lang>How earlier archived calculations relate to the current pipeline</span>
-<span lang="ru" data-lab-log-lang hidden>Связь базовых архивных расчётов с расширенным вероятностным конвейером</span>
+<span lang="ru" data-lab-log-lang hidden>Связь базовых архивных расчётов с расширенным вероятностным алгоритмом</span>
 <span lang="de" data-lab-log-lang hidden>Verhältnis der früheren Archivrechnungen zum aktuellen Rechenablauf</span></caption>
 <thead><tr>
 <th scope="col"><span lang="en" data-lab-log-lang>Task</span>
@@ -2657,7 +2657,7 @@
 <span lang="de" data-lab-log-lang hidden>Nominelle Annäherungen (433 Eros, 99942 Apophis)</span></td><td><span lang="en" data-lab-log-lang>Earlier archive</span>
 <span lang="ru" data-lab-log-lang hidden>Базовый архив</span>
 <span lang="de" data-lab-log-lang hidden>Früheres Archiv</span></td><td><span lang="en" data-lab-log-lang>Radau-27 collocation (fixed, variable, step-doubling adaptive) + Bernstein root isolation vs 8-subinterval scan</span>
-<span lang="ru" data-lab-log-lang hidden>Неявный метод Эверхарта–Радо 27-го порядка (постоянный, переменный и адаптивный шаг) + отделение корней Бернштейна и поиск на 8 подотрезках</span>
+<span lang="ru" data-lab-log-lang hidden>Неявный метод Эверхарта (узлы Гаусса–Радо) 27-го порядка (постоянный, переменный и адаптивный шаг) + отделение корней Бернштейна и поиск на 8 подотрезках</span>
 <span lang="de" data-lab-log-lang hidden>Radau-27-Kollokation (fest, variabel, adaptiv) + Bernstein-Nullstellenisolation gegen 8-Teilintervall-Scan</span></td><td>everhart27_native.c · everhart27_adaptive.py · everhart27_isolation.py</td><td>everhart27_isolation_*.json · everhart27_adaptive_apophis.json</td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Numerical time-origin sensitivity (J2000 vs flyby epoch)</span>
 <span lang="ru" data-lab-log-lang hidden>Чувствительность к машинному представлению времени (J2000 и эпоха пролёта)</span>
@@ -2773,7 +2773,7 @@
 </h4></div>
 <p>
   <span lang="en" data-lab-log-lang>IAS15 (global or PRS23 step control) with a split time origin near the encounter; Everhart collocation of order 27 with 14 stages and an adaptive full-step versus two-half-steps rule; DOP853 on a fixed mesh for CPU/GPU clone ensembles; GRSS 4.6.0 as an independent code.</span>
-  <span lang="ru" data-lab-log-lang hidden>Интегратор IAS15 (регуляторы шага global и PRS23) с двухкомпонентным отсчётом времени вблизи сближения; неявный метод Эверхарта–Радо 27-го порядка (14 стадий) с контролем шага по правилу сгущения сетки вдвое; явная схема DOP853 на заданной сетке для ансамблей на CPU/GPU; независимый пакет GRSS 4.6.0.</span>
+  <span lang="ru" data-lab-log-lang hidden>Интегратор IAS15 (регуляторы шага global и PRS23) с двухкомпонентным отсчётом времени вблизи сближения; неявный метод Эверхарта (узлы Гаусса–Радо) 27-го порядка (14 стадий) с контролем шага по правилу сгущения сетки вдвое; явная схема DOP853 на заданной сетке для ансамблей на CPU/GPU; независимый пакет GRSS 4.6.0.</span>
   <span lang="de" data-lab-log-lang hidden>IAS15 (globale Schrittweite oder PRS23) mit geteiltem Zeitursprung nahe der Begegnung; Everhart-Kollokation der Ordnung 27 mit 14 Stufen und adaptiver Regel voller Schritt gegen zwei halbe Schritte; DOP853 auf festem Gitter für CPU/GPU-Klonensembles; GRSS 4.6.0 als unabhängiger Code.</span>
 </p>
 <p class="flow-io"><strong><span lang="en" data-lab-log-lang>In:</span>
@@ -2837,12 +2837,12 @@
 <div class="flow-head"><span class="flow-num" aria-hidden="true">7</span>
 <h4>
   <span lang="en" data-lab-log-lang>Discovery and sampling</span>
-  <span lang="ru" data-lab-log-lang hidden>Поиск резонансных ветвей и выборка по значимости</span>
+  <span lang="ru" data-lab-log-lang hidden>Поиск резонансных ветвей и существенная выборка</span>
   <span lang="de" data-lab-log-lang hidden>Suche und Stichprobe</span>
 </h4></div>
 <p>
   <span lang="en" data-lab-log-lang>Branches are found blind: the singular vector of the post-flyby velocity Jacobian gives the line, a resonance scan and local densification locate crossings, a B-plane Newton step refines them. Defensive mixtures then sample around every confirmed branch; the audited multi-fidelity estimator replaces the expensive pilot.</span>
-  <span lang="ru" data-lab-log-lang hidden>Резонансные ветви находятся без априорных подсказок: старший сингулярный вектор якобиана послепролётной скорости задаёт линию вариаций, поиск соизмеримостей со сгущением узлов выделяет кандидатов, шаг Ньютона в B-плоскости уточняет центр ветви. Вокруг подтверждённых ветвей строится защитная смесь выборки по значимости и многоуровневая оценка S5.</span>
+  <span lang="ru" data-lab-log-lang hidden>Резонансные ветви находятся без априорных подсказок: старший сингулярный вектор якобиана послепролётной скорости задаёт линию вариаций, поиск соизмеримостей со сгущением узлов выделяет кандидатов, шаг Ньютона в B-плоскости уточняет центр ветви. Вокруг подтверждённых ветвей строится защитная смесь существенной выборки и многоуровневая оценка S5.</span>
   <span lang="de" data-lab-log-lang hidden>Zweige werden blind gefunden: Der Singulärvektor der Jacobi-Matrix der Geschwindigkeit nach dem Vorbeiflug gibt die Linie, ein Resonanzscan und lokale Verdichtung lokalisieren Kreuzungen, ein Newton-Schritt in der B-Ebene verfeinert sie. Defensive Mischungen ziehen dann Stichproben um jeden bestätigten Zweig; der geprüfte Multi-Fidelity-Schätzer ersetzt den teuren Piloten.</span>
 </p>
 <p class="flow-io"><strong><span lang="en" data-lab-log-lang>In:</span>
@@ -3289,7 +3289,7 @@
 <div class="flow-head"><span class="flow-num" aria-hidden="true">5</span>
 <h4>
   <span lang="en" data-lab-log-lang>D5 · Split-clock warp-compacted CUDA</span>
-  <span lang="ru" data-lab-log-lang hidden>D5 · Двухкомпонентное время и уплотнение варпов CUDA</span>
+  <span lang="ru" data-lab-log-lang hidden>D5 · Двухкомпонентное время и переупаковка потоков CUDA</span>
   <span lang="de" data-lab-log-lang hidden>D5 · Geteilte Uhr & Warp-Verdichtung in CUDA</span>
 </h4></div>
 <p>
@@ -3339,7 +3339,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>Refitting the orbit absorbs 93.6% of the solar 1PN shift on a 1,500 d optical-plus-radar arc but leaves unmodeled secular A₂ amplified (κ = −0.402). On a 1-day arc of 2026 OS the entire probability shift (−1.81 × 10⁻⁶) comes from posterior non-Gaussianity rather than force differences. Earth's 2029 tidal torque spreads Apophis's post-2029 A₂ enough to scatter the 2036 minimum by 7.19 km while shifting the 2009-referenced 2036 keyhole by only 1.26 mm. A 6D Bernstein surrogate cuts full DE441 runs 8.36× at nominal 95% coverage, and a warp-compacted split-clock GPU screen runs 8.44× faster than the uncompacted CPU baseline on DE440s.</span>
-  <span lang="ru" data-lab-log-lang hidden>Повторное улучшение орбиты по наблюдениям компенсирует 93,6 % сдвига от солнечной релятивистской поправки 1PN на 1 500-суточной оптико-радарной дуге, но усиливает смещение при пренебрежении вековым параметром Ярковского A₂ (κ = −0,402). На суточной дуге 2026 OS всё приращение вероятности (−1,81 × 10⁻⁶) порождается негауссовой геометрией области неопределённости, а не уточнением модели сил. Гравитационный момент Земли во время пролёта 2029 года меняет послепролётное значение A₂ Апофиса так, что разброс расстояния в марте 2036 года достигает 7,19 км при смещении резонансной полосы 2036 года (отнесённой к эпохе 2009 г.) лишь на 1,26 мм. Шестимерная сертификация в базисе Бернштейна сокращает число обращений к полной модели DE441 в 8,36 раза с сохранением 95%-ного покрытия, а GPU-алгоритм с двухкомпонентным временем и уплотнением варпов ускоряет расчёт ансамбля в 8,44 раза относительно полного прогона на CPU.</span>
+  <span lang="ru" data-lab-log-lang hidden>Повторное улучшение орбиты по наблюдениям компенсирует 93,6 % сдвига от солнечной релятивистской поправки 1PN на 1 500-суточной оптико-радарной дуге, но усиливает смещение при пренебрежении вековым параметром Ярковского A₂ (κ = −0,402). На суточной дуге 2026 OS всё приращение вероятности (−1,81 × 10⁻⁶) порождается негауссовой геометрией области неопределённости, а не уточнением модели сил. Гравитационный момент Земли во время пролёта 2029 года меняет послепролётное значение A₂ Апофиса так, что разброс расстояния в марте 2036 года достигает 7,19 км при смещении резонансной полосы 2036 года (отнесённой к эпохе 2009 г.) лишь на 1,26 мм. Шестимерная сертификация в базисе Бернштейна сокращает число обращений к полной модели DE441 в 8,36 раза с сохранением 95%-ного покрытия, а GPU-алгоритм с двухкомпонентным временем и переупаковкой активных потоков ускоряет расчёт ансамбля в 8,44 раза относительно полного прогона на CPU.</span>
   <span lang="de" data-lab-log-lang hidden>Eine Neuanpassung nimmt 93,6 % der solaren 1PN-Verschiebung über einen 1.500-Tage-Bogen mit Radar auf, verstärkt jedoch die Wirkung von unmodelliertem A₂ (κ = −0,402). Auf einem 1-Tage-Bogen von 2026 OS stammt die gesamte Wahrscheinlichkeitsverschiebung (−1,81 × 10⁻⁶) aus der Nicht-Gaußigkeit der Posterior-Verteilung. Das Gezeitendrehmoment 2029 streut das A₂ von Apophis so, dass der Abstand 2036 um 7,19 km variiert, das auf 2009 bezogene Schlüsselloch 2036 aber nur um 1,26 mm wandert. Ein 6D-Bernstein-Surrogat senkt die vollen DE441-Läufe um das 8,36-Fache bei nomineller 95-%-Überdeckung, und ein Warp-verdichteter GPU-Filter mit geteilter Uhr läuft 8,44-mal schneller als der volle CPU-Lauf auf DE440s.</span>
 </p>
 <p class="caption lab-log-sources">
@@ -3465,7 +3465,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>A cheap pilot, a 12-trajectory calibration of the keyhole shift and a randomised audit of the rejected region with weights 1/π reproduce the full-physics probability 1.48× and 2.27× faster than direct importance sampling, with 1.20× and 2.02× more effective samples per second. Reusing the cheap proposal unchanged gives a weight spike, and widening it finds no impact when the shift is 1.9 km.</span>
-  <span lang="ru" data-lab-log-lang hidden>Предварительный расчёт в упрощённой модели сил, калибровка сдвига резонансной полосы по 12 траекториям полной модели и рандомизированная проверка отсеянной области с весами Хорвица–Томпсона 1/π воспроизводят вероятность соударения в полной модели в 1,48 и 2,27 раза быстрее прямой выборки по значимости, обеспечивая прирост эффективного объёма выборки в секунду в 1,20 и 2,02 раза. Прямой перенос несмещённого распределения из упрощённой модели ведёт к вырождению весов, а простое расширение полосы не находит соударений при негравитационном сдвиге 1,9 км.</span>
+  <span lang="ru" data-lab-log-lang hidden>Предварительный расчёт в упрощённой модели сил, калибровка сдвига резонансной полосы по 12 траекториям полной модели и рандомизированная проверка отсеянной области с весами Хорвица–Томпсона 1/π воспроизводят вероятность соударения в полной модели в 1,48 и 2,27 раза быстрее прямой существенной выборки, обеспечивая прирост эффективного объёма выборки в секунду в 1,20 и 2,02 раза. Прямой перенос несмещённого распределения из упрощённой модели ведёт к вырождению весов, а простое расширение полосы не находит соударений при негравитационном сдвиге 1,9 км.</span>
   <span lang="de" data-lab-log-lang hidden>Ein billiger Pilot, eine Kalibrierung der Schlüssellochverschiebung mit 12 Bahnen und eine randomisierte Prüfung des verworfenen Bereichs mit Gewichten 1/π reproduzieren die Wahrscheinlichkeit in voller Physik 1,48- und 2,27-mal schneller als direktes Importance Sampling, mit 1,20- und 2,02-mal mehr effektiven Stichproben pro Sekunde. Den billigen Vorschlag unverändert weiterzuverwenden erzeugt eine Gewichtsspitze, und seine Aufweitung findet bei einer Verschiebung von 1,9 km keinen Einschlag.</span>
 </p>
 <p class="caption lab-log-sources">
