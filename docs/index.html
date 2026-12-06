@@ -1025,7 +1025,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>The target is the full-physics probability (DE441 mission profile, 512 clones, three worker processes, one session). S1 runs importance sampling entirely in the full model. S3 widens a cheap-model proposal threefold and S4 adds a random audit to S3. S5 is the new method: a cheap pilot, a 12-trajectory calibration of the keyhole shift, a recentred proposal, a signed cheap screen and a randomised audit with weights 1/π. S5 is faster than S1 for both targets and yields more effective samples per second. Where the shift is 1.9 km (nongravitational terms added), the widened proposals find no impact at all.</span>
-  <span lang="ru" data-lab-log-lang hidden>Требуется оценить вероятность соударения в полной модели сил DE441 (ансамбль из 512 орбит, три параллельных процесса в единой сессии). Стратегия S1 выполняет все интегрирования непосредственно в полной модели. Схема S3 втрое расширяет вспомогательное распределение, построенное в упрощённой модели сил, а S4 дополняет S3 случайной проверкой. Предложенная схема S5 сочетает быстрый предварительный прогон в упрощённой модели, калибровку сдвига резонансной полосы всего по 12 траекториям полной модели, перецентрирование вспомогательного распределения, быстрый отбор в картинной плоскости и рандомизированную проверку отсеянных орбит с весами Хорвица–Томпсона 1/π. В обеих постановках S5 сокращает время счёта по сравнению с S1 и повышает эффективный объём выборки в секунду; при включении негравитационных ускорений (сдвиг полосы 1,89 км) наивное расширение S3 не попадает в смещённую полосу ни одной траекторией.</span>
+  <span lang="ru" data-lab-log-lang hidden>Требуется оценить вероятность соударения в полной модели сил DE441 (ансамбль из 512 орбит, три параллельных процесса в единой сессии). Стратегия S1 выполняет все интегрирования непосредственно в полной модели. Схема S3 втрое расширяет вспомогательное распределение, построенное в упрощённой модели сил, а S4 дополняет S3 случайной проверкой. Предложенная схема S5 сочетает быстрый предварительный расчёт в упрощённой модели, калибровку сдвига резонансной полосы всего по 12 траекториям полной модели, перецентрирование вспомогательного распределения, быстрый отбор в картинной плоскости и рандомизированную проверку отсеянных орбит с весами Хорвица–Томпсона 1/π. В обеих постановках S5 сокращает время счёта по сравнению с S1 и повышает эффективный объём выборки в секунду; при включении негравитационных ускорений (сдвиг полосы 1,89 км) наивное расширение S3 не попадает в смещённую полосу ни одной траекторией.</span>
   <span lang="de" data-lab-log-lang hidden>Ziel ist die Wahrscheinlichkeit in voller Physik (DE441-Missionsprofil, 512 Klone, drei Arbeitsprozesse, eine Sitzung). S1 führt das Importance Sampling vollständig im vollen Modell aus. S3 weitet einen Vorschlag des billigen Modells auf das Dreifache, S4 ergänzt S3 um eine Zufallsprüfung. S5 ist das neue Verfahren: ein billiger Pilot, eine Kalibrierung der Schlüssellochverschiebung mit 12 Bahnen, ein neu zentrierter Vorschlag, ein vorzeichenbehafteter billiger Filter und eine randomisierte Prüfung mit Gewichten 1/π. S5 ist in beiden Fällen schneller als S1 und liefert mehr effektive Stichproben pro Sekunde. Wo die Verschiebung 1,9 km beträgt (nichtgravitative Terme zugefügt), finden die geweiteten Vorschläge gar keinen Einschlag.</span>
 </p>
 <div class="table-wrap">
@@ -1240,7 +1240,7 @@
 </h2>
 <p class="lead">
   <span lang="en" data-lab-log-lang>Five further studies, archived on 5 December 2026, test the limits of the frozen-orbit analysis above: what survives when the orbit is refitted to observations (D1), when the arc lasts only hours (D2), when the 2029 flyby reshapes the spin of Apophis (D3), and two ways to spend fewer full-physics integrations (D4 on the CPU, D5 on the GPU). The observations of D1 and D2 are synthetic unless stated; public MPC observations of 2026 OS and 2013 GM3 only validate the fitting code. All probabilities describe frozen models and are not statements about current impact risk.</span>
-  <span lang="ru" data-lab-log-lang hidden>Пять дополнительных исследований (архив от 5 декабря 2026 года) снимают ограничения расчётов с фиксированными начальными элементами: исследуется, какая доля сдвига резонансной полосы компенсируется при совместном улучшении орбиты по наблюдениям (D1), как нелинейность короткой дуги соотносится с уточнением модели сил (D2), как гравитационный момент Земли в 2029 году перестраивает вращение Апофиса и эффект Ярковского (D3), а также предложены два алгоритма сокращения числа полных интегрирований — полиномиальная сертификация в базисе Бернштейна на CPU (D4) и уплотнение потоков с двухкомпонентным временем на GPU (D5). В задачах D1 и D2 использованы модельные наблюдения опорной траектории, если явно не оговорено обратное; реальные астрометрические наблюдения из Центра малых планет (MPC) для 2026 OS и 2013 GM3 привлекались для независимой валидации блока дифференциальной коррекции. Приведённые оценки вероятности относятся к исследуемым математическим моделям и не характеризуют текущий риск столкновения.</span>
+  <span lang="ru" data-lab-log-lang hidden>Пять дополнительных исследований (архив от 5 декабря 2026 года) снимают ограничения расчётов с фиксированными начальными элементами: исследуется, какая доля сдвига резонансной полосы компенсируется при совместном улучшении орбиты по наблюдениям (D1), как нелинейность короткой дуги соотносится с уточнением модели сил (D2), как гравитационный момент Земли в 2029 году перестраивает вращение Апофиса и эффект Ярковского (D3), а также предложены два алгоритма сокращения числа полных интегрирований — отбраковка заведомо безопасных подобластей по оценкам многочленов Бернштейна на CPU (D4) и уплотнение потоков с двухкомпонентным временем на GPU (D5). В задачах D1 и D2 использованы модельные наблюдения опорной траектории, если явно не оговорено обратное; реальные астрометрические наблюдения из Центра малых планет (MPC) для 2026 OS и 2013 GM3 привлекались для независимой валидации блока дифференциальной коррекции. Приведённые оценки вероятности относятся к исследуемым математическим моделям и не характеризуют текущий риск столкновения.</span>
   <span lang="de" data-lab-log-lang hidden>Fünf weitere Studien, am 5. Dezember 2026 archiviert, prüfen die Grenzen der obigen Analyse mit eingefrorenen Bahnen: was bleibt, wenn die Bahn an Beobachtungen neu angepasst wird (D1), wenn der Bogen nur Stunden dauert (D2), wenn der Vorbeiflug 2029 die Rotation von Apophis umformt (D3), und zwei Wege, weniger volle Integrationen zu verbrauchen (D4 auf der CPU, D5 auf der GPU). Die Beobachtungen in D1 und D2 sind synthetisch, sofern nicht anders angegeben; öffentliche MPC-Beobachtungen von 2026 OS und 2013 GM3 prüfen nur den Anpassungscode. Alle Wahrscheinlichkeiten beschreiben eingefrorene Modelle und sagen nichts über das heutige Einschlagsrisiko aus.</span>
 </p>
 <h3>
@@ -1915,7 +1915,7 @@
 <span lang="ru" data-lab-log-lang hidden>Степень полинома</span>
 <span lang="de" data-lab-log-lang hidden>Surrogat</span></th>
 <th scope="col"><span lang="en" data-lab-log-lang>Wrongly certified clones per sample</span>
-<span lang="ru" data-lab-log-lang hidden>Ошибочно сертифицировано орбит (на 512)</span>
+<span lang="ru" data-lab-log-lang hidden>Ошибочно отсеяно орбит (на 512)</span>
 <span lang="de" data-lab-log-lang hidden>Falsch zertifizierte Klone je Stichprobe</span></th>
 <th scope="col"><span lang="en" data-lab-log-lang>Share evaluated</span>
 <span lang="ru" data-lab-log-lang hidden>Доля прямых расчётов</span>
@@ -2005,7 +2005,7 @@
 <span lang="ru" data-lab-log-lang hidden>0,615</span>
 <span lang="de" data-lab-log-lang hidden>0,615</span></td></tr>
 <tr><td><span lang="en" data-lab-log-lang>S5: pilot, calibration, screen, audit</span>
-<span lang="ru" data-lab-log-lang hidden>S5: пробный прогон, калибровка сдвига, отбор и проверка</span>
+<span lang="ru" data-lab-log-lang hidden>S5: пробный расчёт, калибровка сдвига, отбор и проверка</span>
 <span lang="de" data-lab-log-lang hidden>S5: Pilot, Kalibrierung, Filter, Prüfung</span></td><td>322</td><td><span lang="en" data-lab-log-lang>138.2</span>
 <span lang="ru" data-lab-log-lang hidden>138,2</span>
 <span lang="de" data-lab-log-lang hidden>138,2</span></td><td><span lang="en" data-lab-log-lang>223.4</span>
@@ -2447,7 +2447,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>A tensor Chebyshev surrogate converted to Bernstein form bounds g on every sub-box B_k by min b_α ≤ g ≤ max b_α; setting Ĩ = 0 or 1 on certified cells and auditing with probability π_cert keeps Y_i unbiased even under severe polynomial under-resolution. On the GPU, keeping T_ref on an exact 2⁻¹⁶-day grid eliminates single-double step-floor stalling.</span>
-  <span lang="ru" data-lab-log-lang hidden>Перевод шестимерного чебышёвского интерполянта в базис Бернштейна даёт на каждой ячейке разбиения строгую двустороннюю оценку min b_α ≤ g(z) ≤ max b_α; присвоение индикатора Ĩ ∈ {0, 1} на сертифицированных ячейках в сочетании со случайной проверкой π_cert сохраняет несмещённость оценки при любой погрешности аппроксимации. Двухкомпонентное хранение времени с опорной сеткой 2⁻¹⁶ сут исключает потерю точности малых шагов в арифметике IEEE 754.</span>
+  <span lang="ru" data-lab-log-lang hidden>Перевод шестимерного чебышёвского интерполянта в базис многочленов Бернштейна даёт на каждой ячейке разбиения строгую двустороннюю оценку min b_α ≤ g(z) ≤ max b_α; присвоение индикатора Ĩ ∈ {0, 1} на заведомо классифицированных ячейках в сочетании со случайной проверкой π_cert сохраняет несмещённость оценки при любой погрешности аппроксимации. Двухкомпонентное хранение времени с опорной сеткой 2⁻¹⁶ сут исключает потерю точности малых шагов в арифметике IEEE 754.</span>
   <span lang="de" data-lab-log-lang hidden>Ein Tensor-Tschebyscheff-Surrogat in Bernstein-Form schrankt g auf jedem Teilquader B_k durch min b_α ≤ g ≤ max b_α ein; Ĩ = 0 oder 1 auf zertifizierten Zellen samt Prüfung mit Wahrscheinlichkeit π_cert hält Y_i auch bei grobem Polynom unverzerrt. Auf der GPU vermeidet T_ref auf einem exakten 2⁻¹⁶-Tag-Raster das Stehenbleiben einzelner doubles.</span>
 </p>
 </div>
@@ -2561,7 +2561,7 @@
 <rect x="924" y="322" width="260" height="150" rx="4" fill="#fdf9f6" stroke="#cdd7e0"/><line x1="924" y1="322" x2="924" y2="472" stroke="#914315" stroke-width="4"/><text x="936" y="343" fill="#1d2730" font-weight="650" font-size="12.2">2б. Мера областей и выборка</text><text x="936" y="362" fill="#455564" font-size="10.8">Дихотомия в 16 сечениях (±1,2 мм по</text><text x="936" y="377" fill="#455564" font-size="10.8">a₀) → Φ(r) − Φ(l); формула min(1, R)</text><text x="936" y="447" fill="#914315" font-family="Consolas, monospace" font-size="10.0">hardware/analytic_coverage.py</text><text x="936" y="461" fill="#914315" font-family="Consolas, monospace" font-size="10.0">◇transition_report</text>
 <line x1="780" y1="472" x2="780" y2="498" stroke="#914315" stroke-width="1.8" marker-end="url(#arr-warm-ru)"/>
 <line x1="1054" y1="472" x2="1054" y2="498" stroke="#914315" stroke-width="1.8" marker-end="url(#arr-warm-ru)"/>
-<rect x="650" y="500" width="534" height="108" rx="4" fill="#fdf9f6" stroke="#cdd7e0"/><line x1="650" y1="500" x2="650" y2="608" stroke="#914315" stroke-width="4"/><text x="662" y="521" fill="#1d2730" font-weight="650" font-size="13.3">3. Многоуровневая схема S5 с проверкой 1/π и контролем точности</text><text x="662" y="540" fill="#455564" font-size="11.3">Прогон (207 орбит) + сдвиг Δz₀ (12 орбит) + отбор в картинной плоскости + проверка</text><text x="662" y="555" fill="#455564" font-size="11.3">1/π_i + контроль ε = 10⁻¹⁰</text><text x="662" y="583" fill="#914315" font-family="Consolas, monospace" font-size="10.6">◇multifidelity_selective_refinement.py · ◇classify_state</text><text x="662" y="597" fill="#914315" font-family="Consolas, monospace" font-size="10.6">◇verify_scientific_studies.py</text>
+<rect x="650" y="500" width="534" height="108" rx="4" fill="#fdf9f6" stroke="#cdd7e0"/><line x1="650" y1="500" x2="650" y2="608" stroke="#914315" stroke-width="4"/><text x="662" y="521" fill="#1d2730" font-weight="650" font-size="13.3">3. Многоуровневая схема S5 с проверкой 1/π и контролем точности</text><text x="662" y="540" fill="#455564" font-size="11.3">Пробный расчёт (207 орбит) + сдвиг Δz₀ (12 орбит) + отбор в картинной плоскости +</text><text x="662" y="555" fill="#455564" font-size="11.3">проверка 1/π_i + контроль ε = 10⁻¹⁰</text><text x="662" y="583" fill="#914315" font-family="Consolas, monospace" font-size="10.6">◇multifidelity_selective_refinement.py · ◇classify_state</text><text x="662" y="597" fill="#914315" font-family="Consolas, monospace" font-size="10.6">◇verify_scientific_studies.py</text>
 <line x1="917" y1="608" x2="917" y2="672" stroke="#914315" stroke-width="1.8" marker-end="url(#arr-warm-ru)"/>
 <path d="M570,554 L648,554" fill="none" stroke="#914315" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arr-warm-ru)"/>
 <rect x="20" y="676" width="1180" height="128" rx="4" fill="#f3f6f9" stroke="#1d2730" stroke-width="1.5"/>
@@ -2685,7 +2685,7 @@
 <span lang="de" data-lab-log-lang hidden>Blinde Zweigsuche & geprüfte Multi-Fidelity-Stichprobe (S5)</span></td><td><span lang="en" data-lab-log-lang>Current pipeline</span>
 <span lang="ru" data-lab-log-lang hidden>Расширенный контур</span>
 <span lang="de" data-lab-log-lang hidden>Aktueller Ablauf</span></td><td><span lang="en" data-lab-log-lang>Post-flyby Jacobian SVD + m:k resonance scan + Del Vigna LOV densification; cheap pilot + 12-orbit Δz₀ calibration + signed B-screen + 1/π_i tail audit</span>
-<span lang="ru" data-lab-log-lang hidden>SVD матрицы Якоби после пролёта + поиск соизмеримостей m:k + сгущение вдоль оси рассеяния; пробный прогон + калибровка сдвига Δz₀ по 12 орбитам + отбор в картинной плоскости + проверка с весами 1/π_i</span>
+<span lang="ru" data-lab-log-lang hidden>SVD матрицы Якоби после пролёта + поиск соизмеримостей m:k + сгущение вдоль оси рассеяния; пробный расчёт + калибровка сдвига Δz₀ по 12 орбитам + отбор в картинной плоскости + проверка с весами 1/π_i</span>
 <span lang="de" data-lab-log-lang hidden>Nach-Vorbeiflug-Jacobi-SVD + m:k-Resonanzscan + Del-Vigna-Verdichtung; billiger Pilot + 12-Bahnen-Δz₀-Kalibrierung + vorzeichenbehafteter B-Filter + 1/π_i-Randprüfung</span></td><td>hardware/analytic_coverage.py · ◇apophis_blind_discovery.py · ◇multifidelity_selective_refinement.py</td><td>turnover-studies.json</td></tr>
 </tbody>
 </table>
@@ -3054,7 +3054,7 @@
 <div class="flow-head"><span class="flow-num" aria-hidden="true">1</span>
 <h4>
   <span lang="en" data-lab-log-lang>Cheap pilot</span>
-  <span lang="ru" data-lab-log-lang hidden>Предварительный прогон в упрощённой модели</span>
+  <span lang="ru" data-lab-log-lang hidden>Предварительный расчёт в упрощённой модели</span>
   <span lang="de" data-lab-log-lang hidden>Billiger Pilot</span>
 </h4></div>
 <p>
@@ -3266,12 +3266,12 @@
 <div class="flow-head"><span class="flow-num" aria-hidden="true">4</span>
 <h4>
   <span lang="en" data-lab-log-lang>D4 · 6D Bernstein certificate (S6)</span>
-  <span lang="ru" data-lab-log-lang hidden>D4 · Полиномиальная сертификация в базисе Бернштейна (S6)</span>
+  <span lang="ru" data-lab-log-lang hidden>D4 · Отбраковка подобластей по оценкам многочленов Бернштейна (S6)</span>
   <span lang="de" data-lab-log-lang hidden>D4 · 6D-Bernstein-Zertifikat (S6)</span>
 </h4></div>
 <p>
   <span lang="en" data-lab-log-lang>Fit a compact 48-run DE441 Chebyshev tensor, convert to Bernstein form, certify interior/exterior sub-boxes via de Casteljau hull bounds, and audit with weights 1/π.</span>
-  <span lang="ru" data-lab-log-lang hidden>Строит 6D-аппроксимацию Чебышёва по 48 расчётам DE441, переводит её в базис Бернштейна, сертифицирует ячейки разбиения алгоритмом де Кастельжо и выполняет выборочную проверку с весами 1/π.</span>
+  <span lang="ru" data-lab-log-lang hidden>Строит 6D-аппроксимацию Чебышёва по 48 расчётам DE441, переводит её в базис многочленов Бернштейна, классифицирует ячейки разбиения алгоритмом де Кастельжо и выполняет выборочную проверку с весами 1/π.</span>
   <span lang="de" data-lab-log-lang hidden>Passt einen kompakten Tschebyscheff-Tensor aus 48 DE441-Läufen an, wandelt in Bernstein-Form um, zertifiziert Teilquader per de Casteljau und prüft mit Gewichten 1/π.</span>
 </p>
 <p class="flow-io"><strong><span lang="en" data-lab-log-lang>In:</span>
@@ -3281,7 +3281,7 @@
 <span lang="de" data-lab-log-lang hidden>48 DE441-Läufe, 512 Klone</span><br><strong><span lang="en" data-lab-log-lang>Out:</span>
 <span lang="ru" data-lab-log-lang hidden>Выход:</span>
 <span lang="de" data-lab-log-lang hidden>Ausgang:</span></strong> <span lang="en" data-lab-log-lang>certified hits/misses, 0 discrepancies, ESS/s</span>
-<span lang="ru" data-lab-log-lang hidden>сертифицированные ячейки, 0 расхождений, ESS/с</span>
+<span lang="ru" data-lab-log-lang hidden>отсеянные ячейки, 0 расхождений, ESS/с</span>
 <span lang="de" data-lab-log-lang hidden>zertifizierte Treffer/Fehlschüsse, 0 Fehler, ESS/s</span></p>
 <ul class="flow-mods"><li><code class="mod lab">◇w2_d4_bernstein_audit.py</code></li><li><code class="mod">tests/test_wave2_archive.py</code></li></ul>
 </li>
@@ -3339,7 +3339,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>Refitting the orbit absorbs 93.6% of the solar 1PN shift on a 1,500 d optical-plus-radar arc but leaves unmodeled secular A₂ amplified (κ = −0.402). On a 1-day arc of 2026 OS the entire probability shift (−1.81 × 10⁻⁶) comes from posterior non-Gaussianity rather than force differences. Earth's 2029 tidal torque spreads Apophis's post-2029 A₂ enough to scatter the 2036 minimum by 7.19 km while shifting the 2009-referenced 2036 keyhole by only 1.26 mm. A 6D Bernstein surrogate cuts full DE441 runs 8.36× at nominal 95% coverage, and a warp-compacted split-clock GPU screen runs 8.44× faster than the uncompacted CPU baseline on DE440s.</span>
-  <span lang="ru" data-lab-log-lang hidden>Повторное улучшение орбиты по наблюдениям компенсирует 93,6 % сдвига от солнечной релятивистской поправки 1PN на 1 500-суточной оптико-радиолокационной дуге, но усиливает смещение при пренебрежении вековым параметром Ярковского A₂ (κ = −0,402). На суточной дуге 2026 OS всё приращение вероятности (−1,81 × 10⁻⁶) порождается негауссовой геометрией области неопределённости, а не уточнением модели сил. Гравитационный момент Земли во время пролёта 2029 года меняет послепролётное значение A₂ Апофиса так, что разброс расстояния в марте 2036 года достигает 7,19 км при смещении резонансной полосы 2036 года (отнесённой к эпохе 2009 г.) лишь на 1,26 мм. Шестимерная сертификация в базисе Бернштейна сокращает число обращений к полной модели DE441 в 8,36 раза с сохранением 95%-ного покрытия, а GPU-алгоритм с двухкомпонентным временем и переупаковкой активных потоков ускоряет расчёт ансамбля в 8,44 раза относительно полного прогона на CPU.</span>
+  <span lang="ru" data-lab-log-lang hidden>Повторное улучшение орбиты по наблюдениям компенсирует 93,6 % сдвига от солнечной релятивистской поправки 1PN на 1 500-суточной оптико-радиолокационной дуге, но усиливает смещение при пренебрежении вековым параметром Ярковского A₂ (κ = −0,402). На суточной дуге 2026 OS всё приращение вероятности (−1,81 × 10⁻⁶) порождается негауссовой геометрией области неопределённости, а не уточнением модели сил. Гравитационный момент Земли во время пролёта 2029 года меняет послепролётное значение A₂ Апофиса так, что разброс расстояния в марте 2036 года достигает 7,19 км при смещении резонансной полосы 2036 года (отнесённой к эпохе 2009 г.) лишь на 1,26 мм. Шестимерная отбраковка подобластей по оценкам многочленов Бернштейна сокращает число обращений к полной модели DE441 в 8,36 раза с сохранением 95%-ного покрытия, а GPU-алгоритм с двухкомпонентным временем и переупаковкой активных потоков ускоряет расчёт ансамбля в 8,44 раза относительно прямого расчёта на CPU.</span>
   <span lang="de" data-lab-log-lang hidden>Eine Neuanpassung nimmt 93,6 % der solaren 1PN-Verschiebung über einen 1.500-Tage-Bogen mit Radar auf, verstärkt jedoch die Wirkung von unmodelliertem A₂ (κ = −0,402). Auf einem 1-Tage-Bogen von 2026 OS stammt die gesamte Wahrscheinlichkeitsverschiebung (−1,81 × 10⁻⁶) aus der Nicht-Gaußigkeit der Posterior-Verteilung. Das Gezeitendrehmoment 2029 streut das A₂ von Apophis so, dass der Abstand 2036 um 7,19 km variiert, das auf 2009 bezogene Schlüsselloch 2036 aber nur um 1,26 mm wandert. Ein 6D-Bernstein-Surrogat senkt die vollen DE441-Läufe um das 8,36-Fache bei nomineller 95-%-Überdeckung, und ein Warp-verdichteter GPU-Filter mit geteilter Uhr läuft 8,44-mal schneller als der volle CPU-Lauf auf DE440s.</span>
 </p>
 <p class="caption lab-log-sources">
