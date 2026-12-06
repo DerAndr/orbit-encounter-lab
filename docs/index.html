@@ -9,10 +9,10 @@
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=3">
   <title>Orbit Encounter Lab</title>
-  <script src="content.js?v=6" defer></script>
-  <script src="measurements.js?v=6" defer></script>
-  <script src="gpu-content.js?v=6" defer></script>
-  <script src="apophis-clock-content.js?v=6" defer></script>
+  <script src="content.js?v=7" defer></script>
+  <script src="measurements.js?v=7" defer></script>
+  <script src="gpu-content.js?v=7" defer></script>
+  <script src="apophis-clock-content.js?v=7" defer></script>
   <script src="apophis-clock.js?v=2" defer></script>
   <script src="app.js?v=2" defer></script>
 </head>
@@ -399,7 +399,7 @@
 <span lang="ru" data-lab-log-lang hidden>Астероид</span>
 <span lang="de" data-lab-log-lang hidden>Objekt</span></th>
 <th scope="col"><span lang="en" data-lab-log-lang>Earlier encounter</span>
-<span lang="ru" data-lab-log-lang hidden>Усиливающее сближение</span>
+<span lang="ru" data-lab-log-lang hidden>Предшествующее сближение</span>
 <span lang="de" data-lab-log-lang hidden>Vorherige Begegnung</span></th>
 <th scope="col"><span lang="en" data-lab-log-lang>Strip width w</span>
 <span lang="ru" data-lab-log-lang hidden>Ширина полосы w</span>
@@ -496,7 +496,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>Ten force profiles on DE441 were added cumulatively. For 16 independent five-dimensional slices of the initial distribution both edges of the impact strip were bracketed to 1.20 mm in a₀, and the masses are exact normal-distribution integrals over the strips. The 1,536-clone archive gives the same picture as direct class counts (last column). Strict re-integration (ε = 10⁻¹⁰, minimum step 0.0005 d) changed none of 960 classifications. The strip is 4.12 m wide in every profile. Masses are per unit of initial probability, in units of 10⁻⁵.</span>
-  <span lang="ru" data-lab-log-lang hidden>Десять слагаемых модели сил на эфемериде DE441 включались последовательно по одному. В 16 независимых сечениях начального эллипсоида неопределённости обе границы полосы соударений локализованы методом дихотомии с точностью до 1,20 мм по большой полуоси a₀, а вероятностные меры полос вычислены через точные интегралы нормального распределения. Архивный ансамбль из 1 536 орбит подтверждает ту же картину по прямому счёту траекторий (последний столбец). Контрольное переинтегрирование с повышенной точностью (допуск ε = 10⁻¹⁰, минимальный шаг 0,0005 сут) не изменило класс ни у одного из 960 проверенных орбит. Ширина резонансной полосы 2036 года во всех моделях составляет 4,12 м; вероятностные меры приведены в единицах 10⁻⁵.</span>
+  <span lang="ru" data-lab-log-lang hidden>Десять слагаемых модели сил на эфемериде DE441 включались последовательно по одному. В 16 независимых сечениях начального эллипсоида неопределённости обе границы полосы соударений локализованы методом дихотомии с точностью до 1,20 мм по большой полуоси a₀, а вероятностные меры полос вычислены через точные интегралы нормального распределения. Архивный ансамбль из 1 536 орбит подтверждает ту же картину по прямому счёту траекторий (последний столбец). Контрольное переинтегрирование с повышенной точностью (допуск ε = 10⁻¹⁰, минимальный шаг 0,0005 сут) не изменило класс ни у одной из 960 проверенных орбит. Ширина резонансной полосы 2036 года во всех моделях составляет 4,12 м; вероятностные меры приведены в единицах 10⁻⁵.</span>
   <span lang="de" data-lab-log-lang hidden>Zehn Kraftprofile auf DE441 wurden kumulativ hinzugefügt. Für 16 unabhängige fünfdimensionale Schnitte der Anfangsverteilung wurden beide Ränder des Einschlagsstreifens auf 1,20 mm in a₀ eingegrenzt; die Massen sind exakte Integrale der Normalverteilung über die Streifen. Das Archiv mit 1.536 Klonen zeigt dasselbe Bild durch direktes Zählen der Klassen (letzte Spalte). Strenge Neuintegration (ε = 10⁻¹⁰, Mindestschritt 0,0005 d) änderte keine der 960 Klassifikationen. Der Streifen ist in jedem Profil 4,12 m breit. Massen pro Einheit der Anfangswahrscheinlichkeit, in Einheiten von 10⁻⁵.</span>
 </p>
 <div class="table-wrap">
@@ -722,7 +722,7 @@
 </li>
 <li>
   <span lang="en" data-lab-log-lang>Solar J₂, which the mission model leaves out, adds +1.335 m. With it the total gravity shift (+4.540 m) exceeds the strip width, which explains why the earlier solar → full comparison found no shared impact orbit.</span>
-  <span lang="ru" data-lab-log-lang hidden>Квадрупольный момент Солнца J₂ (не включённый в стандартную модель миссии JPL) добавляет ещё +1,335 м: с его учётом суммарный гравитационный сдвиг (+4,540 м) превышает ширину полосы 4,12 м, чем полностью объясняется отсутствие общих траекторий соударения в прежнем сопоставлении упрощённой и полной моделей.</span>
+  <span lang="ru" data-lab-log-lang hidden>Квадрупольный момент Солнца J₂ (не включённый в полную навигационную модель сил JPL) добавляет ещё +1,335 м: с его учётом суммарный гравитационный сдвиг (+4,540 м) превышает ширину полосы 4,12 м, чем полностью объясняется отсутствие общих траекторий соударения в прежнем сопоставлении упрощённой и полной моделей.</span>
   <span lang="de" data-lab-log-lang hidden>Das Sonnen-J₂, das das Missionsmodell weglässt, fügt +1,335 m hinzu. Mit ihm übersteigt die gesamte Gravitationsverschiebung (+4,540 m) die Streifenbreite; deshalb fand der frühere Vergleich solar → voll keine gemeinsame Einschlagsbahn.</span>
 </li>
 <li>
@@ -955,7 +955,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>On the exact problem |z| ∈ [3.80, 3.95] under a standard normal law (total probability 6.6545 × 10⁻⁵), 64 repeats of 32,768 draws compare direct Monte Carlo with defensive importance sampling. With known or blindly found branch centres importance sampling lowers the RMSE 126-fold at nominal coverage. If one of the two branches is missed, the mean stays unbiased but the 95% intervals cover the truth in only 7 of 64 repeats.</span>
-  <span lang="ru" data-lab-log-lang hidden>На модельной задаче с аналитически известным ответом |z| ∈ [3,80; 3,95] для стандартного нормального распределения (истинная вероятность 6,6545 × 10⁻⁵) по 64 сериям из 32 768 реализаций сопоставлены прямой метод Монте-Карло и защитная существенная выборка. Когда центры обеих ветвей известны или предварительно найдены алгоритмом поиска, среднеквадратичная погрешность (RMSE) снижается в 126 раз при сохранении номинальной 95%-ной накрывающей способности доверительного интервала. Если же одна из двух симметричных ветвей пропущена вспомогательным распределением, оценка математического ожидания формально остаётся несмещённой, но 95%-ные интервалы накрывают истинное значение лишь в 7 сериях из 64.</span>
+  <span lang="ru" data-lab-log-lang hidden>На модельной задаче с аналитически известным ответом |z| ∈ [3,80; 3,95] для стандартного нормального распределения (истинная вероятность 6,6545 × 10⁻⁵) по 64 сериям из 32 768 реализаций сопоставлены прямой метод Монте-Карло и защитная существенная выборка. Когда центры обеих ветвей известны или предварительно найдены алгоритмом поиска, среднеквадратическая погрешность оценки (RMSE) снижается в 126 раз при сохранении номинальной вероятности накрытия 95%-ным доверительным интервалом. Если же одна из двух симметричных ветвей пропущена вспомогательным распределением, оценка математического ожидания формально остаётся несмещённой, но 95%-ные интервалы накрывают истинное значение лишь в 7 сериях из 64.</span>
   <span lang="de" data-lab-log-lang hidden>Beim exakten Problem |z| ∈ [3,80; 3,95] unter einer Standardnormalverteilung (Gesamtwahrscheinlichkeit 6,6545 × 10⁻⁵) vergleichen 64 Wiederholungen mit je 32.768 Ziehungen direktes Monte-Carlo und defensives Importance Sampling. Mit bekannten oder blind gefundenen Zweigmitten senkt Importance Sampling den RMSE um den Faktor 126 bei nominaler Überdeckung. Wird einer der beiden Zweige übersehen, bleibt der Mittelwert unverzerrt, aber die 95-%-Intervalle überdecken die Wahrheit nur in 7 von 64 Wiederholungen.</span>
 </p>
 <div class="table-wrap">
@@ -1196,12 +1196,12 @@
 <span lang="de" data-lab-log-lang hidden>Die Differenz von 3,8 km am Minimum 2036 passt zum festen MJD-Zeitursprung in GRSS, nicht zu einem Kraftunterschied.</span></p>
 <h3>
   <span lang="en" data-lab-log-lang>The 214 km CAD difference</span>
-  <span lang="ru" data-lab-log-lang hidden>Анализ расхождения 214 км между эфемеридой миссии SPK и таблицей JPL CAD</span>
+  <span lang="ru" data-lab-log-lang hidden>Анализ расхождения 214 км между опорной эфемеридой JPL (SPK) и таблицей JPL CAD</span>
   <span lang="de" data-lab-log-lang hidden>Die Abweichung von 214 km gegenüber CAD</span>
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>The mission SPK minimum of March 2036 is 214.394 km closer than JPL's CAD table. Starting from the SBDB standard-epoch elements (JD 2461200.5) instead of the 2021 covariance epoch gives −232.9 km relative to CAD, not zero. Among 51 force and ephemeris variants none reproduces the offset alone. The offsets of the mission SPK and of Horizons relative to CAD follow the same pattern over the eight encounters from 2024 to 2036 (weighted cosine 0.994), so the cause is more likely a difference between unpublished JPL pipelines than one omitted force. The question remains open.</span>
-  <span lang="ru" data-lab-log-lang hidden>В марте 2036 года минимальное геоцентрическое расстояние в эталонном SPK-файле миссии JPL оказывается на 214,394 км меньше табличного значения в сервисе JPL CAD (при том что формальная наблюдательная неопределённость 1σ на эту эпоху в самом каталоге CAD составляет около 41,5 тыс. км). Перенос старта интегрирования со стандартной эпохи элементов SBDB (JD 2461200,5) на эпоху ковариационной матрицы 2021 года даёт смещение −232,9 км относительно CAD, а не ноль. Систематический перебор 51 вариантов модели сил и эфемерид показал, что ни одно отдельное слагаемое не объясняет эту разность. Вместе с тем профили разностей SPK − CAD и Horizons − CAD на восьми последовательных сближениях 2024–2036 годов коррелируют с взвешенным косинусом 0,994, что указывает скорее на различие внутренних программных комплексов JPL, чем на неучтённое возмущение.</span>
+  <span lang="ru" data-lab-log-lang hidden>В марте 2036 года минимальное геоцентрическое расстояние в опорном SPK-файле JPL оказывается на 214,394 км меньше табличного значения в сервисе JPL CAD (при том что формальная наблюдательная неопределённость 1σ на эту эпоху в самом каталоге CAD составляет около 41,5 тыс. км). Перенос старта интегрирования со стандартной эпохи элементов SBDB (JD 2461200,5) на эпоху ковариационной матрицы 2021 года даёт смещение −232,9 км относительно CAD, а не ноль. Систематический перебор 51 варианта модели сил и эфемерид показал, что ни одно отдельное слагаемое не объясняет эту разность. Вместе с тем профили разностей SPK − CAD и Horizons − CAD на восьми последовательных сближениях 2024–2036 годов коррелируют с взвешенным косинусом 0,994, что указывает скорее на различие внутренних программных комплексов JPL, чем на неучтённое возмущение.</span>
   <span lang="de" data-lab-log-lang hidden>Das Minimum der Mission-SPK im März 2036 liegt 214,394 km näher als in der CAD-Tabelle von JPL. Der Start von den SBDB-Standardepochenelementen (JD 2461200,5) statt von der Kovarianzepoche 2021 ergibt −232,9 km relativ zu CAD, nicht null. Unter 51 Kraft- und Ephemeridenvarianten reproduziert keine das Offset allein. Die Abweichungen von Mission-SPK und Horizons gegenüber CAD folgen über die acht Begegnungen von 2024 bis 2036 demselben Muster (gewichteter Kosinus 0,994); die Ursache liegt daher eher in Unterschieden unveröffentlichter JPL-Verfahren als in einer ausgelassenen Kraft. Die Frage bleibt offen.</span>
 </p>
 <h3>
@@ -1348,7 +1348,7 @@
 <span lang="ru" data-lab-log-lang hidden>3,46 × 10⁻⁶</span>
 <span lang="de" data-lab-log-lang hidden>3,46 × 10⁻⁶</span></td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Apophis · 180 d · 90 optical</span>
-<span lang="ru" data-lab-log-lang hidden>Apophis · 180 сут · 90 оптич.</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 180 сут · 90 оптич.</span>
 <span lang="de" data-lab-log-lang hidden>Apophis · 180 Tage · 90 optisch</span></td><td><span lang="en" data-lab-log-lang>+ solar 1PN relativity</span>
 <span lang="ru" data-lab-log-lang hidden>+ солнечная поправка 1PN</span>
 <span lang="de" data-lab-log-lang hidden>+ solare 1PN-Relativität</span></td><td><span lang="en" data-lab-log-lang>−3.33 km</span>
@@ -1365,7 +1365,7 @@
 <span lang="ru" data-lab-log-lang hidden>4,94 × 10⁻⁶</span>
 <span lang="de" data-lab-log-lang hidden>4,94 × 10⁻⁶</span></td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Apophis · 180 d · 90 optical</span>
-<span lang="ru" data-lab-log-lang hidden>Apophis · 180 сут · 90 оптич.</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 180 сут · 90 оптич.</span>
 <span lang="de" data-lab-log-lang hidden>Apophis · 180 Tage · 90 optisch</span></td><td><span lang="en" data-lab-log-lang>solar → mission gravity</span>
 <span lang="ru" data-lab-log-lang hidden>упрощённая → полная гравитационная модель</span>
 <span lang="de" data-lab-log-lang hidden>solar → Missionsgravitation</span></td><td><span lang="en" data-lab-log-lang>+3.16 m</span>
@@ -1382,7 +1382,7 @@
 <span lang="ru" data-lab-log-lang hidden>4,27 × 10⁻⁶</span>
 <span lang="de" data-lab-log-lang hidden>4,27 × 10⁻⁶</span></td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Apophis · 180 d · 90 optical</span>
-<span lang="ru" data-lab-log-lang hidden>Apophis · 180 сут · 90 оптич.</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 180 сут · 90 оптич.</span>
 <span lang="de" data-lab-log-lang hidden>Apophis · 180 Tage · 90 optisch</span></td><td><span lang="en" data-lab-log-lang>+ A₁ and A₂ together</span>
 <span lang="ru" data-lab-log-lang hidden>+ негравитационные A₁ и A₂ совместно</span>
 <span lang="de" data-lab-log-lang hidden>+ A₁ und A₂ zusammen</span></td><td><span lang="en" data-lab-log-lang>+1.85 km</span>
@@ -1399,7 +1399,7 @@
 <span lang="ru" data-lab-log-lang hidden>5,74 × 10⁻⁶</span>
 <span lang="de" data-lab-log-lang hidden>5,74 × 10⁻⁶</span></td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Apophis · 1,500 d · 180 optical + 2 radar</span>
-<span lang="ru" data-lab-log-lang hidden>Apophis · 1 500 сут · 180 оптич. + 2 радарн.</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 1 500 сут · 180 оптич. + 2 радиолок.</span>
 <span lang="de" data-lab-log-lang hidden>Apophis · 1.500 Tage · 180 optisch + 2 Radar</span></td><td><span lang="en" data-lab-log-lang>+ solar 1PN relativity</span>
 <span lang="ru" data-lab-log-lang hidden>+ солнечная поправка 1PN</span>
 <span lang="de" data-lab-log-lang hidden>+ solare 1PN-Relativität</span></td><td><span lang="en" data-lab-log-lang>−3.06 km</span>
@@ -1416,7 +1416,7 @@
 <span lang="ru" data-lab-log-lang hidden>5,73 × 10⁻⁷</span>
 <span lang="de" data-lab-log-lang hidden>5,73 × 10⁻⁷</span></td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Apophis · 1,500 d · 180 optical + 2 radar</span>
-<span lang="ru" data-lab-log-lang hidden>Apophis · 1 500 сут · 180 оптич. + 2 радарн.</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 1 500 сут · 180 оптич. + 2 радиолок.</span>
 <span lang="de" data-lab-log-lang hidden>Apophis · 1.500 Tage · 180 optisch + 2 Radar</span></td><td><span lang="en" data-lab-log-lang>solar → mission gravity</span>
 <span lang="ru" data-lab-log-lang hidden>упрощённая → полная гравитационная модель</span>
 <span lang="de" data-lab-log-lang hidden>solar → Missionsgravitation</span></td><td><span lang="en" data-lab-log-lang>+2.91 m</span>
@@ -1433,7 +1433,7 @@
 <span lang="ru" data-lab-log-lang hidden>1,18 × 10⁻⁷</span>
 <span lang="de" data-lab-log-lang hidden>1,18 × 10⁻⁷</span></td></tr>
 <tr><td><span lang="en" data-lab-log-lang>Apophis · 1,500 d · 180 optical + 2 radar</span>
-<span lang="ru" data-lab-log-lang hidden>Apophis · 1 500 сут · 180 оптич. + 2 радарн.</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 1 500 сут · 180 оптич. + 2 радиолок.</span>
 <span lang="de" data-lab-log-lang hidden>Apophis · 1.500 Tage · 180 optisch + 2 Radar</span></td><td><span lang="en" data-lab-log-lang>+ A₁ and A₂ together</span>
 <span lang="ru" data-lab-log-lang hidden>+ негравитационные A₁ и A₂ совместно</span>
 <span lang="de" data-lab-log-lang hidden>+ A₁ und A₂ zusammen</span></td><td><span lang="en" data-lab-log-lang>+1.70 km</span>
@@ -1453,17 +1453,17 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>Masses are per unit of initial probability. A strip a few metres wide (Apophis) is far narrower than the fit uncertainty of short arcs, so κ and F are read together.</span>
-<span lang="ru" data-lab-log-lang hidden>Вероятностные меры нормированы на полную начальную вероятность. На коротких дугах метровые резонансные полосы на порядки уже среднеквадратичной ошибки определения большой полуоси, поэтому величины κ и F следует рассматривать совместно.</span>
+<span lang="ru" data-lab-log-lang hidden>Вероятностные меры нормированы на полную начальную вероятность. На коротких дугах метровые резонансные полосы на порядки уже среднеквадратической ошибки определения большой полуоси, поэтому величины κ и F следует рассматривать совместно.</span>
 <span lang="de" data-lab-log-lang hidden>Massen pro Einheit der Anfangswahrscheinlichkeit. Ein wenige Meter breiter Streifen (Apophis) ist viel schmaler als die Anpassungsunsicherheit kurzer Bögen; κ und F werden daher gemeinsam gelesen.</span></p>
 <ul class="note-list">
 <li>
   <span lang="en" data-lab-log-lang>Conservative global forces are absorbed in proportion to the arc: for solar 1PN κ = −0.018 on one day, +0.026 on twelve days, +0.360 on 180 days and +0.936 on 1,500 days with two radar epochs, where the frozen shift of −3.06 km shrinks to +195 m.</span>
-  <span lang="ru" data-lab-log-lang hidden>Постоянно действующие консервативные возмущения компенсируются улучшением орбиты тем полнее, чем длиннее мерная база наблюдений: для солнечной релятивистской поправки 1PN коэффициент κ растёт от −0,018 на суточной дуге до +0,026 на 12-суточной, +0,360 на полугодовой и +0,936 на дуге 1 500 суток с двумя радарными эпохами (где сдвиг сокращается с −3,06 км до +195 м).</span>
+  <span lang="ru" data-lab-log-lang hidden>Постоянно действующие консервативные возмущения компенсируются улучшением орбиты тем полнее, чем длиннее дуга наблюдений: для солнечной релятивистской поправки 1PN коэффициент κ растёт от −0,018 на суточной дуге до +0,026 на 12-суточной, +0,360 на полугодовой и +0,936 на дуге 1 500 суток с двумя эпохами радиолокации (где сдвиг сокращается с −3,06 км до +195 м).</span>
   <span lang="de" data-lab-log-lang hidden>Konservative globale Kräfte werden umso stärker aufgenommen, je länger der Bogen ist: für solare 1PN κ = −0,018 an einem Tag, +0,026 an zwölf Tagen, +0,360 an 180 Tagen und +0,936 an 1.500 Tagen mit zwei Radarepochen, wo sich die eingefrorene Verschiebung von −3,06 km auf +195 m verkleinert.</span>
 </li>
 <li>
   <span lang="en" data-lab-log-lang>A force that acts after the arc cannot be absorbed. Earth's J₂ at the 2029 flyby gives κ = −2.52 for the long Apophis arc; the refit leaves 13 of 256 frozen shared impacts as 0 shared impacts.</span>
-  <span lang="ru" data-lab-log-lang hidden>Локальное возмущение, включающееся уже после завершения наблюдений, не может быть скомпенсировано улучшением орбиты: сжатие Земли J₂ во время пролёта 2029 года даёт κ = −2,52 даже на длинной оптико-радарной дуге Апофиса (число общих траекторий соударения из 256: 13 без пересчёта и 0 после улучшения орбиты).</span>
+  <span lang="ru" data-lab-log-lang hidden>Локальное возмущение, включающееся уже после завершения наблюдений, не может быть скомпенсировано улучшением орбиты: сжатие Земли J₂ во время пролёта 2029 года даёт κ = −2,52 даже на длинной оптико-радиолокационной дуге Апофиса (число общих траекторий соударения из 256: 13 без пересчёта и 0 после улучшения орбиты).</span>
   <span lang="de" data-lab-log-lang hidden>Eine Kraft, die nach dem Bogen wirkt, wird nicht aufgenommen. Das Erd-J₂ beim Vorbeiflug 2029 ergibt κ = −2,52 für den langen Apophis-Bogen; die Neuanpassung lässt von 13 eingefrorenen gemeinsamen Einschlägen aus 256 noch 0 übrig.</span>
 </li>
 <li>
@@ -1485,7 +1485,7 @@
 <div class="table-wrap">
 <table>
 <caption class="caption"><span lang="en" data-lab-log-lang>Synthetic Rubin impactor, one night of 6 exposures: parameter recovery over 64 noise realisations</span>
-<span lang="ru" data-lab-log-lang hidden>Модельный объект обзора им. Веры Рубин (1 ночь, 6 экспозиции): точность восстановления параметров по 64 реализациям ошибок наблюдений</span>
+<span lang="ru" data-lab-log-lang hidden>Модельный объект обзора обсерватории им. Веры Рубин (1 ночь, 6 экспозиций): точность восстановления параметров по 64 реализациям ошибок наблюдений</span>
 <span lang="de" data-lab-log-lang hidden>Synthetischer Rubin-Einschlag, eine Nacht mit 6 Belichtungen: Parameterrückgewinnung über 64 Rauschrealisierungen</span></caption>
 <thead><tr>
 <th scope="col"><span lang="en" data-lab-log-lang>Parameter</span>
@@ -1553,7 +1553,7 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>The mean impact probability changes from 5.12 × 10⁻⁴ to 6.02 × 10⁻⁴ (17.6% larger). Defensive importance sampling of the exact posterior covers the pooled reference in 61 of 64 replicates.</span>
-<span lang="ru" data-lab-log-lang hidden>Средняя оценка вероятности столкновения возрастает с 5,12 × 10⁻⁴ до 6,02 × 10⁻⁴ (на 17,6 %). Защитная существенная выборка из точного апостериорного распределения накрывает эталонное значение в 61 независимых сериях из 64.</span>
+<span lang="ru" data-lab-log-lang hidden>Средняя оценка вероятности столкновения возрастает с 5,12 × 10⁻⁴ до 6,02 × 10⁻⁴ (на 17,6 %). Защитная существенная выборка из точного апостериорного распределения накрывает эталонное значение в 61 независимой серии из 64.</span>
 <span lang="de" data-lab-log-lang hidden>Die mittlere Einschlagswahrscheinlichkeit ändert sich von 5,12 × 10⁻⁴ auf 6,02 × 10⁻⁴ (17,6 % größer). Defensives Importance Sampling der exakten Posterior-Verteilung überdeckt die gepoolte Referenz in 61 von 64 Wiederholungen.</span></p>
 <div class="table-wrap">
 <table>
@@ -1580,7 +1580,7 @@
 <span lang="ru" data-lab-log-lang hidden>ΔP суммарное × 10⁻⁶</span>
 <span lang="de" data-lab-log-lang hidden>ΔP gesamt × 10⁻⁶</span></th>
 <th scope="col"><span lang="en" data-lab-log-lang>F posterior × 10⁻⁶</span>
-<span lang="ru" data-lab-log-lang hidden>Оборот F (негаусс.) × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>Смена состава F (негаусс.) × 10⁻⁶</span>
 <span lang="de" data-lab-log-lang hidden>F Posterior × 10⁻⁶</span></th>
 </tr></thead>
 <tbody>
@@ -1618,7 +1618,7 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>The two factors add exactly (identity error 0.0). Moving from solar to mission gravity changes no clone of 512 (185 impacts in both), so the whole shift of the probability comes from the shape of the posterior. The linearised Keplerian keyhole sits off the sky manifold (χ² = 1.28 × 10⁶), whereas the keyhole on the attributable line of variations stays on it (−1.388 σ).</span>
-<span lang="ru" data-lab-log-lang hidden>Двухфакторное тождество выполняется с машинной точностью (невязка 0,0). Переход от упрощённой гравитационной модели к полной не изменил класс ни одной орбиты из 512 (по 185 соударений в обеих моделях): на суточной дуге весь сдвиг вероятности обусловлен исключительно нелинейной геометрией области неопределённости, а не тонкими возмущениями. Линейная кеплеровская экстраполяция выводит центр полосы далеко за пределы астрометрического многообразия (χ² = 1,28 × 10⁶), тогда как криволинейная криволинейная ось доверительной области удерживает решение в согласии с наблюдениями (−1,388 σ).</span>
+<span lang="ru" data-lab-log-lang hidden>Двухфакторное тождество выполняется с машинной точностью (невязка 0,0). Переход от упрощённой гравитационной модели к полной не изменил класс ни одной орбиты из 512 (по 185 соударений в обеих моделях): на суточной дуге весь сдвиг вероятности обусловлен исключительно нелинейной геометрией области неопределённости, а не тонкими возмущениями. Линейная кеплеровская экстраполяция выводит центр полосы далеко за пределы области малых астрометрических невязок (χ² = 1,28 × 10⁶), тогда как криволинейная ось области неопределённости удерживает решение в согласии с наблюдениями (−1,388 σ).</span>
 <span lang="de" data-lab-log-lang hidden>Die beiden Faktoren addieren sich exakt (Identitätsfehler 0,0). Der Wechsel von solarer zu Missionsgravitation ändert keinen von 512 Klonen (185 Einschläge in beiden Fällen); die gesamte Verschiebung der Wahrscheinlichkeit stammt daher aus der Form der Posterior-Verteilung. Das linearisierte keplersche Schlüsselloch liegt neben der Himmelsmannigfaltigkeit (χ² = 1,28 × 10⁶), das Schlüsselloch auf der attributablen Variationslinie bleibt darauf (−1,388 σ).</span></p>
 <h3>
   <span lang="en" data-lab-log-lang>D3 · The 2029 flyby of Apophis: spin, Yarkovsky drift and the 2036 return</span>
@@ -1627,7 +1627,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>At 38,011 km (5.96 R⊕) Earth's gravity-gradient torque changes the tumbling of Apophis. A rigid-body integrator (unit quaternions, order-8 Runge–Kutta, torque from the DE441 geocentre track) conserves rotational energy to 4.5 × 10⁻¹⁶, angular momentum to 3.7 × 10⁻¹⁶ and the quaternion norm to 2.2 × 10⁻¹⁶ over four torque-free days. The transverse Yarkovsky acceleration A₂ is scaled from the SBDB value by the post-flyby obliquity, thermal phase and tumbling energy of 128 rotation phases and 6 shape and pole variants. The inertia ratios and the thermal model are assumptions taken from published radar work; the study measures how an unknown phase would spread the orbit, not the true spin.</span>
-  <span lang="ru" data-lab-log-lang hidden>Во время прохождения перигея на расстоянии 38 011 км (5,96 R⊕) гравитационный момент Земли существенно перестраивает нерегулярное свободное вращение (движение Эйлера–Пуансо) Апофиса. Численное интегрирование динамических уравнений Эйлера в параметрах Родрига–Гамильтона (единичные кватернионы, метод Рунге–Кутты 8-го порядка вдоль геоцентрической траектории DE441) на контрольном четырёхсуточном интервале свободного движения Эйлера–Пуансо сохраняет кинетическую энергию вращения с точностью 4,5 × 10⁻¹⁶, модуль кинетического момента до 3,7 × 10⁻¹⁶ и норму кватерниона до 2,2 × 10⁻¹⁶. Послепролётное значение трансверсального параметра эффекта Ярковского A₂ пересчитывается по изменившемуся наорбите оси вращения к плоскости орбиты, тепловому параметру и приведённой энергии вращения для 128 начальных фаз собственного вращения и 6 вариантов отношений главных моментов инерции и ориентации кинетического момента (по опубликованным радиолокационным моделям). Цель расчёта — оценить орбитальный разброс, порождаемый неопределённостью вращательной фазы к моменту сближения 2029 года.</span>
+  <span lang="ru" data-lab-log-lang hidden>Во время прохождения перигея на расстоянии 38 011 км (5,96 R⊕) гравитационный момент Земли существенно перестраивает нерегулярное свободное вращение (движение Эйлера–Пуансо) Апофиса. Численное интегрирование динамических уравнений Эйлера в параметрах Родрига–Гамильтона (единичные кватернионы, метод Рунге–Кутты 8-го порядка вдоль геоцентрической траектории DE441) на контрольном четырёхсуточном интервале свободного движения Эйлера–Пуансо сохраняет кинетическую энергию вращения с точностью 4,5 × 10⁻¹⁶, модуль кинетического момента до 3,7 × 10⁻¹⁶ и норму кватерниона до 2,2 × 10⁻¹⁶. Послепролётное значение трансверсального параметра эффекта Ярковского A₂ пересчитывается по изменившемуся углу наклона экватора к плоскости орбиты (углу между осью вращения и нормалью к орбите), тепловому параметру и приведённой энергии вращения для 128 начальных фаз собственного вращения и 6 вариантов отношений главных моментов инерции и ориентации кинетического момента (по опубликованным радиолокационным моделям). Цель расчёта — оценить орбитальный разброс, порождаемый неопределённостью вращательной фазы к моменту сближения 2029 года.</span>
   <span lang="de" data-lab-log-lang hidden>In 38.011 km (5,96 R⊕) ändert das Gravitationsgradientenmoment der Erde das Taumeln von Apophis. Ein Starrkörper-Integrator (Einheitsquaternionen, Runge–Kutta 8. Ordnung, Moment aus der geozentrischen DE441-Bahn) erhält die Rotationsenergie auf 4,5 × 10⁻¹⁶, den Drehimpuls auf 3,7 × 10⁻¹⁶ und die Quaternionennorm auf 2,2 × 10⁻¹⁶ über vier momentenfreie Tage. Die transversale Yarkovsky-Beschleunigung A₂ wird vom SBDB-Wert mit der Obliquität nach dem Vorbeiflug, der thermischen Phase und der Taumelenergie für 128 Rotationsphasen und 6 Form- und Polvarianten skaliert. Die Trägheitsverhältnisse und das thermische Modell sind Annahmen aus veröffentlichten Radararbeiten; die Studie misst, wie eine unbekannte Phase die Bahn streut, nicht die wahre Rotation.</span>
 </p>
 <div class="table-wrap">
@@ -1647,7 +1647,7 @@
 <span lang="ru" data-lab-log-lang hidden>Эффективный период (ч)</span>
 <span lang="de" data-lab-log-lang hidden>Effektive Periode (h)</span></th>
 <th scope="col"><span lang="en" data-lab-log-lang>Obliquity γ (°)</span>
-<span lang="ru" data-lab-log-lang hidden>Наклон оси вращения γ (°)</span>
+<span lang="ru" data-lab-log-lang hidden>Наклон экватора к орбите γ (°)</span>
 <span lang="de" data-lab-log-lang hidden>Obliquität γ (°)</span></th>
 <th scope="col"><span lang="en" data-lab-log-lang>A₂ after (10⁻¹⁴ au/d²)</span>
 <span lang="ru" data-lab-log-lang hidden>Послепролётное A₂ (10⁻¹⁴ а.е./сут²)</span>
@@ -1902,13 +1902,13 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>A tensor Chebyshev polynomial of the B-plane distance in the six standardised coordinates (48 full-physics runs) is converted exactly to Bernstein form and subdivided by de Casteljau. By the convex-hull property the coefficient range encloses the polynomial on every sub-box; the test on random 2D and 6D polynomials finds a violation of 0.0. Boxes whose range lies entirely inside or outside the strip are certified, and certified clones are still audited with probability π and weight 1/π, so the estimate stays unbiased even when the polynomial is wrong.</span>
-  <span lang="ru" data-lab-log-lang hidden>Шестимерная тензорная аппроксимация Чебышёва для прицельного расстояния в картинной плоскости (построенная всего по 48 интегрированиям в полной модели DE441) аналитически переводится в базис многочленов Бернштейна с адаптивным дроблением ячеек алгоритмом де Кастельжо. В силу свойства выпуклой оболочки минимум и максимум коэффициентов Бернштейна строго ограничивают область значений многочлена на каждой шестимерной ячейке (численный тест на случайных многочленах 2D и 6D подтвердил нулевое нарушение границ: 0,0). Ячейки, целиком лежащие внутри сферы соударения или вне её, получают аналитический сертификат, но попадающие в них орбиты всё равно опрашиваются с малой вероятностью π и весом Хорвица–Томпсона 1/π — благодаря этому оценка вероятности остаётся строго несмещённой даже при заведомо грубой степени аппроксимации.</span>
+  <span lang="ru" data-lab-log-lang hidden>Шестимерная тензорная аппроксимация Чебышёва для прицельного расстояния в картинной плоскости (построенная всего по 48 интегрированиям в полной модели DE441) аналитически переводится в базис многочленов Бернштейна с адаптивным дроблением ячеек алгоритмом де Кастельжо. В силу свойства выпуклой оболочки минимум и максимум коэффициентов Бернштейна строго ограничивают область значений многочлена на каждой шестимерной ячейке (численный тест на случайных многочленах 2D и 6D подтвердил нулевое нарушение границ: 0,0). Ячейки, на которых полином целиком лежит внутри области соударения или вне её, отбраковываются (классифицируются) аналитически, однако попадающие в них орбиты всё равно проходят выборочную проверку прямым интегрированием с малой вероятностью π и весом Хорвица–Томпсона 1/π — благодаря этому оценка вероятности остаётся строго несмещённой даже при заведомо грубой степени аппроксимации.</span>
   <span lang="de" data-lab-log-lang hidden>Ein Tensor-Tschebyscheff-Polynom des B-Ebenen-Abstands in den sechs standardisierten Koordinaten (48 volle Rechnungen) wird exakt in Bernstein-Form umgerechnet und nach de Casteljau unterteilt. Nach der Eigenschaft der konvexen Hülle umschließt der Koeffizientenbereich das Polynom auf jedem Teilquader; der Test an zufälligen 2D- und 6D-Polynomen findet eine Verletzung von 0,0. Quader, deren Bereich ganz innerhalb oder außerhalb des Streifens liegt, werden zertifiziert, und zertifizierte Klone werden trotzdem mit Wahrscheinlichkeit π und Gewicht 1/π geprüft, sodass die Schätzung auch bei falschem Polynom unverzerrt bleibt.</span>
 </p>
 <div class="table-wrap">
 <table>
 <caption class="caption"><span lang="en" data-lab-log-lang>Known-answer test on a curved keyhole: 1,024 repeats of 512 clones</span>
-<span lang="ru" data-lab-log-lang hidden>Проверка на модельной криволинейной полосе с известным ответом: 1 024 серий по 512 орбит</span>
+<span lang="ru" data-lab-log-lang hidden>Проверка на модельной криволинейной полосе с известным ответом: 1 024 серии по 512 орбит</span>
 <span lang="de" data-lab-log-lang hidden>Test mit bekannter Antwort an einem gekrümmten Schlüsselloch: 1.024 Wiederholungen mit je 512 Klonen</span></caption>
 <thead><tr>
 <th scope="col"><span lang="en" data-lab-log-lang>Surrogate</span>
@@ -2026,7 +2026,7 @@
 </table>
 </div>
 <p class="caption"><span lang="en" data-lab-log-lang>S6 needs 8.36× fewer full-physics runs than S1 and 3.74× fewer than S5 for the same estimate (1.080 ± 0.054) × 10⁻⁵, with 502 of 512 clones certified and 0 certified clones contradicted by the audit. Its wall-clock figure ran while other jobs competed for the cores, so the run counts are the reliable comparison; the effective samples per second rose 3.90× over S1.</span>
-<span lang="ru" data-lab-log-lang hidden>Схема S6 требует в 8,36 раза меньше полных интегрирований DE441, чем прямой расчёт S1, и в 3,74 раза меньше, чем схема S5, воспроизводя ту же оценку (1,080 ± 0,054) × 10⁻⁵; аналитически сертифицировано 502 орбит из 512 при нулевом числе расхождений в контрольной выборке (0). Поскольку хронометраж S6 проводился при фоновой загрузке ядер другими задачами, инвариантной мерой экономии служит именно число обращений к DE441; скорость генерации эффективных реализаций выросла в 3,90 раза относительно S1.</span>
+<span lang="ru" data-lab-log-lang hidden>Схема S6 требует в 8,36 раза меньше полных интегрирований DE441, чем прямой расчёт S1, и в 3,74 раза меньше, чем схема S5, воспроизводя ту же оценку (1,080 ± 0,054) × 10⁻⁵; аналитически отбракованы (классифицированы) 502 орбиты из 512 при отсутствии расхождений в контрольной выборке (0). Поскольку хронометраж S6 проводился при фоновой загрузке ядер другими задачами, инвариантной мерой экономии служит именно число обращений к DE441; скорость генерации эффективных реализаций выросла в 3,90 раза относительно S1.</span>
 <span lang="de" data-lab-log-lang hidden>S6 braucht 8,36-mal weniger volle Rechnungen als S1 und 3,74-mal weniger als S5 für dieselbe Schätzung (1,080 ± 0,054) × 10⁻⁵, mit 502 von 512 zertifizierten Klonen und 0 durch die Prüfung widerlegten zertifizierten Klonen. Die Zeitmessung lief, während andere Aufgaben um die Kerne konkurrierten; verlässlich ist daher der Vergleich der Rechenzahlen; die effektiven Stichproben pro Sekunde stiegen um das 3,90-Fache gegenüber S1.</span></p>
 <h3>
   <span lang="en" data-lab-log-lang>D5 · Split-clock screen on the GPU</span>
@@ -2035,7 +2035,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>The time is stored in two words, t = T_ref + δt, with T_ref on a grid of 2⁻¹⁶ day and |δt| below one grid step, so the sum and every step difference stay exact in double precision. A single double near JD 2461000 cannot resolve steps below about 40 µs and stalls. The CUDA program (NVIDIA GeForce RTX 2060) runs the same 12-stage Dormand–Prince step as an OpenMP reference, screens all clones on a coarse schedule, packs the core and the audited tail clones into a dense array with warp ballot and shuffle, and refines only those through the close approach. Both sides use a reduced force model (ten bodies on DE440s, solar 1PN, Earth J₂), not the mission profile of the studies above.</span>
-  <span lang="ru" data-lab-log-lang hidden>Переменная времени представлена парой чисел двойной точности t = T_ref + δt, где опорная эпоха T_ref кратна двоично-точному шагу 2⁻¹⁶ суток, а малое смещение |δt| не превосходит одного шага этой сетки; благодаря этому приращения времени вычисляются без потери младших битов мантиссы. Напротив, хранение полной юлианской даты (около JD 2461000) в одном числе double полностью теряет приращения короче ~40 мкс. Ядро на CUDA (видеокарта NVIDIA GeForce RTX 2060) реализует тот же 12-стадийный метод Дормана–Принса DOP853, что и эталонный код на OpenMP, выполняет предварительный отбор всего ансамбля на крупном шаге, упаковывает отобранное ядро и контрольную выборку в непрерывный массив примитивами синхронного обмена внутри групп потоков (__ballot_sync / __shfl_sync) и проводит детальное интегрирование тесного сближения только для отобранных орбит (в эталонной модели 10 тел на DE440s с солнечной поправкой 1PN и сжатием Земли J₂).</span>
+  <span lang="ru" data-lab-log-lang hidden>Переменная времени представлена парой чисел двойной точности t = T_ref + δt, где опорная эпоха T_ref кратна двоично-точному шагу 2⁻¹⁶ суток, а малое смещение |δt| не превосходит одного шага этой сетки; благодаря этому приращения времени вычисляются без потери младших битов мантиссы. Напротив, хранение полной юлианской даты (около JD 2461000) в одном числе double полностью теряет приращения короче ~40 мкс. Ядро на CUDA (видеокарта NVIDIA GeForce RTX 2060) реализует тот же 12-стадийный метод Дорманда–Принса DOP853, что и эталонный код на OpenMP, выполняет предварительный отбор всего ансамбля на крупном шаге, упаковывает отобранное ядро и контрольную выборку в непрерывный массив примитивами синхронного обмена внутри групп потоков (__ballot_sync / __shfl_sync) и проводит детальное интегрирование тесного сближения только для отобранных орбит (в эталонной модели 10 тел на DE440s с солнечной поправкой 1PN и сжатием Земли J₂).</span>
   <span lang="de" data-lab-log-lang hidden>Die Zeit wird in zwei Wörtern gespeichert, t = T_ref + δt, mit T_ref auf einem Raster von 2⁻¹⁶ Tag und |δt| unter einem Rasterschritt; Summe und jede Schrittdifferenz bleiben so in doppelter Genauigkeit exakt. Ein einzelnes double nahe JD 2461000 löst Schritte unter etwa 40 µs nicht auf und bleibt stehen. Das CUDA-Programm (NVIDIA GeForce RTX 2060) führt denselben 12-stufigen Dormand–Prince-Schritt aus wie eine OpenMP-Referenz, siebt alle Klone auf einem groben Zeitplan, packt Kern und geprüfte Randklone per Warp-Ballot und -Shuffle in ein dichtes Feld und verfeinert nur diese durch die Annäherung. Beide Seiten verwenden ein vereinfachtes Kraftmodell (zehn Körper auf DE440s, solare 1PN, Erd-J₂), nicht das Missionsprofil der obigen Studien.</span>
 </p>
 <div class="table-wrap">
@@ -2379,7 +2379,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>In the mission profile Earth's J₂ acts only within 1 au of Earth and uses the pole of date; T is time in Julian centuries from J2000. GRSS re-evaluates the gate and the pole at every sub-step, and with this patch the two codes return identical accelerations on all 15 test states.</span>
-  <span lang="ru" data-lab-log-lang hidden>В модели движения миссии JPL возмущение от второй зональной гармоники Земли J₂ включается внутри сферы радиусом 1 а.е. и использует прецессирующий полюс эпохи (T — время в юлианских столетиях от J2000). При вычислении условия включения и углов прецессии на каждом внутреннем подшаге оба пакета возвращают тождественные ускорения во всех 15 проверочных точках.</span>
+  <span lang="ru" data-lab-log-lang hidden>В полной навигационной модели движения JPL возмущение от второй зональной гармоники Земли J₂ включается внутри сферы радиусом 1 а.е. и использует прецессирующий полюс эпохи (T — время в юлианских столетиях от J2000). При вычислении условия включения и углов прецессии на каждом внутреннем подшаге оба пакета возвращают тождественные ускорения во всех 15 проверочных точках.</span>
   <span lang="de" data-lab-log-lang hidden>Im Missionsprofil wirkt der Erd-J₂ nur innerhalb von 1 AE um die Erde und verwendet die Achse des Datums; T ist die Zeit in julianischen Jahrhunderten seit J2000. GRSS wertet Schwelle und Achse in jedem Teilschritt neu aus, und mit dieser Anpassung liefern beide Codes an allen 15 Testzuständen identische Beschleunigungen.</span>
 </p>
 </div>
@@ -2430,7 +2430,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>During the 2029 flyby Earth's gravity gradient exerts a torque on the triaxial inertia tensor I = diag(I₁, I₂, I₃). The resulting post-flyby effective obliquity γ_post, thermal parameter Θ_post and tumbling energy factor E*_post rescale the diurnal Yarkovsky acceleration A₂ after the encounter.</span>
-  <span lang="ru" data-lab-log-lang hidden>Во время сближения 2029 года неоднородность гравитационного поля Земли создаёт вращающий момент, действующий на трёхосный эллипсоид инерции астероида I = diag(I₁, I₂, I₃). Изменение эффективного наорбиты оси вращения γ_post, теплового параметра Θ_post и приведённой энергии свободного вращения E*_post определяет новое значение суточного ускорения Ярковского A₂ после пролёта.</span>
+  <span lang="ru" data-lab-log-lang hidden>Во время сближения 2029 года неоднородность гравитационного поля Земли создаёт вращающий момент, действующий на трёхосный эллипсоид инерции астероида I = diag(I₁, I₂, I₃). Изменение эффективного наклона экватора к плоскости орбиты γ_post, теплового параметра Θ_post и приведённой энергии свободного вращения E*_post определяет новое значение суточного ускорения Ярковского A₂ после пролёта.</span>
   <span lang="de" data-lab-log-lang hidden>Beim Vorbeiflug 2029 übt der Erd-Gravitationsgradient ein Drehmoment auf den dreiachsigen Trägheitstensor I = diag(I₁, I₂, I₃) aus. Die resultierende effektive Obliquität γ_post, der thermische Parameter Θ_post und der Taumelenergiefaktor E*_post skalieren die tägliche Yarkovsky-Beschleunigung A₂ danach neu.</span>
 </p>
 </div>
@@ -2447,7 +2447,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>A tensor Chebyshev surrogate converted to Bernstein form bounds g on every sub-box B_k by min b_α ≤ g ≤ max b_α; setting Ĩ = 0 or 1 on certified cells and auditing with probability π_cert keeps Y_i unbiased even under severe polynomial under-resolution. On the GPU, keeping T_ref on an exact 2⁻¹⁶-day grid eliminates single-double step-floor stalling.</span>
-  <span lang="ru" data-lab-log-lang hidden>Перевод шестимерного чебышёвского интерполянта в базис Бернштейна даёт на каждой ячейке разбиения строгую двустороннюю оценку min b_α ≤ g(z) ≤ max b_α; присвоение индикатора Ĩ ∈ {0, 1} на сертифицированных ячейках в сочетании со случайной проверкой π_cert сохраняет несмещённость оценки при любой погрешности аппроксимации. Двухкомпонентное хранение времени с опорной сеткой 2⁻¹⁶ сут исключает потерю точности малых шагов в арифметике IEEE-754.</span>
+  <span lang="ru" data-lab-log-lang hidden>Перевод шестимерного чебышёвского интерполянта в базис Бернштейна даёт на каждой ячейке разбиения строгую двустороннюю оценку min b_α ≤ g(z) ≤ max b_α; присвоение индикатора Ĩ ∈ {0, 1} на сертифицированных ячейках в сочетании со случайной проверкой π_cert сохраняет несмещённость оценки при любой погрешности аппроксимации. Двухкомпонентное хранение времени с опорной сеткой 2⁻¹⁶ сут исключает потерю точности малых шагов в арифметике IEEE 754.</span>
   <span lang="de" data-lab-log-lang hidden>Ein Tensor-Tschebyscheff-Surrogat in Bernstein-Form schrankt g auf jedem Teilquader B_k durch min b_α ≤ g ≤ max b_α ein; Ĩ = 0 oder 1 auf zertifizierten Zellen samt Prüfung mit Wahrscheinlichkeit π_cert hält Y_i auch bei grobem Polynom unverzerrt. Auf der GPU vermeidet T_ref auf einem exakten 2⁻¹⁶-Tag-Raster das Stehenbleiben einzelner doubles.</span>
 </p>
 </div>
@@ -2662,7 +2662,7 @@
 <tr><td><span lang="en" data-lab-log-lang>Numerical time-origin sensitivity (J2000 vs flyby epoch)</span>
 <span lang="ru" data-lab-log-lang hidden>Чувствительность к машинному представлению времени (J2000 и эпоха пролёта)</span>
 <span lang="de" data-lab-log-lang hidden>Empfindlichkeit gegenüber dem Zeitursprung (J2000 gegen Vorbeiflugepoche)</span></td><td><span lang="en" data-lab-log-lang>Earlier + extended</span>
-<span lang="ru" data-lab-log-lang hidden>Базовый + расширен</span>
+<span lang="ru" data-lab-log-lang hidden>Базовый + расширенный</span>
 <span lang="de" data-lab-log-lang hidden>Früher + erweitert</span></td><td><span lang="en" data-lab-log-lang>IAS15 global vs PRS23 step floor controls; extended with continuous-arc GRSS 4.6.0 vs ASSIST 1.2.3 and 51 CAD/SPK variants</span>
 <span lang="ru" data-lab-log-lang hidden>Интегратор IAS15 (регуляторы global и PRS23, контроль порога шага); дополнено сверкой непрерывных дуг GRSS 4.6.0 и ASSIST 1.2.3 и 51 вариантом CAD/SPK</span>
 <span lang="de" data-lab-log-lang hidden>IAS15 (global gegen PRS23) mit Mindestschrittkontrollen; erweitert um durchgehende Bögen in GRSS 4.6.0 gegen ASSIST 1.2.3 und 51 CAD/SPK-Varianten</span></td><td>apophis_clock_trace.py · ias15_modes.py · ◇grss_continuous.cpp · ◇apophis_cad214_forces.c</td><td>apophis-clock-trace.json · ias15_modes_strict_result.json · turnover-studies.json</td></tr>
@@ -2704,7 +2704,7 @@
 </h4></div>
 <p>
   <span lang="en" data-lab-log-lang>JPL SBDB orbit solutions with covariance, the CAD close-approach table, Horizons vectors and the mission SPK as comparators, DE441 and DE440s planets, SB441-N16 asteroids. Every file is hashed (SHA-256) before it is used.</span>
-  <span lang="ru" data-lab-log-lang hidden>Орбитальные решения JPL SBDB с ковариационными матрицами, таблица сближений CAD, опорные векторы Horizons и эталонная эфемерида миссии SPK, планетные эфемериды DE441 и DE440s, эфемериды астероидов SB441-N16. Целостность каждого файла перед расчётом проверяется по контрольной сумме SHA-256.</span>
+  <span lang="ru" data-lab-log-lang hidden>Орбитальные решения JPL SBDB с ковариационными матрицами, таблица сближений CAD, опорные векторы Horizons и опорная эфемерида JPL (SPK), планетные эфемериды DE441 и DE440s, эфемериды астероидов SB441-N16. Целостность каждого файла перед расчётом проверяется по контрольной сумме SHA-256.</span>
   <span lang="de" data-lab-log-lang hidden>JPL-SBDB-Bahnlösungen mit Kovarianz, die CAD-Tabelle der Annäherungen, Horizons-Vektoren und die Mission-SPK als Vergleich, DE441- und DE440s-Planeten, SB441-N16-Asteroiden. Jede Datei wird vor der Nutzung per SHA-256 geprüft.</span>
 </p>
 <p class="flow-io"><strong><span lang="en" data-lab-log-lang>In:</span>
@@ -2773,7 +2773,7 @@
 </h4></div>
 <p>
   <span lang="en" data-lab-log-lang>IAS15 (global or PRS23 step control) with a split time origin near the encounter; Everhart collocation of order 27 with 14 stages and an adaptive full-step versus two-half-steps rule; DOP853 on a fixed mesh for CPU/GPU clone ensembles; GRSS 4.6.0 as an independent code.</span>
-  <span lang="ru" data-lab-log-lang hidden>Интегратор IAS15 (регуляторы шага global и PRS23) с двухкомпонентным отсчётом времени вблизи сближения; неявный метод Эверхарта (узлы Гаусса–Радо) 27-го порядка (14 стадий) с контролем шага по правилу сгущения сетки вдвое; явная схема DOP853 на заданной сетке для ансамблей на CPU/GPU; независимый пакет GRSS 4.6.0.</span>
+  <span lang="ru" data-lab-log-lang hidden>Интегратор IAS15 (регуляторы шага global и PRS23) с двухкомпонентным отсчётом времени вблизи сближения; неявный метод Эверхарта (узлы Гаусса–Радо) 27-го порядка (14 стадий) с контролем шага методом двойного пересчёта с половинным шагом; явная схема DOP853 на заданной сетке для ансамблей на CPU/GPU; независимый пакет GRSS 4.6.0.</span>
   <span lang="de" data-lab-log-lang hidden>IAS15 (globale Schrittweite oder PRS23) mit geteiltem Zeitursprung nahe der Begegnung; Everhart-Kollokation der Ordnung 27 mit 14 Stufen und adaptiver Regel voller Schritt gegen zwei halbe Schritte; DOP853 auf festem Gitter für CPU/GPU-Klonensembles; GRSS 4.6.0 als unabhängiger Code.</span>
 </p>
 <p class="flow-io"><strong><span lang="en" data-lab-log-lang>In:</span>
@@ -3202,7 +3202,7 @@
 </h4></div>
 <p>
   <span lang="en" data-lab-log-lang>Fit optical + radar observations under each force profile (ObsCodes.txt, light time, IAU 2006 Earth) and compare keyhole shifts and paired masses before and after refitting.</span>
-  <span lang="ru" data-lab-log-lang hidden>Выполняет дифференциальную коррекцию по оптическим и радарным наблюдениям в каждой модели сил (параллакс станций, световое время, прецессия–нутация IAU 2006) и сопоставляет сдвиг полосы до и после пересчёта орбиты.</span>
+  <span lang="ru" data-lab-log-lang hidden>Выполняет дифференциальную коррекцию по оптическим и радиолокационным наблюдениям в каждой модели сил (параллакс станций, световое время, прецессия–нутация IAU 2006) и сопоставляет сдвиг полосы до и после пересчёта орбиты.</span>
   <span lang="de" data-lab-log-lang hidden>Passt optische und Radar-Beobachtungen unter jedem Kraftprofil an (ObsCodes.txt, Lichtlaufzeit, IAU 2006) und vergleicht Schlüssellochverschiebungen und gepaarte Massen vor und nach der Neuanpassung.</span>
 </p>
 <p class="flow-io"><strong><span lang="en" data-lab-log-lang>In:</span>
@@ -3235,7 +3235,7 @@
 <span lang="de" data-lab-log-lang hidden>1-Nacht-Tracklets, zulässiger Bereich</span><br><strong><span lang="en" data-lab-log-lang>Out:</span>
 <span lang="ru" data-lab-log-lang hidden>Выход:</span>
 <span lang="de" data-lab-log-lang hidden>Ausgang:</span></strong> <span lang="en" data-lab-log-lang>ΔP_posterior, ΔP_dynamics, turnover F</span>
-<span lang="ru" data-lab-log-lang hidden>ΔP от негауссовости, ΔP от сил, оборот F</span>
+<span lang="ru" data-lab-log-lang hidden>ΔP от негауссовости, ΔP от модели сил, мера смены класса F</span>
 <span lang="de" data-lab-log-lang hidden>ΔP_posterior, ΔP_dynamics, Umsatz F</span></p>
 <ul class="flow-mods"><li><code class="mod lab">◇w2_d2_short_arc_nongaussian.py</code></li><li><code class="mod">tests/test_wave2_archive.py</code></li></ul>
 </li>
@@ -3294,7 +3294,7 @@
 </h4></div>
 <p>
   <span lang="en" data-lab-log-lang>Screen clones on GPU with SplitTime (T_ref + δt), compact core + audited tail via warp ballot/shuffle, and refine only active clones through <= 4 R⊕ encounters.</span>
-  <span lang="ru" data-lab-log-lang hidden>Проводит предварительный отбор на GPU с представлением времени T_ref + δt, уплотняет активные потоки внутри варпа и интегрирует через зону сближения (≤ 4 R⊕) только отобранные орбиты.</span>
+  <span lang="ru" data-lab-log-lang hidden>Проводит предварительный отбор на GPU с представлением времени T_ref + δt, уплотняет активные потоки внутри 32-поточных групп (warp) и интегрирует через зону сближения (≤ 4 R⊕) только отобранные орбиты.</span>
   <span lang="de" data-lab-log-lang hidden>Siebt Klone auf der GPU mit SplitTime (T_ref + δt), verdichtet Kern + geprüften Rand per Warp-Ballot/Shuffle und verfeinert nur aktive Klone bei <= 4 R⊕.</span>
 </p>
 <p class="flow-io"><strong><span lang="en" data-lab-log-lang>In:</span>
@@ -3339,7 +3339,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>Refitting the orbit absorbs 93.6% of the solar 1PN shift on a 1,500 d optical-plus-radar arc but leaves unmodeled secular A₂ amplified (κ = −0.402). On a 1-day arc of 2026 OS the entire probability shift (−1.81 × 10⁻⁶) comes from posterior non-Gaussianity rather than force differences. Earth's 2029 tidal torque spreads Apophis's post-2029 A₂ enough to scatter the 2036 minimum by 7.19 km while shifting the 2009-referenced 2036 keyhole by only 1.26 mm. A 6D Bernstein surrogate cuts full DE441 runs 8.36× at nominal 95% coverage, and a warp-compacted split-clock GPU screen runs 8.44× faster than the uncompacted CPU baseline on DE440s.</span>
-  <span lang="ru" data-lab-log-lang hidden>Повторное улучшение орбиты по наблюдениям компенсирует 93,6 % сдвига от солнечной релятивистской поправки 1PN на 1 500-суточной оптико-радарной дуге, но усиливает смещение при пренебрежении вековым параметром Ярковского A₂ (κ = −0,402). На суточной дуге 2026 OS всё приращение вероятности (−1,81 × 10⁻⁶) порождается негауссовой геометрией области неопределённости, а не уточнением модели сил. Гравитационный момент Земли во время пролёта 2029 года меняет послепролётное значение A₂ Апофиса так, что разброс расстояния в марте 2036 года достигает 7,19 км при смещении резонансной полосы 2036 года (отнесённой к эпохе 2009 г.) лишь на 1,26 мм. Шестимерная сертификация в базисе Бернштейна сокращает число обращений к полной модели DE441 в 8,36 раза с сохранением 95%-ного покрытия, а GPU-алгоритм с двухкомпонентным временем и переупаковкой активных потоков ускоряет расчёт ансамбля в 8,44 раза относительно полного прогона на CPU.</span>
+  <span lang="ru" data-lab-log-lang hidden>Повторное улучшение орбиты по наблюдениям компенсирует 93,6 % сдвига от солнечной релятивистской поправки 1PN на 1 500-суточной оптико-радиолокационной дуге, но усиливает смещение при пренебрежении вековым параметром Ярковского A₂ (κ = −0,402). На суточной дуге 2026 OS всё приращение вероятности (−1,81 × 10⁻⁶) порождается негауссовой геометрией области неопределённости, а не уточнением модели сил. Гравитационный момент Земли во время пролёта 2029 года меняет послепролётное значение A₂ Апофиса так, что разброс расстояния в марте 2036 года достигает 7,19 км при смещении резонансной полосы 2036 года (отнесённой к эпохе 2009 г.) лишь на 1,26 мм. Шестимерная сертификация в базисе Бернштейна сокращает число обращений к полной модели DE441 в 8,36 раза с сохранением 95%-ного покрытия, а GPU-алгоритм с двухкомпонентным временем и переупаковкой активных потоков ускоряет расчёт ансамбля в 8,44 раза относительно полного прогона на CPU.</span>
   <span lang="de" data-lab-log-lang hidden>Eine Neuanpassung nimmt 93,6 % der solaren 1PN-Verschiebung über einen 1.500-Tage-Bogen mit Radar auf, verstärkt jedoch die Wirkung von unmodelliertem A₂ (κ = −0,402). Auf einem 1-Tage-Bogen von 2026 OS stammt die gesamte Wahrscheinlichkeitsverschiebung (−1,81 × 10⁻⁶) aus der Nicht-Gaußigkeit der Posterior-Verteilung. Das Gezeitendrehmoment 2029 streut das A₂ von Apophis so, dass der Abstand 2036 um 7,19 km variiert, das auf 2009 bezogene Schlüsselloch 2036 aber nur um 1,26 mm wandert. Ein 6D-Bernstein-Surrogat senkt die vollen DE441-Läufe um das 8,36-Fache bei nomineller 95-%-Überdeckung, und ein Warp-verdichteter GPU-Filter mit geteilter Uhr läuft 8,44-mal schneller als der volle CPU-Lauf auf DE440s.</span>
 </p>
 <p class="caption lab-log-sources">
@@ -3431,7 +3431,7 @@
 </h3>
 <p>
   <span lang="en" data-lab-log-lang>Continuous arcs of 433 Eros and 99942 Apophis from the same state agree between GRSS 4.6.0 and ASSIST 1.2.3 to 0.10 m over eight years (Eros) and 0.19 m before the 2029 flyby (Apophis). The remaining 3.8 km at the 2036 minimum is consistent with the fixed MJD time origin inside GRSS; after the flyby, with a small first step, the codes agree to 1.2 m over seven years. A sweep of 51 force and ephemeris variants found no single cause of the 214 km mission-SPK/CAD difference.</span>
-  <span lang="ru" data-lab-log-lang hidden>Непрерывные траектории 433 Эроса и 99942 Апофиса при тождественных начальных данных согласуются между пакетами GRSS 4.6.0 и ASSIST 1.2.3 с точностью до 0,10 м на восьмилетней дуге Эроса и до 0,19 м для Апофиса на участке до сближения 2029 года. Остаточное расхождение 3,8 км в минимуме 2036 года обусловлено однокомпонентным представлением времени MJD внутри GRSS: при старте после сближения с малым начальным шагом расхождение кодов за семь лет не превышает 1,2 м. Перебор 51 вариантов модели сил и эфемерид показал, что разность 214 км между SPK миссии и таблицей CAD не сводится к одному пропущенному возмущению.</span>
+  <span lang="ru" data-lab-log-lang hidden>Непрерывные траектории 433 Эроса и 99942 Апофиса при тождественных начальных данных согласуются между пакетами GRSS 4.6.0 и ASSIST 1.2.3 с точностью до 0,10 м на восьмилетней дуге Эроса и до 0,19 м для Апофиса на участке до сближения 2029 года. Остаточное расхождение 3,8 км в минимуме 2036 года обусловлено однокомпонентным представлением времени MJD внутри GRSS: при старте после сближения с малым начальным шагом расхождение кодов за семь лет не превышает 1,2 м. Перебор 51 варианта модели сил и эфемерид показал, что разность 214 км между опорной эфемеридой JPL (SPK) и таблицей CAD не сводится к одному пропущенному возмущению.</span>
   <span lang="de" data-lab-log-lang hidden>Durchgehende Bögen von 433 Eros und 99942 Apophis vom selben Zustand stimmen zwischen GRSS 4.6.0 und ASSIST 1.2.3 auf 0,10 m über acht Jahre (Eros) und 0,19 m vor dem Vorbeiflug 2029 (Apophis) überein. Die verbleibenden 3,8 km am Minimum 2036 passen zum festen MJD-Zeitursprung in GRSS; nach dem Vorbeiflug stimmen die Codes mit kleinem ersten Schritt über sieben Jahre auf 1,2 m überein. Ein Durchlauf von 51 Kraft- und Ephemeridenvarianten fand keine einzelne Ursache der Abweichung von 214 km zwischen Mission-SPK und CAD.</span>
 </p>
 <p class="caption lab-log-sources">
@@ -3580,7 +3580,7 @@
               <span aria-hidden="true">·</span>
               <a href="data/apophis-clock-trace.json">
                 <span lang="en" data-lab-log-lang>Trace and controls</span>
-                <span lang="ru" data-lab-log-lang hidden>Траектории и контрольные прогоны</span>
+                <span lang="ru" data-lab-log-lang hidden>Траектории и контрольные расчёты</span>
                 <span lang="de" data-lab-log-lang hidden>Zeitreihe und Kontrollläufe</span>
               </a>
             </p>
@@ -3629,7 +3629,7 @@
             </h3>
             <p>
               <span lang="en" data-lab-log-lang>Ran the same 1,536 Apophis clones through OpenMP and CUDA on a common time grid. Warm GPU batches were about 5.5–6.4 times as fast on the archived workstation. Regenerating the proposal from its recorded seed reproduced all clone coordinates. The benchmark uses a historical orbit solution from 2009.</span>
-              <span lang="ru" data-lab-log-lang hidden>Один и тот же ансамбль из 1 536 модельных орбит Апофиса проинтегрирован средствами OpenMP и CUDA на единой сетке шагов. После прогрева пакетные расчёты на GPU выполнялись в 5,5–6,4 раза быстрее, чем на CPU, без единого расхождения в классификации траекторий. Повторная генерация вспомогательной выборки по сохранённому начальному числу датчика псевдослучайных чисел полностью воспроизвела начальные условия всех модельных орбит для решения 2009 года.</span>
+              <span lang="ru" data-lab-log-lang hidden>Один и тот же ансамбль из 1 536 модельных орбит Апофиса проинтегрирован средствами OpenMP и CUDA на единой сетке шагов. В установившемся режиме пакетные расчёты на GPU выполнялись в 5,5–6,4 раза быстрее, чем на CPU, без единого расхождения в классификации траекторий. Повторная генерация вспомогательной выборки по сохранённому начальному числу датчика псевдослучайных чисел полностью воспроизвела начальные условия всех модельных орбит для решения 2009 года.</span>
               <span lang="de" data-lab-log-lang hidden>Dieselben 1.536 Apophis-Klone wurden mit OpenMP und CUDA auf einem gemeinsamen Zeitgitter berechnet. Nach dem Aufwärmen liefen die GPU-Batches auf dem verwendeten Rechner etwa 5,5- bis 6,4-mal so schnell. Der gespeicherte Zufallsstartwert reproduzierte sämtliche Klonkoordinaten. Grundlage war eine historische Bahnlösung aus dem Jahr 2009.</span>
             </p>
             <p class="caption lab-log-sources">
@@ -3662,7 +3662,7 @@
             </h3>
             <p>
               <span lang="en" data-lab-log-lang>Compared step schedules after the 2029 flyby and added an adaptive run that checks a full step against two half steps throughout the arc. It accepted 1,148 steps. Its 2036 minimum was about 0.372 km farther from Earth’s centre than the mission SPK minimum.</span>
-              <span lang="ru" data-lab-log-lang hidden>Сопоставлены различные режимы выбора шага после сближения 2029 года и выполнен адаптивный расчёт с контролем погрешности по правилу сгущения шага вдвое на всей дуге (1 148 принятых шагов). Найденный минимум расстояния в марте 2036 года оказался на 0,372 км дальше от центра Земли, чем в эталонной эфемериде JPL SPK.</span>
+              <span lang="ru" data-lab-log-lang hidden>Сопоставлены различные режимы выбора шага после сближения 2029 года и выполнен адаптивный расчёт с контролем локальной погрешности методом двойного пересчёта с половинным шагом на всей дуге (1 148 принятых шагов). Найденный минимум расстояния в марте 2036 года оказался на 0,372 км дальше от центра Земли, чем в опорной эфемериде JPL (SPK).</span>
               <span lang="de" data-lab-log-lang hidden>Nach dem Vorbeiflug 2029 wurden verschiedene Schrittfolgen verglichen. Ein adaptiver Lauf verglich über den gesamten Bahnbogen einen vollen Schritt mit zwei halben Schritten und akzeptierte 1.148 Schritte. Sein Minimum für 2036 lag etwa 0,372 km weiter vom Erdmittelpunkt entfernt als das Minimum der SPK-Missionsephemeride.</span>
             </p>
             <p class="caption lab-log-sources">
