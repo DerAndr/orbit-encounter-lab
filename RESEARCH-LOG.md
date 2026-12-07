@@ -31,8 +31,8 @@ All probability statements in this log refer to well-defined mathematical models
 1. **Frozen epoch covariance:** All turnover studies above hold the initial Gaussian orbit distribution $(\hat{\mathbf{x}}_0, \Sigma_0)$ fixed while varying the forward propagation force model. In operational orbit determination, changing the dynamical model also shifts the best-fit state and covariance when refitted to astrometric and radar observations.
 2. **Gaussian approximation on ultra-short arcs:** On 1-day discovery arcs such as `2026 OS` (`12` optical observations), linear Gaussian covariance approximations diverge by ~`20%` from nonlinear impact monitoring because the posterior in topocentric range and range-rate $(\rho, \dot{\rho})$ is strongly curved.
 3. **Time-invariant $A_2$ across deep planetary flybys:** Standard ephemeris profiles treat the Yarkovsky secular drift parameter $A_2$ as constant across the `5.96 R_E` April 2029 Apophis encounter, neglecting gravitational spin-state reshaping during the flyby.
-4. **Slice-wise versus full 6D topological certification:** Bracketing keyhole intervals on `16` independent fibres leaves open the formal possibility of detached micro-branches or sheet folding between fibres in 6D phase space.
-5. **Fixed-grid simplified physics on GPU:** The current CUDA kernel (`hardware/orbit.cu`) evaluates a shared explicit `DOP853` mesh under `DE440s`, whereas adaptive close-encounter stepping and split-clock `DE441 + EIH + J2` physics run only on CPU.
+4. **Fiber-wise versus full 6D topological range bounds:** Bracketing keyhole intervals on `16` independent 1D fibers leaves open the formal possibility of detached micro-branches or sheet folding between fibers in 6D phase space.
+5. **Fixed-grid simplified physics on GPU:** The current CUDA kernel (`hardware/orbit.cu`) evaluates a shared explicit `DOP853` mesh under `DE440s`, whereas adaptive close-encounter stepping and two-part-time `DE441 + EIH + J2` physics run only on CPU.
 
 ---
 
@@ -67,9 +67,9 @@ All five directions outlined for 2026 were implemented, independently verified a
 - **Unbiasedness under severe polynomial degradation (`1,024` repeats × `512` clones, $\pi_{\mathrm{cert}} = 0.05$):** Empirical 95% CI coverage holds at **`94.53%`** (`d_par = 6`, `0.0` wrong certifications), **`93.26%`** (`d_par = 2`, `113.5` wrong certifications/512), and **`95.31%`** (`d_par = 1` linear surrogate, `154.9` wrong certifications/512).
 - **Live `DE441` `gravity_mission` benchmark (`N = 512`, `workers = 2`):** Fitted from `48` `DE441` calls (`RMS = 4.20 × 10⁻⁸ σ`), `S6` certifies `502/512` clones with **`0` false certifications**, uses **`86` total `DE441` calls** (`8.36×` fewer than `S1`'s `719`, `3.74×` fewer than `S5`'s `322`), and achieves **`3.90×` higher `ESS/s`** than same-session `S1` (`p = 1.080 × 10⁻⁵ ± 5.43 × 10⁻⁷`).
 
-### D5 · Split-Clock `SplitTime` CUDA Integration and Warp-Compacted `S5` on GPU
+### D5 · Two-Part-Time `SplitTime` CUDA Integration and Warp-Compacted `S5` on GPU
 
-- **Two-word FP64 clock (`t = T_ref + δt`, `2⁻¹⁶ d` grid):** At sub-ULP `2⁻³² d` steps near `JD 2461000.5`, single-`double` JD stalls (`2.012 s` cumulative drift), whereas `SplitTime` achieves **`0.000000 ns`** drift on both CPU and RTX 2060 GPU; over `200,000` `1e-5 d` close-encounter steps, single-`double` JD accumulates a `44.68 km` position residual relative to `SplitTime`.
+- **Two-part FP64 time (`t = T_ref + δt`, `2⁻¹⁶ d` grid):** At sub-ULP `2⁻³² d` steps near `JD 2461000.5`, single-`double` JD stalls (`2.012 s` cumulative time-rounding drift), whereas `SplitTime` achieves **`0.000000 ns`** drift on both CPU and RTX 2060 GPU; over `200,000` `1e-5 d` close-encounter steps, single-`double` JD accumulates a `44.68 km` position residual relative to `SplitTime`.
 - **Warp-compacted `GPU-S5` (`DE440s` 10-body + solar 1PN + Earth $J_2$):** Matches OpenMP CPU classifications identically (`0` flips, `max |d_cpu − d_gpu| = 0.0 km`, `0` outside-core oracle hits at `N = 4,096` and `N = 16,384`). At `N = 16,384`, compacting `3,885/16,384` (`23.7%`) active clones via Volta+ `__ballot_sync`/`__shfl_sync` runs in **`6.301 s`** (`313.06 ESS/s`, `Time-to-1%-SE = 28.10 s`), achieving **`1.62×`** speedup over uncompacted `GPU-S1` (`10.183 s`), **`7.84×`** over `CPU-S5`, and **`8.44×`** over `CPU-S1`.
 
 ---
@@ -81,8 +81,8 @@ All five directions outlined for 2026 were implemented, independently verified a
 | **D1** | **Joint OD + Propagation Turnover ($\kappa_{\mathrm{OD}}$)** | $\kappa_{\mathrm{OD}}$ spans `-0.018` (`1 d`) to `+0.936` (`1,500 d + radar`); unmodeled $A_2$ gives `-0.402` (`6.4×` `F` inflation) | `wave2-studies.json` (`test_joint_od_absorption_is_recomputed`) | Full multi-year MPC/radar refit on raw archival observations rather than synthetic cadence |
 | **D2** | **Non-Gaussian Short-Arc Posteriors (LSST)** | `3.8×–4.0×` lower $e, 1/a$ RMSE; `95.3%` CI coverage; `100%` of `2026 OS` shift is non-Gaussian (`0` dynamics flips) | `wave2-studies.json` (`test_short_arc_identities`) | Multi-night (`2–4 d`) tracklet linking and non-Gaussian SMC bridging |
 | **D3** | **2029 Tidal Spin Torque & $\Delta A_2$** | `7.19 km` 2036 & `51.81 km` 2051 range spread; `1.26 mm` post-2029 2036 keyhole shift (`< 10⁻¹⁵` conservation) | `wave2-studies.json` (`test_spin_orbit_flyby`) | Coupling post-2029 $\Delta A_2$ dispersion to `2051+` secondary resonant returns & `Ramses`/`OSIRIS-APEX` radio science |
-| **D4** | **6D Bernstein Certificate + $1/\pi_i$ Audit (`S6`)** | `8.36×` fewer `DE441` runs (`86` vs `719`), `0` false certs, `93.3%–95.3%` coverage even at $d_\parallel=1$ | `wave2-studies.json` (`test_bernstein_audit`) | Multi-branch patching across disconnected resonant strips |
-| **D5** | **Split-Clock Warp-Compacted CUDA (`S5`)** | `0.0 ns` `SplitTime` drift; `0` CPU/GPU flips; `8.44×` vs `CPU-S1` (`1.62×` vs `GPU-S1`) at `N = 16,384` | `wave2-studies.json` (`test_split_clock_cuda`) | Porting full `DE441` + 11-body `EIH` + `SB441-N16` tables onto device |
+| **D4** | **6D Bernstein Range Bounds + $1/\pi_i$ Audit (`S6`)** | `8.36×` fewer `DE441` runs (`86` vs `719`), `0` audit discrepancies, `93.3%–95.3%` coverage even at $d_\parallel=1$ | `wave2-studies.json` (`test_bernstein_audit`) | Multi-branch patching across disconnected resonant strips |
+| **D5** | **Two-Part-Time Warp-Compacted CUDA (`S5`)** | `0.0 ns` `SplitTime` drift; `0` CPU/GPU flips; `8.44×` vs `CPU-S1` (`1.62×` vs `GPU-S1`) at `N = 16,384` | `wave2-studies.json` (`test_split_clock_cuda`) | Porting full `DE441` + 11-body `EIH` + `SB441-N16` tables onto device |
 
 ---
 
