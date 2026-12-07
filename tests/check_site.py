@@ -14,12 +14,12 @@ from playwright.sync_api import expect, sync_playwright
 LOG_COPY_EN = (
     "Lab log",
     "Lab log",
-    "Completed five second-wave studies (joint OD, short-arc likelihood, 2029 spin\u2013orbit, Bernstein certificate, split-clock CUDA)",
+    "Completed five second-wave studies (joint OD, short-arc likelihood, 2029 spin\u2013orbit, Bernstein range bounds, two-part-time CUDA)",
 )
 SECTIONS_EN = {
-    "turnover": "Updated calculations",
+    "turnover": "Force-model sensitivity of impact ensembles",
     "wave2": "Second-wave studies",
-    "math": "New mathematics",
+    "math": "Mathematical formulation",
     "flow": "Calculation flow",
 }
 LANGS = ("en", "ru", "de")

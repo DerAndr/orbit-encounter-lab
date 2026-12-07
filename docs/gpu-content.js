@@ -1,35 +1,35 @@
 // Display values are computed from data/gpu-benchmark.json. See hardware/README.md for reproduction.
 window.orbitGpu = {
   en: {
-    chart: {"title": "Warm medians for the 2036 window", "rows": [{"label": "Up to 1.5 days", "cpuSeconds": 10.443008199916221, "gpuSeconds": 1.8694051000056788}, {"label": "Up to 0.75 days", "cpuSeconds": 22.833009999943897, "gpuSeconds": 3.5652581499889493}]},
-    title: "The same orbit clones on CPU and GPU",
-    summary: "A measured OpenMP/CUDA comparison for 1,536 identical Apophis clones from the historical 2009 orbit solution. Both devices used the same forces, time grid, event rule, and FP64 arithmetic settings.",
+    chart: {"title": "Steady-state median runtime (2036 window)", "rows": [{"label": "Max step 1.5 d", "cpuSeconds": 10.443008199916221, "gpuSeconds": 1.8694051000056788}, {"label": "Max step 0.75 d", "cpuSeconds": 22.833009999943897, "gpuSeconds": 3.5652581499889493}]},
+    title: "Paired CPU and GPU propagation of an identical virtual-asteroid ensemble",
+    summary: "Direct OpenMP versus CUDA comparison across 1,536 virtual asteroids drawn from a historical 2009 Apophis orbit solution, executed with identical force models, prescribed time grids, impact criteria, and IEEE 754 FP64 arithmetic.",
     groups: [
       {
-        title: "Paired execution",
-        detail: "The DOP853 step runs on a prescribed grid with a shared table of planetary stage positions. OpenMP distributes independent clones over CPU threads. Each CUDA thread propagates one clone, carrying its state forward through chunks of 32 steps. Both use compensated summation and separate multiply and add operations. The force model includes ten gravitating bodies and the solar 1PN term. The adaptive CPU integrations elsewhere on this site are separate experiments.",
+        title: "Parallel execution model",
+        detail: "Explicit 12-stage DOP853 steps advance along a prescribed time mesh using a pretabulated ephemeris table at internal stage epochs. OpenMP distributes trajectories across CPU threads, whereas each CUDA thread integrates one trajectory in 32-step segments. Both implementations use Kahan compensated summation and disable fused multiply–add (FMA) contraction for cross-device reproducibility under a 10-body Newtonian plus solar 1PN force model. Adaptive CPU integrations elsewhere on this site are independent experiments.",
         rows: [
           { label: "Workstation", value: "Intel Core i7-10750H, 6 OpenMP threads · NVIDIA GeForce RTX 2060, CUDA Toolkit 12.8" },
-          { label: "Prescribed grids", value: "Far from the encounters, steps of up to 1.5 or 0.75 days. Within one day of the encounter centers, up to 0.003 or 0.0015 days." }
+          { label: "Prescribed step grids", value: "Up to 1.5 d or 0.75 d far from encounters; refined to ≤ 0.003 d or ≤ 0.0015 d within ±1 d of encounter centers." }
         ]
       },
       {
-        title: "Measured time",
-        detail: "Five executions per device, grid, and window. Each CUDA batch includes allocations, clone transfer in both directions and synchronization on download. The warm median uses the four calls after the first. Grid construction and upload are recorded separately. The first upload includes CUDA context initialization.",
+        title: "Wall-clock timing",
+        detail: "Five full runs were timed per device, step grid, and encounter window. Each GPU timing includes device memory allocation, host–device state transfers in both directions, and synchronization. Steady-state medians are taken over the four runs following the initial warm-up call (which includes CUDA context initialization); planetary table construction and upload are timed separately.",
         rows: [
-          { label: "2036 target, 1.5-day grid", value: "CPU 10.44 s · GPU 1.87 s · 5.59×" },
-          { label: "2036 target, 0.75-day grid", value: "CPU 22.83 s · GPU 3.57 s · 6.40×" },
-          { label: "First call and first grid upload", value: "CPU 10.56 s · GPU 1.76 s · first grid upload 0.239 s · preparation of both windows 0.582 s" }
+          { label: "2036 target, 1.5-day grid", value: "CPU 10.44 s · GPU 1.87 s · 5.59× speedup" },
+          { label: "2036 target, 0.75-day grid", value: "CPU 22.83 s · GPU 3.57 s · 6.40× speedup" },
+          { label: "Initial call and table upload", value: "CPU 10.56 s · GPU 1.76 s · first grid upload 0.239 s · preparation of both windows 0.582 s" }
         ]
       },
       {
-        title: "Numerical agreement",
-        detail: "The indicator I equals one when the 2036 minimum distance is below 6,378.1363 km and no earlier simulated passage enters that sphere. For archived weights wᵢ = p(zᵢ)/q(zᵢ), the estimate is p̂ = mean(wᵢIᵢ) and its sampling standard error is sd(wᵢIᵢ)/√N. The shared sample allows a clone-by-clone comparison across devices. Changes across time grids also capture sensitivity to numerical discretization. Sampling error, time-grid sensitivity and force model uncertainty are distinct.",
+        title: "Cross-device numerical agreement",
+        detail: "The impact indicator Iᵢ equals 1 if the March 2036 minimum geocentric distance is below R⊕ = 6,378.1363 km and no prior encounter entered that sphere. With importance weights wᵢ = p(zᵢ)/q(zᵢ), the probability estimate is p̂ = (1/N) ∑ wᵢIᵢ with standard error s(wI)/√N. Using a common ensemble enables trajectory-by-trajectory comparison across devices while separating Monte Carlo variance, step-size discretization error, and dynamical model uncertainty.",
         rows: [
-          { label: "CPU ↔ GPU, 1.5-day grid", value: "0/1,536 device class changes. Maximum distance difference 0.00000 km. Archive class changes 0. p̂ = (1.162 ± 0.058) × 10⁻⁵." },
-          { label: "CPU ↔ GPU, 0.75-day grid", value: "0/1,536 device class changes. Maximum distance difference 0.00000 km. Archive class changes 0. p̂ = (1.162 ± 0.058) × 10⁻⁵." },
-          { label: "Refining the grid on GPU", value: "1/1,536 classes changed when the maximum time step was halved. Impact counts 598 → 597." },
-          { label: "Scope", value: "Historical numerical replay. The speed ratios are specific to this workstation, implementation and batch size." }
+          { label: "CPU ↔ GPU, 1.5-day grid", value: "0 / 1,536 classification differences between CPU and GPU; max distance difference 0.00000 km; 0 differences vs. archive; p̂ = (1.162 ± 0.058) × 10⁻⁵." },
+          { label: "CPU ↔ GPU, 0.75-day grid", value: "0 / 1,536 classification differences between CPU and GPU; max distance difference 0.00000 km; 0 differences vs. archive; p̂ = (1.162 ± 0.058) × 10⁻⁵." },
+          { label: "Step-halving check on GPU", value: "1 / 1,536 boundary trajectories changed class under step halving (raw hit count: 598 → 597)." },
+          { label: "Scope", value: "Historical numerical benchmark; speedup ratios apply to this workstation, implementation, and ensemble size." }
         ]
       }
     ]

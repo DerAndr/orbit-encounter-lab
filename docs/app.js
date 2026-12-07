@@ -26,7 +26,7 @@
     return new Intl.NumberFormat(lang, {
       maximumFractionDigits: digits,
       signDisplay: signed ? "exceptZero" : "auto",
-    }).format(value);
+    }).format(value).replace("-", "\u2212");
   }
 
   function makeTable(headers, rows, label) {
