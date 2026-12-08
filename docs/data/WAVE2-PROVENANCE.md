@@ -17,6 +17,10 @@
 
 `python -m unittest tests.test_wave2_archive` recomputes all observational absorption $\kappa_{\mathrm{OD}}$ identities, paired mass balances ($P_{\mathrm{after}} - P_{\mathrm{before}} = a - b$, $F = a + b$), two-factor probability decompositions, separatrix `LAM` thresholds, `DE441` call reductions, `ESS/s`, and `Time-to-1%-SE` ratios directly from the stored JSON aggregates.
 
+## Recompute the calculations
+
+The [second-wave reproduction guide](../../studies/wave2/README.md) provides the five executable runners, setup instructions, and comparison quantities. It includes a seeded offline reproduction of the D4 coverage calculation and a CUDA benchmark that compares scientific outputs with the archive.
+
 ## Conventions
 
 - Probabilities describe frozen mathematical models and are not operational impact hazard assessments.

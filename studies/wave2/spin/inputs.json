@@ -1,0 +1,22 @@
+{
+  "jpl_220_initial": {
+    "epoch_jd_tdb": 2459215.5,
+    "heliocentric_icrf_au_au_per_day": [
+      -0.40985308416867466,
+      0.9070198866053268,
+      0.32679194711087767,
+      -0.01507552412165123,
+      -0.003713559927742949,
+      -0.0017618679872479738
+    ]
+  },
+  "case2009_reference": {
+    "mean_width_a0_m": 4.117812763951651,
+    "mean_full_a2_shift_a0_m": 2151.743128271255,
+    "slice_0_center_z0": -2.0657355502590042
+  },
+  "source_sha256": {
+    "jpl_220_initial": "6966cdc570db6ef0ef86a84fadb0f9b4f1d68a4cf0e9b42c119f83e0c5b437c5",
+    "case2009_reference": "6892b04d99d7b8f409db7ec160b778b8c93fb0e043f395766bf0f172c94b4591"
+  }
+}

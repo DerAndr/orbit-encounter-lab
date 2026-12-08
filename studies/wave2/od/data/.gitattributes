@@ -1,0 +1,2 @@
+*.json -text
+ObsCodes.txt -text whitespace=-blank-at-eol
