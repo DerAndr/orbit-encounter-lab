@@ -43,6 +43,22 @@ The Apophis clock trace command runs the strict IAS15 pair and four floor contro
 Regenerate the site's static plot from the published archive with
 `python src/orbit_encounter_lab/apophis_clock_plot.py docs/data/apophis-clock-trace.json docs/apophis-clock-trace.svg`.
 
+## Homepage flyby figure
+
+The homepage shows the Earth-relative trajectory predicted by JPL orbit 220 around the 13 April 2029 closest approach. The projection uses an equal distance scale on both axes. At the minimum, the positive x-axis follows the tangential relative velocity and the positive y-axis points from Earth's center to Apophis. The [plotted samples](docs/data/apophis-flyby-2029.json) cover four hours on each side of the minimum at five-minute intervals on the TDB time scale.
+
+In the installed package environment, add Matplotlib with `python -m pip install matplotlib` and run `orbit-lab fetch` to prepare the verified DE441 subset. Convert the [JPL orbit 220 transfer kernel](https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/apophis/sb-99942-220.tsp) with the [NAIF TOBIN utility](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/MATLAB/ug/tobin.html). The published figure uses the little-endian binary SPK produced by Windows x64 TOBIN. On Windows, first write a CRLF copy of the downloaded transfer file. For a native TOBIN that accepts the downloaded line endings, pass the transfer file directly.
+
+~~~powershell
+python -c "from pathlib import Path; text = Path('sb-99942-220.tsp').read_text(encoding='ascii'); Path('sb-99942-220-crlf.tsp').write_text(text, encoding='ascii', newline='\r\n')"
+tobin sb-99942-220-crlf.tsp sb-99942-220.bsp
+python -m orbit_encounter_lab.apophis_flyby_plot `
+  --apophis sb-99942-220.bsp --de441 'path/to/apophis_eph_de441.bsp' `
+  --data docs/data/apophis-flyby-2029.json --plot docs/apophis-flyby-2029.png
+~~~
+
+The generator checks both kernel digests before sampling the trajectory. The minimum geocentric distance is 38,011.453522 km, consistent with the previously [archived JPL reference event](src/orbit_encounter_lab/data/apophis_mission_events.json).
+
 ## Windows CPU/CUDA benchmark
 
 The standalone benchmark requires Windows x64, MSVC Build Tools with Windows SDK, and CUDA Toolkit. The archived run used CUDA 12.8 with an NVIDIA GeForce RTX 2060. It uses a different, historical uncertainty input and force configuration. See the [benchmark setup and reproduction guide](hardware/README.md).

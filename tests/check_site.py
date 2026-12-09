@@ -126,8 +126,51 @@ class SiteTest(unittest.TestCase):
         for stage in page.locator("#flow .flow-stage:visible").all():
             self.assertGreater(stage.locator(".flow-mods li").count(), 0)
             self.assertTrue(stage.get_by_role("heading", level=4).inner_text().strip())
-        for nav in ("#turnover", "#wave2", "#math", "#flow"):
-            expect(page.locator(f"header nav a[href='{nav}']")).to_have_count(1)
+        for nav in ("#turnover", "#wave2"):
+            expect(page.locator(f".study-index a[href='{nav}']")).to_have_count(1)
+        for nav in ("#math", "#flow"):
+            expect(page.locator(f".study-nav a[href='{nav}']")).to_have_count(1)
+
+    def test_hazard_opening_and_navigation_without_javascript(self):
+        page = self.page(java_script_enabled=False, viewport={"width": 320, "height": 844})
+        self.visit(page, "en", "main")
+        expect(page.get_by_role("heading", level=1, name="Asteroid impact hazard")).to_be_visible()
+        hero = page.locator(".hero")
+        expect(hero.get_by_role("link", name="Results", exact=True)).to_have_attribute("href", "#results")
+        expect(hero.get_by_role("link", name="Reproduce", exact=True)).to_have_attribute("href", "#sources")
+        expect(hero.locator("time")).to_have_attribute("datetime", "2029-04-13")
+        expect(hero.locator(".encounter-range")).to_contain_text("38,011")
+        self.assertGreater(hero.locator("img").evaluate("img => img.naturalWidth"), 0)
+        data = page.request.get(f"{self.base_url}data/apophis-flyby-2029.json")
+        self.assertEqual(data.status, 200)
+        trajectory = data.json()
+        self.assertAlmostEqual(trajectory["minimum_geocentric_distance_km"], 38011.45352201563, places=5)
+        self.assertEqual(trajectory["samples"][48][0], 0)
+        expect(page.locator("#milestones time")).to_have_count(3)
+        expect(page.locator("#results")).to_contain_text("2013 GM3")
+        expect(page.locator("#results")).to_contain_text("2022 SX55")
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
+        hero.get_by_role("link", name="Reproduce", exact=True).click()
+        expect(page).to_have_url(re.compile(r"#sources$"))
+        expect(page.locator("#sources a[href$='studies/wave2']")).to_be_visible()
+
+    def test_hazard_opening_language_switch(self):
+        page = self.page()
+        self.visit(page, "en", "main")
+        hero = page.locator(".hero")
+        image = hero.locator("img")
+        english_alt = image.get_attribute("alt")
+        for lang in ("ru", "de", "en"):
+            page.locator("#lang").select_option(lang)
+            expect(hero.locator(f"h1 span[lang='{lang}']")).to_be_visible()
+            for other in LANGS:
+                if other != lang:
+                    expect(hero.locator(f"h1 span[lang='{other}']")).to_be_hidden()
+            if lang == "en":
+                expect(image).to_have_attribute("alt", english_alt)
+            else:
+                expect(image).not_to_have_attribute("alt", english_alt)
+            expect(image).to_have_accessible_name(image.get_attribute("alt"))
 
     def test_new_sections_direct_links_and_language_switch(self):
         page = self.page()

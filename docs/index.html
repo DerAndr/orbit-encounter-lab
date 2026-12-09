@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reproducible numerical experiments on asteroid close encounters, resonant keyholes, force-model sensitivity, and rare-event orbit sampling.">
+  <meta name="description" content="Reproducible research on asteroid impact hazard, Earth close approaches, orbit uncertainty, and numerical methods.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
-  <title>Orbit Encounter Lab</title>
-  <script src="content.js?v=8" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <title>Asteroid impact hazard · Orbit Encounter Lab</title>
+  <script src="content.js?v=9" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=8" defer></script>
   <script src="apophis-clock.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-text="skip">Skip to content</a>
@@ -22,38 +22,14 @@
     <div class="shell masthead">
       <a class="brand" href="#main"><img src="icon.svg?v=3" width="32" height="32" alt=""><span>Orbit Encounter Lab</span></a>
       <nav data-label="nav" aria-label="Sections">
-        <a href="#encounters" data-text="navEncounters">Encounters</a>
-        <a href="#method" data-text="navMethod">Method</a>
-        <a href="#apophis-clock" data-apophis-text="nav">Time rounding</a>
-        <a href="#sampling" data-text="navSampling">Sampling</a>
-        <!-- turnover-nav:start -->
-<a href="#turnover">
-  <span lang="en" data-lab-log-lang>Results</span>
-  <span lang="ru" data-lab-log-lang hidden>Результаты</span>
-  <span lang="de" data-lab-log-lang hidden>Ergebnisse</span>
-</a>
-<a href="#wave2">
-  <span lang="en" data-lab-log-lang>Wave 2</span>
-  <span lang="ru" data-lab-log-lang hidden>Серия 2</span>
-  <span lang="de" data-lab-log-lang hidden>Welle 2</span>
-</a>
-<a href="#math">
-  <span lang="en" data-lab-log-lang>Math</span>
-  <span lang="ru" data-lab-log-lang hidden>Математика</span>
-  <span lang="de" data-lab-log-lang hidden>Mathematik</span>
-</a>
-<a href="#flow">
-  <span lang="en" data-lab-log-lang>Flow</span>
-  <span lang="ru" data-lab-log-lang hidden>Схема</span>
-  <span lang="de" data-lab-log-lang hidden>Ablauf</span>
-</a>
-<!-- turnover-nav:end -->
-<a id="lab-log-nav" href="#versions">
+        <a href="#results"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
+        <a href="#method"><span lang="en" data-lab-log-lang>Methods</span><span lang="ru" data-lab-log-lang hidden>Методы</span><span lang="de" data-lab-log-lang hidden>Methoden</span></a>
+        <a href="#sources"><span lang="en" data-lab-log-lang>Reproduce</span><span lang="ru" data-lab-log-lang hidden>Воспроизвести</span><span lang="de" data-lab-log-lang hidden>Nachrechnen</span></a>
+        <a id="lab-log-nav" href="#versions">
           <span lang="en" data-lab-log-lang>Lab log</span>
           <span lang="ru" data-lab-log-lang hidden>Журнал</span>
           <span lang="de" data-lab-log-lang hidden>Laborjournal</span>
         </a>
-        <a href="#sources" data-text="navSources">Data</a>
       </nav>
       <label class="locale">
         <span class="sr" data-text="language">Language</span>
@@ -66,39 +42,69 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero">
+    <section class="hero" aria-labelledby="hazard-title">
       <div class="shell hero-wrap">
         <div class="intro">
-          <p class="eyebrow" data-text="eyebrow">Celestial mechanics · Numerical experiments</p>
-          <h1 data-text="title">Numerical modeling of asteroid close encounters with Earth</h1>
-          <p class="lead" data-text="lead">Reproducible experiments on reference nominal orbits and virtual-asteroid ensembles show how dynamical force models, floating-point time representation, and extremum localization govern computed Earth close approaches.</p>
-          <a class="action" href="#encounters" data-text="explore">Inspect the close approaches</a>
+          <p class="eyebrow"><span lang="en" data-lab-log-lang>Celestial mechanics · Planetary defense</span><span lang="ru" data-lab-log-lang hidden>Небесная механика · Планетарная защита</span><span lang="de" data-lab-log-lang hidden>Himmelsmechanik · Planetare Verteidigung</span></p>
+          <h1 id="hazard-title"><span lang="en" data-lab-log-lang>Asteroid impact hazard</span><span lang="ru" data-lab-log-lang hidden>Опасность столкновения с астероидами</span><span lang="de" data-lab-log-lang hidden>Einschlaggefahr durch Asteroiden</span></h1>
+          <p class="lead"><span lang="en" data-lab-log-lang>We study how observations, dynamical models, and numerical methods shape estimates of impact probability across near-Earth asteroids.</span><span lang="ru" data-lab-log-lang hidden>Мы исследуем, как наблюдения, модели возмущающих сил и численные методы влияют на оценки вероятности столкновения околоземных астероидов с Землёй.</span><span lang="de" data-lab-log-lang hidden>Wir untersuchen, wie Beobachtungen, dynamische Modelle und numerische Verfahren die geschätzte Einschlagwahrscheinlichkeit erdnaher Asteroiden beeinflussen.</span></p>
+          <div class="hero-actions">
+            <a href="#results" class="action"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
+            <a href="#sources" class="action action-secondary"><span lang="en" data-lab-log-lang>Reproduce</span><span lang="ru" data-lab-log-lang hidden>Воспроизвести</span><span lang="de" data-lab-log-lang hidden>Nachrechnen</span></a>
+          </div>
         </div>
         <figure class="flyby">
-          <svg viewBox="0 0 640 420" aria-hidden="true">
-            <rect width="640" height="420" fill="#fff"/>
-            <g fill="none" stroke="#245486" stroke-opacity=".25">
-              <circle cx="350" cy="219" r="76"/>
-              <circle cx="350" cy="219" r="111"/>
-              <circle cx="350" cy="219" r="146"/>
-              <circle cx="350" cy="219" r="181"/>
-              <path d="M350 22V408M151 219H549" stroke-dasharray="3 6"/>
-            </g>
-            <circle cx="350" cy="219" r="44" fill="#fff" stroke="#245486" stroke-width="2"/>
-            <g fill="none" stroke="#245486" stroke-opacity=".55" stroke-width="1.25">
-              <ellipse cx="350" cy="219" rx="26" ry="44"/>
-              <path d="M309 203Q350 215 391 203M306 219H394M309 235Q350 223 391 235M350 175V263"/>
-            </g>
-            <g fill="none" stroke="#914315" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M29 344C141 300 226 195.2 286 144S450 73 610 92M598 82L610 92L596 99" stroke-width="2.5"/>
-              <path d="M350 219L286 144" stroke-width="1.5" stroke-dasharray="4 5"/>
-              <circle cx="286" cy="144" r="6" fill="#fff" stroke-width="2.5"/>
-            </g>
-            <circle cx="350" cy="219" r="2.5" fill="#245486"/>
-          </svg>
-          <figcaption data-text="schematic">Close-approach geometry in Earth’s sphere of influence · schematic, not to scale</figcaption>
+          <div class="flyby-header">
+            <div>
+              <p class="flyby-title"><span lang="en" data-lab-log-lang>99942 Apophis flyby</span><span lang="ru" data-lab-log-lang hidden>Пролёт астероида 99942 Апофис</span><span lang="de" data-lab-log-lang hidden>Vorbeiflug von 99942 Apophis</span></p>
+              <time datetime="2029-04-13"><span lang="en" data-lab-log-lang>13 April 2029 · 21:46 TDB</span><span lang="ru" data-lab-log-lang hidden>13 апреля 2029 г. · 21:46 TDB</span><span lang="de" data-lab-log-lang hidden>13. April 2029 · 21:46 TDB</span></time>
+            </div>
+            <div class="flyby-metric">
+              <strong class="encounter-range"><span lang="en" data-lab-log-lang>38,011 km</span><span lang="ru" data-lab-log-lang hidden>38 011 км</span><span lang="de" data-lab-log-lang hidden>38.011 km</span></strong>
+              <span><span lang="en" data-lab-log-lang>Minimum geocentric distance</span><span lang="ru" data-lab-log-lang hidden>Минимальное геоцентрическое расстояние</span><span lang="de" data-lab-log-lang hidden>Kleinster geozentrischer Abstand</span></span>
+            </div>
+          </div>
+          <img src="apophis-flyby-2029.png" width="1404" height="585" data-alt="flybyAlt" alt="Projected path of Apophis past Earth, with the predicted closest approach marked.">
+          <figcaption><span lang="en" data-lab-log-lang>Geocentric trajectory predicted from observations using JPL orbit 220 and DE441. Earth is shown to scale.</span><span lang="ru" data-lab-log-lang hidden>Прогноз геоцентрической траектории по наблюдениям с использованием решения JPL № 220 и эфемериды DE441. Земля изображена в масштабе.</span><span lang="de" data-lab-log-lang hidden>Aus Beobachtungen vorhergesagte geozentrische Bahn nach JPL-Bahnlösung 220 und DE441. Die Erde ist maßstabsgetreu dargestellt.</span>
+            <a href="data/apophis-flyby-2029.json"><span lang="en" data-lab-log-lang>Trajectory data</span><span lang="ru" data-lab-log-lang hidden>Данные траектории</span><span lang="de" data-lab-log-lang hidden>Bahndaten</span></a>
+          </figcaption>
         </figure>
       </div>
+    </section>
+    <section class="milestones" id="milestones" aria-labelledby="milestones-title">
+      <div class="shell milestone-wrap">
+        <h2 id="milestones-title"><span lang="en" data-lab-log-lang>Research milestones</span><span lang="ru" data-lab-log-lang hidden>Этапы исследований</span><span lang="de" data-lab-log-lang hidden>Forschungsmeilensteine</span></h2>
+        <ol>
+          <li><time datetime="2026-12-04"><span lang="en" data-lab-log-lang>4 December 2026</span><span lang="ru" data-lab-log-lang hidden>4 декабря 2026 г.</span><span lang="de" data-lab-log-lang hidden>4. Dezember 2026</span></time><a href="#encounters"><span lang="en" data-lab-log-lang>Nominal trajectories for Eros and Apophis</span><span lang="ru" data-lab-log-lang hidden>Номинальные траектории Эроса и Апофиса</span><span lang="de" data-lab-log-lang hidden>Nominalbahnen von Eros und Apophis</span></a></li>
+          <li><time datetime="2026-12-05"><span lang="en" data-lab-log-lang>5 December 2026</span><span lang="ru" data-lab-log-lang hidden>5 декабря 2026 г.</span><span lang="de" data-lab-log-lang hidden>5. Dezember 2026</span></time><a href="#turnover"><span lang="en" data-lab-log-lang>Force-model comparisons across four asteroids</span><span lang="ru" data-lab-log-lang hidden>Сравнение моделей возмущающих сил для четырёх астероидов</span><span lang="de" data-lab-log-lang hidden>Vergleich dynamischer Modelle für vier Asteroiden</span></a></li>
+          <li><time datetime="2026-12-09"><span lang="en" data-lab-log-lang>9 December 2026</span><span lang="ru" data-lab-log-lang hidden>9 декабря 2026 г.</span><span lang="de" data-lab-log-lang hidden>9. Dezember 2026</span></time><a href="#sources"><span lang="en" data-lab-log-lang>Five second-wave studies rerun from source</span><span lang="ru" data-lab-log-lang hidden>Повторный расчёт по коду пяти исследований второй серии</span><span lang="de" data-lab-log-lang hidden>Fünf Studien der zweiten Welle nachgerechnet</span></a></li>
+        </ol>
+      </div>
+    </section>
+    <section class="shell section results-index" id="results" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title"><span lang="en" data-lab-log-lang>Results across several asteroids</span><span lang="ru" data-lab-log-lang hidden>Результаты для нескольких астероидов</span><span lang="de" data-lab-log-lang hidden>Ergebnisse für mehrere Asteroiden</span></h2>
+        <p><span lang="en" data-lab-log-lang>The studies span nominal trajectories, resonant returns, and a direct-impact control. For current impact assessments, see</span><span lang="ru" data-lab-log-lang hidden>Рассмотрены номинальные траектории, резонансные возвраты и контрольный случай прямого столкновения. Текущие оценки вероятности столкновений публикует</span><span lang="de" data-lab-log-lang hidden>Die Studien behandeln Nominalbahnen, resonante Wiederbegegnungen und einen direkten Einschlag als Kontrollfall. Aktuelle Einschlagbewertungen veröffentlicht</span> <a href="https://cneos.jpl.nasa.gov/sentry/">JPL Sentry</a>.</p>
+      </div>
+      <ul class="study-index">
+        <li><h3><a href="#encounters"><span lang="en" data-lab-log-lang>Nominal close approaches</span><span lang="ru" data-lab-log-lang hidden>Номинальные сближения</span><span lang="de" data-lab-log-lang hidden>Nominale Erdbegegnungen</span></a></h3><p><span lang="en" data-lab-log-lang>433 Eros and 99942 Apophis benchmark the numerical localization of close approaches against JPL reference ephemerides.</span><span lang="ru" data-lab-log-lang hidden>По траекториям 433 Эроса и 99942 Апофиса точность численного определения моментов сближений проверяется по опорным эфемеридам JPL.</span><span lang="de" data-lab-log-lang hidden>Die Bahnen von 433 Eros und 99942 Apophis dienen zur Prüfung der numerisch bestimmten Begegnungen anhand von JPL-Referenzephemeriden.</span></p></li>
+        <li><h3><a href="#turnover"><span lang="en" data-lab-log-lang>Resonant returns and direct impact</span><span lang="ru" data-lab-log-lang hidden>Резонансные возвраты и прямое столкновение</span><span lang="de" data-lab-log-lang hidden>Resonante Wiederbegegnungen und direkter Einschlag</span></a></h3><p><span lang="en" data-lab-log-lang>2013 GM3 and 2026 OS test resonant returns. The historical solution for 2022 SX55 supplies the direct-impact control.</span><span lang="ru" data-lab-log-lang hidden>Резонансные возвраты исследуются на примерах 2013 GM3 и 2026 OS. Историческое решение для 2022 SX55 служит контрольным случаем прямого столкновения.</span><span lang="de" data-lab-log-lang hidden>2013 GM3 und 2026 OS dienen zur Untersuchung resonanter Wiederbegegnungen. Die historische Bahnlösung für 2022 SX55 liefert den Kontrollfall eines direkten Einschlags.</span></p></li>
+        <li><h3><a href="#wave2"><span lang="en" data-lab-log-lang>Orbit uncertainty and computation</span><span lang="ru" data-lab-log-lang hidden>Неопределённость орбит и вычислительные методы</span><span lang="de" data-lab-log-lang hidden>Bahnunsicherheit und numerische Verfahren</span></a></h3><p><span lang="en" data-lab-log-lang>Five studies cover orbit refitting, short observation arcs, spin dynamics, Bernstein range bounds, and GPU propagation.</span><span lang="ru" data-lab-log-lang hidden>Пять исследований посвящены повторному улучшению орбит, коротким дугам наблюдений, динамике вращения, оценкам в базисе Бернштейна и интегрированию на GPU.</span><span lang="de" data-lab-log-lang hidden>Fünf Studien behandeln erneute Bahnanpassung, kurze Beobachtungsbögen, Rotationsdynamik, Bernstein-Schranken und Bahnintegration auf der GPU.</span></p></li>
+      </ul>
+      <nav class="study-nav" aria-label="Detailed studies" data-label="detailNav">
+<!-- turnover-nav:start -->
+<a href="#math">
+  <span lang="en" data-lab-log-lang>Math</span>
+  <span lang="ru" data-lab-log-lang hidden>Математика</span>
+  <span lang="de" data-lab-log-lang hidden>Mathematik</span>
+</a>
+<a href="#flow">
+  <span lang="en" data-lab-log-lang>Flow</span>
+  <span lang="ru" data-lab-log-lang hidden>Схема</span>
+  <span lang="de" data-lab-log-lang hidden>Ablauf</span>
+</a>
+<!-- turnover-nav:end -->
+      </nav>
     </section>
     <noscript><p class="shell">The nominal Apophis plot, ensemble study tables, mathematical formulations, architecture diagram, and lab log are available below. Enable JavaScript to switch asteroids, use the interactive controls, and change the display language.</p></noscript>
     <section class="shell section" id="encounters">
@@ -195,6 +201,10 @@
           <h2 data-text="methodTitle"></h2>
           <p data-text="methodIntro"></p>
         </div>
+        <nav class="study-nav method-nav" aria-label="Numerical methods" data-label="methodNav">
+          <a href="#apophis-clock"><span lang="en" data-lab-log-lang>Time rounding</span><span lang="ru" data-lab-log-lang hidden>Округление времени</span><span lang="de" data-lab-log-lang hidden>Zeit-Rundung</span></a>
+          <a href="#sampling"><span lang="en" data-lab-log-lang>Rare-event sampling</span><span lang="ru" data-lab-log-lang hidden>Моделирование редких событий</span><span lang="de" data-lab-log-lang hidden>Stichproben für seltene Ereignisse</span></a>
+        </nav>
         <article class="formula-row">
           <div><h3 data-text="forceTitle"></h3><p data-text="forceText"></p></div>
           <div class="equation"><math display="block">
@@ -3737,7 +3747,14 @@
     </section>
     <footer id="sources">
       <div class="shell foot">
-        <div><h2 data-text="sourcesTitle">Data and reproducibility</h2><p data-text="sourcesText"></p></div>
+        <div>
+          <h2 data-text="sourcesTitle">Data and reproducibility</h2>
+          <p><span lang="en" data-lab-log-lang>Run the calculations from the public repository. The guides specify software requirements, frozen inputs, and the quantities to compare with the archives.</span><span lang="ru" data-lab-log-lang hidden>Расчёты выполняются из открытого репозитория. В инструкциях приведены требования к программному обеспечению, зафиксированные исходные данные и величины для сравнения с архивом.</span><span lang="de" data-lab-log-lang hidden>Die Berechnungen lassen sich aus dem öffentlichen Repository wiederholen. Die Anleitungen nennen Softwareanforderungen, festgeschriebene Eingabedaten und Vergleichsgrößen für die Archive.</span></p>
+          <div class="reproduce-actions">
+            <a href="https://github.com/DerAndr/orbit-encounter-lab#install" class="action"><span lang="en" data-lab-log-lang>Code and installation</span><span lang="ru" data-lab-log-lang hidden>Код и установка</span><span lang="de" data-lab-log-lang hidden>Code und Installation</span></a>
+            <a href="https://github.com/DerAndr/orbit-encounter-lab/tree/main/studies/wave2"><span lang="en" data-lab-log-lang>Second-wave commands</span><span lang="ru" data-lab-log-lang hidden>Команды второй серии</span><span lang="de" data-lab-log-lang hidden>Befehle zur zweiten Welle</span></a>
+          </div>
+        </div>
         <ul class="source-links">
           <li><a href="data/everhart27_isolation_eros.json" data-text="sourceEros"></a></li>
           <li><a href="data/everhart27_isolation_apophis.json" data-text="sourceApophis"></a></li>
@@ -3762,19 +3779,20 @@
     </footer>
   </main>
   <script>
-    // The static lab log remains readable independently of the experiment scripts.
+    // Static localized sections remain readable independently of the experiment scripts.
     (() => {
       const language = document.getElementById("lang");
       const labels = document.querySelectorAll("[data-lab-log-lang]");
 
-      function showLabLog(languageCode) {
+      function showStaticLanguage(languageCode) {
+        document.documentElement.lang = languageCode;
         for (const label of labels) label.hidden = label.lang !== languageCode;
       }
 
       const requested = new URLSearchParams(location.search).get("lang");
       language.value = requested === "ru" || requested === "de" ? requested : "en";
-      showLabLog(language.value);
-      language.addEventListener("change", () => showLabLog(language.value));
+      showStaticLanguage(language.value);
+      language.addEventListener("change", () => showStaticLanguage(language.value));
     })();
   </script>
 </body>

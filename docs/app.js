@@ -180,6 +180,7 @@
     document.title = lex.title + " · Orbit Encounter Lab";
     for (const node of document.querySelectorAll("[data-text]")) node.textContent = lex[node.dataset.text];
     for (const node of document.querySelectorAll("[data-label]")) node.setAttribute("aria-label", lex[node.dataset.label]);
+    for (const img of document.querySelectorAll("img[data-alt]")) img.alt = lex[img.dataset.alt];
     drawEncounter(lex);
     document.getElementById("step-chart").replaceChildren(createBars(data.steps.map(([count, delta], index) => ({
       name: lex.steps[index], magnitude: count, value: number(count) + " · " + number(delta, 3, true) + " " + mmUnit,
