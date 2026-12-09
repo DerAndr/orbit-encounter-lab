@@ -2,6 +2,16 @@
 
 Numerical experiments on the nominal trajectories of 433 Eros and 99942 Apophis. The [project site](https://derandr.github.io/orbit-encounter-lab/) presents archived results and their limitations.
 
+## Website and translation versions
+
+The [site footer](https://derandr.github.io/orbit-encounter-lab/#site-release) shows the GitHub Pages release and the revisions of the English, Russian, and German editions. The numbers are maintained in the `site-release` section of [`docs/index.html`](docs/index.html). The first numbered site release is `1.0.0`.
+
+- Develop the project and revise the source website text in English first. When English website content changes, increment its revision and set its source revision to the same number.
+- Update translations after the English source is ready. For each updated translation, increment its own revision and record the English revision it was checked against. A translation that has yet to be updated keeps both of its previous numbers.
+- Increment the site version for each GitHub Pages release, including a translation-only release. The site version is independent of the Python package version. When changing a number, update both its displayed text and the corresponding `data` element's `value` attribute.
+
+Run `python tests/check_site.py` with Playwright and Chromium installed to check the site.
+
 ## Install
 
 Use Linux x86-64 or WSL2 x86-64 with Python 3.11 or newer. The native collocation implementation uses the platform's C `long double`. The reference runs used 64-bit significands. On Ubuntu 24.04, install the compiler and venv support first with `sudo apt-get update && sudo apt-get install build-essential python3-venv`.

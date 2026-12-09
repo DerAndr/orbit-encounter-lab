@@ -175,6 +175,12 @@ td { font-variant-numeric: tabular-nums; color: var(--muted); }
 footer { border-top: 1px solid var(--line); background: var(--surface); }
 .foot { padding-block: 2.5rem 3rem; display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem 3rem; }
 .foot h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: .7rem; }
+.site-release { border-top: 1px solid var(--line); padding-block: .9rem 1.5rem; }
+.site-release summary { cursor: pointer; font-weight: 650; }
+.site-release p { margin-block: .65rem; }
+.site-release table { max-width: 42rem; }
+.site-release th { overflow-wrap: anywhere; }
+.site-release data { font-variant-numeric: tabular-nums; }
 .source-links { margin: 0; padding: 0; list-style: none; display: grid; gap: .36rem; align-content: start; }
 .gpu-chart { padding: .8rem 1rem 1rem; margin-top: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: .2rem; }
 .clock-equation { margin-top: .8rem; }

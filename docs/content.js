@@ -97,7 +97,7 @@ window.orbitContent = {
   },
   de: {
     adaptiveTitle: "Lokale Schrittannahme durch Schritthalbierung",
-    adaptiveText: "Vom selben Anfangszustand führt ein voller Schritt der Länge h zur gleichen Epoche wie zwei Halbschritte. Die euklidischen Abweichungen für Position und Geschwindigkeit werden durch ihre jeweiligen Toleranzen Bᵣ und Bᵥ geteilt. Bei erfolgreicher Rechnung und R ≤ 1 werden Zustand und dichter Output des vollen Schritts übernommen. R misst die lokale Übereinstimmung beider Schrittberechnungen.",
+    adaptiveText: "Vom selben Anfangszustand führt ein voller Schritt der Länge h zur gleichen Epoche wie zwei Halbschritte. Die euklidischen Abweichungen für Position und Geschwindigkeit werden durch ihre jeweiligen Toleranzen Bᵣ und Bᵥ geteilt. Bei erfolgreicher Rechnung und R ≤ 1 werden Zustand und dichte Interpolation des vollen Schritts übernommen. R misst die lokale Übereinstimmung beider Schrittberechnungen.",
     dopTitle: "Derselbe explizite Schritt auf CPU und GPU",
     dopText: "Im gepaarten Benchmark wird jeder Klon ℓ mit demselben 12-stufigen DOP853-Verfahren propagiert. Der Zustand y enthält Position und Geschwindigkeit, und f liefert ihre Ableitungen. Die Koeffizienten aᵢⱼ, bᵢ und cᵢ sowie die vorgegebenen Zeitpunkte sind für alle Klone gleich. Jede Stufe kᵢ verwendet frühere Stufen desselben Klons. OpenMP verteilt die Klone auf CPU-Threads. CUDA weist jedem GPU-Thread einen Klon zu.",
     samplingScope: "Die archivierte Klonrechnung verwendet historische Bahndaten und ein festgelegtes Ereigniskriterium. Der rohe Trefferanteil beschreibt die Stichprobe aus der Vorschlagsverteilung. Die gewichtete Schätzung gilt für die modellierte Zielverteilung. Das aktuelle Einschlagsrisiko lässt sich daraus nicht ableiten.",

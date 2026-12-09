@@ -172,6 +172,35 @@ class SiteTest(unittest.TestCase):
                 expect(image).not_to_have_attribute("alt", english_alt)
             expect(image).to_have_accessible_name(image.get_attribute("alt"))
 
+    def test_site_and_language_versions_without_javascript(self):
+        page = self.page(java_script_enabled=False)
+        self.visit(page, "en", "site-release")
+        release = page.locator("#site-release")
+        expect(release.locator("summary data")).to_have_attribute("value", re.compile(r"^\d+\.\d+\.\d+$"))
+        release.locator("summary").click()
+        rows = release.locator("tbody tr")
+        expect(rows).to_have_count(3)
+        english = int(release.locator("tr[data-edition='en'] td data").first.get_attribute("value"))
+        for locale in LANGS:
+            row = release.locator(f"tr[data-edition='{locale}']")
+            values = row.locator("data")
+            expect(values).to_have_count(2)
+            numbers = values.all_text_contents()
+            for value, number in zip(values.all(), numbers):
+                expect(value).to_have_attribute("value", number)
+            revision, source = map(int, numbers)
+            self.assertGreaterEqual(revision, 1)
+            self.assertGreaterEqual(source, 1)
+            self.assertLessEqual(source, english)
+            if locale == "en":
+                self.assertEqual(source, revision)
+
+    def test_german_terminology_and_version_label(self):
+        page = self.page()
+        self.visit(page, "de", "wave2")
+        expect(page.locator("#wave2").get_by_role("heading", name=re.compile("Bernstein-Schranken"))).to_be_visible()
+        expect(page.locator("#site-release summary")).to_contain_text("Website-Version", use_inner_text=True)
+
     def test_new_sections_direct_links_and_language_switch(self):
         page = self.page()
         for lang in LANGS:
