@@ -328,3 +328,45 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 .flow-compact .flow-stage { border-left-color: var(--warm); }
 @media print { .flow-stage { break-inside: avoid; } .table-wrap { overflow: visible; } }
 /* turnover-section:end */
+
+.asteroid-carousel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .55rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.asteroid-carousel-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .55rem;
+  max-width: 53rem;
+  margin: 0 auto .65rem;
+}
+.asteroid-carousel-controls button {
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--control-line);
+  border-radius: .2rem;
+  background: var(--paper);
+  color: var(--blue);
+  font: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.asteroid-carousel-controls button:hover { background: var(--surface-hover); }
+.asteroid-carousel-controls button:first-child { justify-self: start; }
+.asteroid-carousel-controls button:nth-of-type(2) { justify-self: end; }
+.asteroid-carousel-controls [data-carousel-position] { color: var(--muted); font-variant-numeric: tabular-nums; }
+.asteroid-carousel-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.asteroid-carousel.is-interactive .asteroid-carousel-figures { display: block; max-width: 53rem; margin-inline: auto; }
+.asteroid-carousel-figures figure { padding: clamp(.55rem, 2vw, 1.15rem); border: 1px solid var(--line); background: var(--paper); }
+.asteroid-carousel-figures figcaption { margin-bottom: .35rem; }
+.asteroid-carousel-figures img { display: block; width: 100%; height: auto; }
+@media (max-width: 47rem) {
+  .asteroid-carousel-figures { grid-template-columns: minmax(0, 1fr); }
+}
+
+.home-uncertainty-figure { max-width: 53rem; margin-inline: auto; }

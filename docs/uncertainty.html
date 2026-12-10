@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How modeled spin variation at Apophis's 2029 Earth flyby changes the range of later Earth encounters.">
+  <title>Uncertainty after a close encounter · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="content.js?v=15" defer></script>
+  <script src="site.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html" aria-current="location"><span data-wave-text="calculationsNav">Calculations</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="asteroids.html"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" data-wave-text="optionEn">English</option><option value="ru" data-wave-text="optionRu">Russian</option><option value="de" data-wave-text="optionDe">German</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title data-wave-text="uncertaintyTitle">Uncertainty after a close encounter</h1>
+    </header>
+    <article class="shell research-article">
+      <p data-wave-text="uncertaintyLead">In the Apophis experiment, different modeled rotations during the 2029 Earth flyby lead to different amounts of thermal recoil afterward. Across the six attitude and shape variants, the tested recoil coefficients give a span of 11.80 km in the minimum geocentric distance in 2036.</p>
+
+      <section id="spin">
+        <h2 data-wave-text="uncertaintySpin">How the flyby changes thermal recoil</h2>
+        <p data-wave-text="uncertaintySpinText">Earth's gravitational torque changes the asteroid's spin. The study integrates 128 initial rotational phases for each of six variants and maps the resulting rotation to A₂, the transverse coefficient of the Yarkovsky acceleration. The dashed line marks zero change from the frozen pre-flyby JPL solution 220 coefficient, −2.90177 × 10⁻¹⁴ au/day².</p>
+        <figure class="research-figure">
+          <a href="data/uncertainty/apophis-phase-ranges.svg"><img src="data/uncertainty/apophis-phase-ranges.svg" alt="Six horizontal intervals from the minimum to the maximum sampled transverse coefficient change." data-wave-alt="uncertaintySpinAlt"></a>
+          <figcaption><span data-wave-text="uncertaintySpinCaption">Each line joins the two sampled extrema for one variant. The endpoints summarize a finite sweep of rotational phases.</span> <a href="data/uncertainty/apophis-phase-ranges.csv" data-wave-text="uncertaintyPhaseData">Phase ranges (CSV)</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="range-response">
+        <h2 data-wave-text="uncertaintyResponse">How the coefficient changes the 2036 encounter</h2>
+        <p data-wave-text="uncertaintyResponseText">The orbital runs start from one barycentric state at April 15, 2029, 00:00 TDB and vary only the post-flyby transverse coefficient. The plot measures the change in each run's own minimum distance from Earth's center, relative to 46,335,993.10 km with the pre-flyby coefficient retained. Negative values indicate a closer modeled encounter.</p>
+        <figure class="research-figure">
+          <a href="data/uncertainty/apophis-2036-response.svg"><img src="data/uncertainty/apophis-2036-response.svg" alt="Modeled 2036 geocentric minimum falls as the post-flyby transverse coefficient increases over the plotted range." data-wave-alt="uncertaintyResponseAlt"></a>
+          <figcaption><span data-wave-text="uncertaintyResponseCaption">Circles show selected input percentiles of the nominal rotational-phase sample. Diamonds mark the two endpoints across all six variants. The square marks the unchanged coefficient. The separate zero-coefficient control is included in the CSV.</span> <a href="data/uncertainty/apophis-2036-response.csv" data-wave-text="uncertaintyResponseData">2036 response (CSV)</a></figcaption>
+        </figure>
+        <div class="table-wrap compact-table">
+          <table>
+            <caption data-wave-text="uncertaintyResponseTable">Spread in minimum geocentric distance in 2036</caption>
+            <thead>
+              <tr><th scope="col" data-wave-text="uncertaintyEndpoints">Compared coefficient values</th><th scope="col" data-wave-text="uncertaintySpan">Distance span (km)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" data-wave-text="uncertaintyMid">5th to 95th input percentiles, nominal phases</th><td><span data-number="6.580353185534477" data-digits="2">6.58</span></td></tr>
+              <tr><th scope="row" data-wave-text="uncertaintyNominal">Sample extrema, nominal phases</th><td><span data-number="7.189803548157215" data-digits="2">7.19</span></td></tr>
+              <tr><th scope="row" data-wave-text="uncertaintyEnvelope">Sample extrema across six variants</th><td><span data-number="11.804819792509079" data-digits="2">11.80</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="later-encounters">
+        <h2 data-wave-text="uncertaintyLater">Range dispersion at later encounters</h2>
+        <p data-wave-text="uncertaintyLaterText">For the nominal rotational-phase cases, the sampled minimum-distance span is 7.19 km in 2036, 26.19 km in 2044, and 51.81 km in 2051. The DE441 propagation with asteroid perturbers supplies the 2036 result. The later results use DE442s and a force model without those perturbers.</p>
+        <figure class="research-figure">
+          <a href="data/uncertainty/apophis-encounter-spans.svg"><img src="data/uncertainty/apophis-encounter-spans.svg" alt="Separate encounter bars show nominal spans for 2036, 2044 and 2051, and six-variant spans for 2036 and 2051." data-wave-alt="uncertaintyLaterAlt"></a>
+          <figcaption><span data-wave-text="uncertaintyLaterCaption">Each bar is a maximum-minus-minimum range across selected coefficient values for one encounter. The six-variant span reaches 85.06 km in 2051.</span> <a href="data/uncertainty/apophis-encounter-spans.csv" data-wave-text="uncertaintyLaterData">Encounter spans (CSV)</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="scope">
+        <h2 data-wave-text="uncertaintyScope">What the ranges represent</h2>
+        <p data-wave-text="uncertaintyScopeText">These ranges describe sensitivity to the tested post-flyby coefficient at a fixed initial orbit. An orbital confidence region would also require propagating uncertainty in the fitted orbit and assigning probability weights to the physical models. The separate GM3 resonant-return searches compare candidate trajectories under a fixed search budget.</p>
+        <ul class="research-links">
+          <li><a href="apophis.html"><span data-wave-text="uncertaintyApophis">Apophis encounter record</span></a></li>
+          <li><a href="returns.html"><span data-wave-text="returnsTitle">Resonant return searches</span></a></li>
+          <li><a href="data/uncertainty/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
+          <li><a href="data/uncertainty/plot.py" data-wave-text="uncertaintyRebuild">Figure rebuild script</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>

@@ -439,6 +439,34 @@ class SiteTest(unittest.TestCase):
                     self.assertEqual(dataset.status, 200)
                     self.assertGreater(len(dataset.text().splitlines()), 1)
 
+    def test_home_asteroid_carousel_and_uncertainty(self):
+        page = self.page()
+        page.goto(f"{self.base_url}?lang=en#post-encounter")
+        carousel = page.locator("#asteroid-carousel")
+        slides = carousel.locator("figure")
+        expect(slides).to_have_count(6)
+        expect(carousel.locator("figure:visible a")).to_have_text("433 Eros")
+        next_button = carousel.get_by_role("button", name="Next asteroid")
+        next_button.click()
+        expect(carousel.locator("figure:visible a")).to_have_attribute("href", "apophis.html")
+        next_button.press("ArrowLeft")
+        expect(next_button).to_be_focused()
+        expect(carousel.locator("figure:visible a")).to_have_text("433 Eros")
+        expect(page.locator("#turnover")).to_be_hidden()
+        page.locator("#lang").select_option("de")
+        uncertainty = page.locator("#post-encounter")
+        expect(uncertainty.locator("img")).to_be_visible()
+        uncertainty.get_by_role("heading").get_by_role("link").click()
+        expect(page.locator("html")).to_have_attribute("lang", "de")
+        expect(page.locator("figure img")).to_have_count(3)
+        for img in page.locator("figure img").all():
+            img.scroll_into_view_if_needed()
+            self.assertTrue(img.evaluate("(img) => img.complete && img.naturalWidth > 0"))
+        for csv in page.locator('a[href$=".csv"]').all():
+            self.assertTrue(page.request.get(csv.evaluate("(a) => a.href")).ok)
+        page.locator("#lang").select_option("ru")
+        expect(page.get_by_role("heading", level=1)).to_contain_text(re.compile(r"[\u0400-\u052f]"))
+
     def test_returning_to_english_restores_source_copy(self):
         page = self.page()
         for route in ("", "calculations.html", "asteroids.html", "optical.html", "returns.html", "validation.html", "encounters.html",

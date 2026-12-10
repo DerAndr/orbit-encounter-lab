@@ -7,15 +7,16 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=14" defer></script>
+  <script src="content.js?v=15" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
   <script src="apophis-clock.js?v=3" defer></script>
   <script src="app.js?v=6" defer></script>
-  <script src="site.js?v=4" defer></script>
+  <script src="site.js?v=5" defer></script>
+  <script src="carousel.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-text="skip">Skip to content</a>
@@ -68,6 +69,54 @@
           </figcaption>
         </figure>
       </div>
+    </section>
+    <section class="shell section asteroid-carousel" id="asteroid-carousel" aria-labelledby="asteroid-carousel-title">
+      <header class="asteroid-carousel-header">
+        <h2 id="asteroid-carousel-title" data-carousel-text="title">Asteroid studies</h2>
+        <a href="uncertainty.html" data-carousel-text="uncertainty">Post-encounter uncertainty</a>
+      </header>
+      <div class="asteroid-carousel-controls" data-carousel-controls hidden>
+        <button type="button" data-carousel-text="previous" aria-controls="asteroid-carousel-figures">Previous asteroid</button>
+        <span data-carousel-position aria-hidden="true"></span>
+        <button type="button" data-carousel-text="next" aria-controls="asteroid-carousel-figures">Next asteroid</button>
+        <span class="sr" role="status" aria-atomic="true" data-carousel-status></span>
+      </div>
+      <div class="asteroid-carousel-figures" id="asteroid-carousel-figures">
+        <figure>
+          <figcaption><h3><a href="eros.html" data-wave-text="erosName">433 Eros</a></h3></figcaption>
+          <img src="data/asteroids/eros-minima.svg" width="1040" height="499" loading="lazy" data-wave-alt="erosMinimaAlt" alt="Five geocentric distance minima for 433 Eros from 2005 to 2012 on a logarithmic scale.">
+        </figure>
+        <figure>
+          <figcaption><h3><a href="apophis.html" data-wave-text="apophisName">99942 Apophis</a></h3></figcaption>
+          <img src="data/asteroids/apophis-minima.svg" width="1040" height="499" loading="lazy" data-wave-alt="apophisMinimaAlt" alt="Seventeen geocentric distance minima for Apophis, with the 2029 and 2036 encounters highlighted.">
+        </figure>
+        <figure>
+          <figcaption><h3><a href="2013-gm3.html">2013 GM3</a></h3></figcaption>
+          <img src="data/asteroids/gm3-optical-errors.svg" width="1040" height="514" loading="lazy" data-wave-alt="gm3ObjectErrorsAlt" alt="Great-circle forecast errors for two Newtonian WLS fits of 2013 GM3.">
+        </figure>
+        <figure>
+          <figcaption><h3><a href="2022-sx55.html">2022 SX55</a></h3></figcaption>
+          <img src="data/asteroids/sx55-ensemble.svg" width="1040" height="485" loading="lazy" data-wave-alt="sx55ObjectEnsembleAlt" alt="Counts of shared impacts, shared misses, losses, and gains for 2022 SX55.">
+        </figure>
+        <figure>
+          <figcaption><h3><a href="2024-yr4.html">2024 YR4</a></h3></figcaption>
+          <img src="data/asteroids/yr4-optical-errors.svg" width="1040" height="514" loading="lazy" data-wave-alt="yr4ObjectErrorsAlt" alt="Great-circle forecast errors for two Newtonian WLS fits of 2024 YR4.">
+        </figure>
+        <figure>
+          <figcaption><h3><a href="2026-os.html">2026 OS</a></h3></figcaption>
+          <img src="data/asteroids/os2026-ensemble.svg" width="1040" height="485" loading="lazy" data-wave-alt="osObjectEnsembleAlt" alt="Weighted model probability by force model for 2026 OS, with one standard error.">
+        </figure>
+      </div>
+    </section>
+    <section class="shell section" id="post-encounter" aria-labelledby="post-encounter-title">
+      <div class="section-head">
+        <h2 id="post-encounter-title"><a href="uncertainty.html" data-wave-text="uncertaintyTitle">Uncertainty after a close encounter</a></h2>
+        <p data-wave-text="uncertaintyLead">In the Apophis experiment, different modeled rotations during the 2029 Earth flyby lead to different amounts of thermal recoil afterward. Across the six attitude and shape variants, the tested recoil coefficients give a span of 11.80 km in the minimum geocentric distance in 2036.</p>
+      </div>
+      <figure class="research-figure home-uncertainty-figure">
+        <img src="data/uncertainty/apophis-encounter-spans.svg" loading="lazy" alt="Separate encounter bars show nominal spans for 2036, 2044 and 2051, and six-variant spans for 2036 and 2051." data-wave-alt="uncertaintyLaterAlt">
+        <figcaption><span data-wave-text="uncertaintyLaterCaption">Each bar is a maximum-minus-minimum range across selected coefficient values for one encounter. The public aggregate gives the six-variant span for 2036 and 2051.</span> <a href="data/uncertainty/apophis-encounter-spans.csv" data-wave-text="uncertaintyLaterData">Encounter spans (CSV)</a></figcaption>
+      </figure>
     </section>
     <section class="shell section" id="latest" aria-labelledby="latest-title">
       <div class="section-head">
@@ -3816,7 +3865,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.3.0">1.3.0</data>
+          <data value="1.4.0">1.4.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -3846,18 +3895,18 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="5">5</data></td>
-              <td><data value="5">5</data></td>
+              <td><data value="6">6</data></td>
+              <td><data value="6">6</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="5">5</data></td>
-              <td><data value="5">5</data></td>
+              <td><data value="6">6</data></td>
+              <td><data value="6">6</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="5">5</data></td>
-              <td><data value="5">5</data></td>
+              <td><data value="6">6</data></td>
+              <td><data value="6">6</data></td>
             </tr>
           </tbody>
         </table>

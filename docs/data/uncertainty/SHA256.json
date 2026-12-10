@@ -1,0 +1,14 @@
+{
+  "generated_sha256": {
+    "apophis-2036-response.csv": "365fcb47763ed78b393b0ec321e08a691aadfdb6b024459ebbce853f01d2d37b",
+    "apophis-2036-response.svg": "5798cd317ead8776752c1efa8ced888db6034ba8abfbc6659cf4ba17200be6a3",
+    "apophis-encounter-spans.csv": "e34255f573b708256d7853d22dc5d658f93761b2041af22258b769e10fab4666",
+    "apophis-encounter-spans.svg": "966ea5eee5a2a787b2de591c8dbefd40b733fd142c0982e6e95b4769072b6744",
+    "apophis-phase-ranges.csv": "08ff8e263e882a08211f8fd7c9f56c008c0356d699f9c419f919450bcc9f0f99",
+    "apophis-phase-ranges.svg": "85e2ebbfd015f7b30432df75cdef784ac61a620bb5e8913ea93835b5e320e7fe"
+  },
+  "matplotlib_version": "3.11.1",
+  "source_sha256": {
+    "wave2-studies.json": "ec0b899eb7068c7544888a397b64f5a2fbad525416341287d233eb281683c03f"
+  }
+}

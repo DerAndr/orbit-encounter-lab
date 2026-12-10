@@ -50,9 +50,11 @@
     if (titles) document.title = titles.textContent + " · Orbit Encounter Lab";
   }
 
+  const homeOverviewFragments = ["#main", "#results", "#milestones", "#latest", "#asteroid-carousel", "#post-encounter"];
+
   function showHome() {
     // Historic fragment URLs retain the original in-page archive.
-    const overview = !location.hash || ["#main", "#results", "#milestones", "#latest"].includes(location.hash);
+    const overview = !location.hash || homeOverviewFragments.includes(location.hash);
     for (const ids of Object.values(views)) {
       for (const id of ids) {
         const section = document.getElementById(id);
@@ -110,7 +112,7 @@
   if (home) {
     showHome();
     window.addEventListener("hashchange", showHome);
-    if (!location.hash || ["#main", "#results", "#milestones", "#latest"].includes(location.hash)) {
+    if (!location.hash || homeOverviewFragments.includes(location.hash)) {
       indexFragments(document);
       for (const section of document.querySelectorAll(".masthead nav, #results, #milestones")) {
         adaptLinks(section);
