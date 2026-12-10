@@ -7,7 +7,7 @@
   <title>99942 Apophis · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=9">
-  <script src="content.js?v=15" defer></script>
+  <script src="content.js?v=16" defer></script>
   <script src="site.js?v=5" defer></script>
 </head>
 <body>
@@ -43,7 +43,23 @@
       <img src="apophis-flyby-2029.png" width="1404" height="585" alt="Projected path of Apophis past Earth in 2029" data-wave-alt="apophisProjectionAlt">
       <figcaption><span data-wave-text="apophisProjection">Geocentric projection of the 2029 flyby from the JPL reference ephemeris. Earth is shown to scale.</span>
         <a href="data/apophis-flyby-2029.json"><span data-wave-text="projectedTrajectoryData">Trajectory samples (JSON)</span></a></figcaption>
-    </figure><h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/src/orbit_encounter_lab/data/apophis_sbdb.json"><span data-wave-text="nominalOrbitInput">Frozen JPL orbit solution (JSON)</span></a></li><li><a href="https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/apophis/sb-99942-220.tsp"><span data-wave-text="apophisReferenceInput">JPL solution-220 reference (SPK)</span></a></li><li><a href="data/everhart27_isolation_apophis.json"><span data-wave-text="nominalResult">Archived integration (JSON)</span></a></li><li><a href="data/CPU-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li><li><a href="uncertainty.html"><span data-wave-text="uncertaintyTitle">Uncertainty after a close encounter</span></a></li><li><a href="methods.html#apophis-clock"><span data-wave-text="timePrecisionLink">Numerical time precision</span></a></li></ul></article>
+    </figure>
+    <section id="radar-holdout" aria-labelledby="radar-apophis-title">
+      <h2 id="radar-apophis-title" data-wave-text="radarApophisTitle">Apophis radar holdout</h2>
+      <p data-wave-text="radarApophisSplit">We fitted both orbits to 4,650 optical observations through 2020. The second fit also used 46 earlier JPL radar measurements. Both forecasts were scored on the same March 2021 campaign, which supplied three round-trip delays, one Doppler measurement, and 1,888 optical observations.</p>
+      <p data-wave-text="radarApophisFinding">In this gravity-only comparison, adding radar reduced the formal one-way range uncertainty from 30.5–35.5 km to 0.46–1.04 km across the three dates. The observed one-way range RMS error rose from 43.62 to 50.52 km. A tighter refit reproduced this result.</p>
+      <figure class="research-figure">
+        <a href="data/apophis-radar/march-2021-radar-residuals.svg"><img src="data/apophis-radar/march-2021-radar-residuals.svg" alt="For three dates, the second orbit has a greater predicted-minus-observed range. For one date, its Doppler residual is closer to zero." data-wave-alt="radarApophisAlt"></a>
+        <figcaption><span data-wave-text="radarApophisCaption">Error bars show Goldstone measurement uncertainties at one standard deviation. Positive range errors indicate that the predicted range exceeds the measured range.</span>
+          <a href="data/apophis-radar/march-2021-radar-residuals.csv" data-wave-text="radarApophisResiduals">Goldstone residuals (CSV)</a>
+        </figcaption>
+      </figure>
+      <ul class="research-links">
+        <li><a href="data/apophis-radar/march-2021-summary.csv" data-wave-text="radarApophisMetrics">Holdout scores (CSV)</a></li>
+        <li><a href="data/apophis-radar/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
+      </ul>
+    </section>
+    <h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/src/orbit_encounter_lab/data/apophis_sbdb.json"><span data-wave-text="nominalOrbitInput">Frozen JPL orbit solution (JSON)</span></a></li><li><a href="https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/apophis/sb-99942-220.tsp"><span data-wave-text="apophisReferenceInput">JPL solution-220 reference (SPK)</span></a></li><li><a href="data/everhart27_isolation_apophis.json"><span data-wave-text="nominalResult">Archived integration (JSON)</span></a></li><li><a href="data/CPU-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li><li><a href="uncertainty.html"><span data-wave-text="uncertaintyTitle">Post-encounter uncertainty</span></a></li><li><a href="methods.html#apophis-clock"><span data-wave-text="timePrecisionLink">Numerical time precision</span></a></li></ul></article>
   </main>
   <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
 </body>

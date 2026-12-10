@@ -9,7 +9,7 @@
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=9">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=15" defer></script>
+  <script src="content.js?v=16" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
@@ -110,12 +110,12 @@
     </section>
     <section class="shell section" id="post-encounter" aria-labelledby="post-encounter-title">
       <div class="section-head">
-        <h2 id="post-encounter-title"><a href="uncertainty.html" data-wave-text="uncertaintyTitle">Uncertainty after a close encounter</a></h2>
+        <h2 id="post-encounter-title"><a href="uncertainty.html" data-wave-text="uncertaintyTitle">Post-encounter uncertainty</a></h2>
         <p data-wave-text="uncertaintyLead">In the Apophis experiment, different modeled rotations during the 2029 Earth flyby lead to different amounts of thermal recoil afterward. Across the six attitude and shape variants, the tested recoil coefficients give a span of 11.80 km in the minimum geocentric distance in 2036.</p>
       </div>
       <figure class="research-figure home-uncertainty-figure">
-        <img src="data/uncertainty/apophis-encounter-spans.svg" loading="lazy" alt="Separate encounter bars show nominal spans for 2036, 2044 and 2051, and six-variant spans for 2036 and 2051." data-wave-alt="uncertaintyLaterAlt">
-        <figcaption><span data-wave-text="uncertaintyLaterCaption">Each bar is a maximum-minus-minimum range across selected coefficient values for one encounter. The public aggregate gives the six-variant span for 2036 and 2051.</span> <a href="data/uncertainty/apophis-encounter-spans.csv" data-wave-text="uncertaintyLaterData">Encounter spans (CSV)</a></figcaption>
+        <img src="data/uncertainty/apophis-encounter-spans.svg" loading="lazy" alt="Nominal and six-variant distance spans from one DE442s model for the 2036, 2044, and 2051 encounters." data-wave-alt="uncertaintyLaterAlt">
+        <figcaption><span data-wave-text="uncertaintyLaterCaption">Across 21 tested coefficients, tightening the integration changed any individual minimum by at most 0.07 m.</span> <a href="data/uncertainty/apophis-encounter-spans.csv" data-wave-text="uncertaintyLaterData">Encounter spans (CSV)</a></figcaption>
       </figure>
     </section>
     <section class="shell section" id="latest" aria-labelledby="latest-title">
@@ -125,7 +125,7 @@
       <ul class="study-index research-index">
         <li><h3><a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a></h3><p data-wave-text="opticalCard">2013 GM3 and 2024 YR4 predictions scored against later MPC observations.</p></li>
         <li><h3><a href="returns.html" data-wave-text="returnsTitle">Resonant return searches</a></h3><p data-wave-text="returnsCard">Two 117-propagation searches for the archived 2013 GM3 return.</p></li>
-        <li><h3><a href="log.html#wave3-release" data-wave-text="latestLogLink">Latest lab entry</a></h3><p><time datetime="2026-12-10" data-wave-text="latestLogDate">10 December 2026</time></p></li>
+        <li><h3><a href="log.html#apophis-common-model" data-wave-text="latestLogLink">Latest lab entry</a></h3><p><time datetime="2026-12-10" data-wave-text="latestLogDate">10 December 2026</time></p></li>
       </ul>
     </section>
     <section class="milestones" id="milestones" aria-labelledby="milestones-title">
@@ -3392,6 +3392,14 @@
         <span lang="de" data-lab-log-lang hidden>Laborjournal</span>
       </h2>
       <ol class="lab-log-list" role="list">
+        <li id="apophis-common-model">
+          <article>
+            <p class="caption"><time datetime="2026-12-10" data-wave-text="latestLogDate">10 December 2026</time></p>
+            <h3 data-wave-text="apophisCommonLogTitle">Apophis after the 2029 flyby</h3>
+            <p data-wave-text="apophisCommonLogText">We repeated 21 thermal-recoil cases on the same dynamical model. Across six shape and spin variants, the span in minimum distance grew from 11.80 km in 2036 to 85.06 km in 2051.</p>
+            <ul class="research-links"><li><a href="uncertainty.html#later-encounters" data-wave-text="uncertaintyTitle">Post-encounter uncertainty</a></li><li><a href="apophis.html#radar-holdout" data-wave-text="radarApophisTitle">Apophis radar holdout</a></li></ul>
+          </article>
+        </li>
         <li id="wave3-release">
           <article>
             <p class="caption"><time datetime="2026-12-10">
@@ -3865,7 +3873,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.4.0">1.4.0</data>
+          <data value="1.5.0">1.5.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -3895,18 +3903,18 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="6">6</data></td>
-              <td><data value="6">6</data></td>
+              <td><data value="7">7</data></td>
+              <td><data value="7">7</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="6">6</data></td>
-              <td><data value="6">6</data></td>
+              <td><data value="7">7</data></td>
+              <td><data value="7">7</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="6">6</data></td>
-              <td><data value="6">6</data></td>
+              <td><data value="7">7</data></td>
+              <td><data value="7">7</data></td>
             </tr>
           </tbody>
         </table>

@@ -1,0 +1,2596 @@
+{
+  "a1_au_per_day2": 5e-13,
+  "baseline_a2_au_per_day2": -2.901766637153165e-14,
+  "cases": [
+    {
+      "a2_post_au_per_day2": -3.135420268989262e-14,
+      "labels": [
+        "envelope_min",
+        "pole_1sigma_tilt-min"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549886197,
+            "minimum_geocentric_range_km": 46336010.754761115,
+            "offset_from_center_s": 30671.016733058095,
+            "root_r_dot_v_au2_per_day": 1.1275702593849246e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108253058864205,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642675562791,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8044828856,
+            "minimum_geocentric_range_km": 12011927.8103471,
+            "offset_from_center_s": -60092.67867781888,
+            "root_r_dot_v_au2_per_day": 1.2891841457210451e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024028135146558e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211313205108379e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874597947,
+            "minimum_geocentric_range_km": 6207142.299931276,
+            "offset_from_center_s": 7556.526266485485,
+            "root_r_dot_v_au2_per_day": 3.8201185921168945e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956823020147596e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606305812318464e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549886197,
+            "minimum_geocentric_range_km": 46336010.754752785,
+            "offset_from_center_s": 30671.01673326414,
+            "root_r_dot_v_au2_per_day": 1.3823577699190182e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108253058873497,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536426755613077,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8044828856,
+            "minimum_geocentric_range_km": 12011927.810336499,
+            "offset_from_center_s": -60092.67867386577,
+            "root_r_dot_v_au2_per_day": -1.5246593050577406e-20,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024028135339058e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113132050951675e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874597947,
+            "minimum_geocentric_range_km": 6207142.299952827,
+            "offset_from_center_s": 7556.52626909951,
+            "root_r_dot_v_au2_per_day": -1.8973538018496328e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956823020255386e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6063058122875026e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549886197,
+            "minimum_geocentric_range_km": 46336010.754753746,
+            "offset_from_center_s": 30671.016733239736,
+            "root_r_dot_v_au2_per_day": 1.9217483507305566e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108253058871426,
+            "survey_r_dot_v_right_au2_per_day": 0.000215364267556157,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8044828856,
+            "minimum_geocentric_range_km": 12011927.810309995,
+            "offset_from_center_s": -60092.67866398452,
+            "root_r_dot_v_au2_per_day": 9.825582188149884e-20,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302402813597938e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113132050548755e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874597947,
+            "minimum_geocentric_range_km": 6207142.299963597,
+            "offset_from_center_s": 7556.526270378666,
+            "root_r_dot_v_au2_per_day": -2.4953590626111688e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956823020308424e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606305812274725e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.979411210155921e-14,
+      "labels": [
+        "q_000",
+        "nominal_sam-min"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989336,
+            "minimum_geocentric_range_km": 46336008.70478581,
+            "offset_from_center_s": 30671.07861385155,
+            "root_r_dot_v_au2_per_day": 1.4094628242311558e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825563823437,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422746834224,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045146624,
+            "minimum_geocentric_range_km": 12011920.341664568,
+            "offset_from_center_s": -60089.933162073794,
+            "root_r_dot_v_au2_per_day": -4.37069000783219e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302420721331423e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211302653613213e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587481431,
+            "minimum_geocentric_range_km": 6207157.071565204,
+            "offset_from_center_s": 7558.395662823412,
+            "root_r_dot_v_au2_per_day": 9.317362419797304e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395691119217064e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606284870758262e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989336,
+            "minimum_geocentric_range_km": 46336008.704789504,
+            "offset_from_center_s": 30671.07861374404,
+            "root_r_dot_v_au2_per_day": -1.0977546996415732e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825563822964,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642274683995,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804514663,
+            "minimum_geocentric_range_km": 12011920.341634033,
+            "offset_from_center_s": -60089.933150669895,
+            "root_r_dot_v_au2_per_day": 5.268544931921748e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024207214087857e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113026535696017e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587481431,
+            "minimum_geocentric_range_km": 6207157.071567547,
+            "offset_from_center_s": 7558.395663033829,
+            "root_r_dot_v_au2_per_day": -1.5788694136820158e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395691119218211e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606284870758237e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989336,
+            "minimum_geocentric_range_km": 46336008.70478981,
+            "offset_from_center_s": 30671.078613755857,
+            "root_r_dot_v_au2_per_day": -7.508100044462118e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255638228835,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642274684067,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045146624,
+            "minimum_geocentric_range_km": 12011920.34167041,
+            "offset_from_center_s": -60089.9331642346,
+            "root_r_dot_v_au2_per_day": -4.506215279392878e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302420721321594e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113026536240226e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587481431,
+            "minimum_geocentric_range_km": 6207157.071556607,
+            "offset_from_center_s": 7558.3956617345675,
+            "root_r_dot_v_au2_per_day": -1.3823577699190182e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956911192125514e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062848707725065e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.974203477816587e-14,
+      "labels": [
+        "q_005"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549893596,
+            "minimum_geocentric_range_km": 46336008.6363635,
+            "offset_from_center_s": 30671.080679283357,
+            "root_r_dot_v_au2_per_day": -1.6317242695906842e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825572432803,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642261303009,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804515723,
+            "minimum_geocentric_range_km": 12011920.092348244,
+            "offset_from_center_s": -60089.841512522384,
+            "root_r_dot_v_au2_per_day": -9.486769009248164e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302421319117648e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113023013893837e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874821534,
+            "minimum_geocentric_range_km": 6207157.564651322,
+            "offset_from_center_s": 7558.458064492422,
+            "root_r_dot_v_au2_per_day": 1.91260039490021e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395691413538434e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062841717154975e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549893596,
+            "minimum_geocentric_range_km": 46336008.63636127,
+            "offset_from_center_s": 30671.080679375293,
+            "root_r_dot_v_au2_per_day": 1.0516761073109393e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255724329645,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422613026955,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804515723,
+            "minimum_geocentric_range_km": 12011920.092334552,
+            "offset_from_center_s": -60089.84150737529,
+            "root_r_dot_v_au2_per_day": -1.0333801956502464e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024213191593995e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113023013700137e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874821534,
+            "minimum_geocentric_range_km": 6207157.5646504685,
+            "offset_from_center_s": 7558.458064350609,
+            "root_r_dot_v_au2_per_day": -3.4389537658524594e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395691413538316e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606284171716929e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549893596,
+            "minimum_geocentric_range_km": 46336008.636359274,
+            "offset_from_center_s": 30671.08067940307,
+            "root_r_dot_v_au2_per_day": -1.4094628242311558e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255724330263,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422613022425,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804515723,
+            "minimum_geocentric_range_km": 12011920.092326742,
+            "offset_from_center_s": -60089.841504476186,
+            "root_r_dot_v_au2_per_day": -6.945670167485263e-20,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302421319177273e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113023013566608e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874821534,
+            "minimum_geocentric_range_km": 6207157.5646478385,
+            "offset_from_center_s": 7558.458063924556,
+            "root_r_dot_v_au2_per_day": -2.0210206121487606e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956914135370934e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606284171720483e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.961590614450366e-14,
+      "labels": [
+        "q_010"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989418,
+            "minimum_geocentric_range_km": 46336008.47063168,
+            "offset_from_center_s": 30671.085682117882,
+            "root_r_dot_v_au2_per_day": 8.917562868693274e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255932857143,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422288936038,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804518292,
+            "minimum_geocentric_range_km": 12011919.488545086,
+            "offset_from_center_s": -60089.619552444696,
+            "root_r_dot_v_au2_per_day": -1.4941661189565858e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302422766874722e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211301448355481e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587483903,
+            "minimum_geocentric_range_km": 6207158.758883527,
+            "offset_from_center_s": 7558.609198603267,
+            "root_r_dot_v_au2_per_day": 5.192311966668861e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956921263803964e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606282478669227e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989418,
+            "minimum_geocentric_range_km": 46336008.470628664,
+            "offset_from_center_s": 30671.0856822003,
+            "root_r_dot_v_au2_per_day": 1.0814916670542907e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255932861887,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422288930066,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045182927,
+            "minimum_geocentric_range_km": 12011919.488486538,
+            "offset_from_center_s": -60089.6195306078,
+            "root_r_dot_v_au2_per_day": -1.9820570965750628e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024227670191014e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.21130144827036e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587483903,
+            "minimum_geocentric_range_km": 6207158.758897746,
+            "offset_from_center_s": 7558.609200209253,
+            "root_r_dot_v_au2_per_day": 5.251604272976662e-20,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395692126385396e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606282478650925e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989418,
+            "minimum_geocentric_range_km": 46336008.47062498,
+            "offset_from_center_s": 30671.08568229845,
+            "root_r_dot_v_au2_per_day": -2.6291902682773483e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255932866863,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642228892436,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804518292,
+            "minimum_geocentric_range_km": 12011919.488526043,
+            "offset_from_center_s": -60089.619545375615,
+            "root_r_dot_v_au2_per_day": -1.111307226797642e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024227669220765e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113014483283272e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587483903,
+            "minimum_geocentric_range_km": 6207158.758902948,
+            "offset_from_center_s": 7558.60920094203,
+            "root_r_dot_v_au2_per_day": -4.553649124439119e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.39569212638979e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606282478644549e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.9399184684792237e-14,
+      "labels": [
+        "q_025"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989517,
+            "minimum_geocentric_range_km": 46336008.18585846,
+            "offset_from_center_s": 30671.09427833277,
+            "root_r_dot_v_au2_per_day": 9.134403303190375e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825629117304,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536421732052047,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045227067,
+            "minimum_geocentric_range_km": 12011918.45101143,
+            "offset_from_center_s": -60089.23815153794,
+            "root_r_dot_v_au2_per_day": 1.5924219408380846e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024252545837285e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112999825648036e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874869083,
+            "minimum_geocentric_range_km": 6207160.810895239,
+            "offset_from_center_s": 7558.868887575391,
+            "root_r_dot_v_au2_per_day": 2.2836008257975937e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395693351225893e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606279569558586e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989517,
+            "minimum_geocentric_range_km": 46336008.18585909,
+            "offset_from_center_s": 30671.094278288034,
+            "root_r_dot_v_au2_per_day": -2.303929616531697e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108256291171195,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642173205317,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045227067,
+            "minimum_geocentric_range_km": 12011918.45099856,
+            "offset_from_center_s": -60089.23814668115,
+            "root_r_dot_v_au2_per_day": 1.0333801956502464e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024252546215896e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211299982546871e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874869083,
+            "minimum_geocentric_range_km": 6207160.810962558,
+            "offset_from_center_s": 7558.868895882884,
+            "root_r_dot_v_au2_per_day": -3.5575383784680614e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395693351262859e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062795694628575e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989517,
+            "minimum_geocentric_range_km": 46336008.185860075,
+            "offset_from_center_s": 30671.094278289336,
+            "root_r_dot_v_au2_per_day": 1.0055975149803054e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825629117283,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536421732055509,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045227067,
+            "minimum_geocentric_range_km": 12011918.451010449,
+            "offset_from_center_s": -60089.23815116307,
+            "root_r_dot_v_au2_per_day": -1.650020181251377e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024252545913193e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112999825634134e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874869083,
+            "minimum_geocentric_range_km": 6207160.810896276,
+            "offset_from_center_s": 7558.868887614682,
+            "root_r_dot_v_au2_per_day": 2.7460808149984417e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956933512257456e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062795695576086e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.879186674227087e-14,
+      "labels": [
+        "q_050"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989796,
+            "minimum_geocentric_range_km": 46336007.38782946,
+            "offset_from_center_s": 30671.11836770501,
+            "root_r_dot_v_au2_per_day": -4.391018798566293e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108257295287207,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536420171482204,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804535077,
+            "minimum_geocentric_range_km": 12011915.543566223,
+            "offset_from_center_s": -60088.16936513837,
+            "root_r_dot_v_au2_per_day": 1.633079522306291e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024322258283208e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112958750285896e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587495331,
+            "minimum_geocentric_range_km": 6207166.56126368,
+            "offset_from_center_s": 7559.596616329168,
+            "root_r_dot_v_au2_per_day": 6.911788849595091e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395696783624488e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606271417335258e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989796,
+            "minimum_geocentric_range_km": 46336007.38783272,
+            "offset_from_center_s": 30671.11836759489,
+            "root_r_dot_v_au2_per_day": -1.4094628242311558e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825729528231,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536420171487723,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804535077,
+            "minimum_geocentric_range_km": 12011915.543552523,
+            "offset_from_center_s": -60088.16935999158,
+            "root_r_dot_v_au2_per_day": 1.6737371037744975e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024322258656096e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112958750064566e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587495331,
+            "minimum_geocentric_range_km": 6207166.561243136,
+            "offset_from_center_s": 7559.596613719901,
+            "root_r_dot_v_au2_per_day": 5.280403393183308e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395696783612403e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062714173649216e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989796,
+            "minimum_geocentric_range_km": 46336007.387840174,
+            "offset_from_center_s": 30671.118367391762,
+            "root_r_dot_v_au2_per_day": -1.7103289270958832e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.000251082572952769,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642017150024,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804535077,
+            "minimum_geocentric_range_km": 12011915.543568347,
+            "offset_from_center_s": -60088.16936601894,
+            "root_r_dot_v_au2_per_day": -2.112500170452225e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024322258190604e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112958750297704e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587495331,
+            "minimum_geocentric_range_km": 6207166.561256102,
+            "offset_from_center_s": 7559.5966154431435,
+            "root_r_dot_v_au2_per_day": 2.7545511444709847e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395696783617941e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062714173457576e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.6680045945875434e-14,
+      "labels": [
+        "q_075"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549907655,
+            "minimum_geocentric_range_km": 46336004.612904936,
+            "offset_from_center_s": 30671.202132066934,
+            "root_r_dot_v_au2_per_day": 8.971772977317549e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108260786826383,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153641474501972,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045780915,
+            "minimum_geocentric_range_km": 12011905.433555465,
+            "offset_from_center_s": -60084.45289725784,
+            "root_r_dot_v_au2_per_day": -2.0718425889840186e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302456466802064e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112815919618897e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875246194,
+            "minimum_geocentric_range_km": 6207186.556882887,
+            "offset_from_center_s": 7562.127136192223,
+            "root_r_dot_v_au2_per_day": -5.404070203482436e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395708719006081e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606243069811918e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549907655,
+            "minimum_geocentric_range_km": 46336004.61289255,
+            "offset_from_center_s": 30671.202132363986,
+            "root_r_dot_v_au2_per_day": -6.505213034913027e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108260786839404,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536414744997265,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045780915,
+            "minimum_geocentric_range_km": 12011905.433540495,
+            "offset_from_center_s": -60084.452891624765,
+            "root_r_dot_v_au2_per_day": -7.318364664277155e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302456466834818e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211281591941216e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875246194,
+            "minimum_geocentric_range_km": 6207186.556883283,
+            "offset_from_center_s": 7562.127136176798,
+            "root_r_dot_v_au2_per_day": -5.336307567702092e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3957087190089296e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606243069813821e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549907655,
+            "minimum_geocentric_range_km": 46336004.61289058,
+            "offset_from_center_s": 30671.20213243873,
+            "root_r_dot_v_au2_per_day": 1.0625181290357943e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108260786842445,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536414744994205,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045780915,
+            "minimum_geocentric_range_km": 12011905.433554253,
+            "offset_from_center_s": -60084.45289675183,
+            "root_r_dot_v_au2_per_day": 1.4179331537036988e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302456466797762e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211281591958243e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875246194,
+            "minimum_geocentric_range_km": 6207186.556871512,
+            "offset_from_center_s": 7562.127134806937,
+            "root_r_dot_v_au2_per_day": -1.7669107279724705e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395708719000267e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606243069828703e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.513662747533056e-14,
+      "labels": [
+        "q_090"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991474,
+            "minimum_geocentric_range_km": 46336002.584836654,
+            "offset_from_center_s": 30671.263351589158,
+            "root_r_dot_v_au2_per_day": 1.1492543028346347e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108263338629997,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536410779065854,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046095287,
+            "minimum_geocentric_range_km": 12011898.044682505,
+            "offset_from_center_s": -60081.736731841964,
+            "root_r_dot_v_au2_per_day": -1.1418004128987969e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024741832430142e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211271153225552e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587546025,
+            "minimum_geocentric_range_km": 6207201.1706105,
+            "offset_from_center_s": 7563.9765633296865,
+            "root_r_dot_v_au2_per_day": -2.5360166440793752e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3957174419317124e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606222352134996e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991474,
+            "minimum_geocentric_range_km": 46336002.58483697,
+            "offset_from_center_s": 30671.263351573427,
+            "root_r_dot_v_au2_per_day": -1.951563910473908e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108263338629184,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536410779066326,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046095287,
+            "minimum_geocentric_range_km": 12011898.044651253,
+            "offset_from_center_s": -60081.73672016473,
+            "root_r_dot_v_au2_per_day": -1.2502206301473473e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024741833152492e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112711531813935e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587546025,
+            "minimum_geocentric_range_km": 6207201.170616924,
+            "offset_from_center_s": 7563.976564037984,
+            "root_r_dot_v_au2_per_day": -3.892963425580764e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395717441933588e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606222352124476e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991474,
+            "minimum_geocentric_range_km": 46336002.58484455,
+            "offset_from_center_s": 30671.26335136961,
+            "root_r_dot_v_au2_per_day": 1.0299920638612292e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108263338619513,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536410779079848,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046095287,
+            "minimum_geocentric_range_km": 12011898.044690523,
+            "offset_from_center_s": -60081.736734827326,
+            "root_r_dot_v_au2_per_day": -3.654100134455052e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024741832141477e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112711532393292e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587546025,
+            "minimum_geocentric_range_km": 6207201.17055461,
+            "offset_from_center_s": 7563.976556358827,
+            "root_r_dot_v_au2_per_day": 3.8116482626443515e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395717441898567e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606222352214263e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.473417148405289e-14,
+      "labels": [
+        "q_095"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549916586,
+            "minimum_geocentric_range_km": 46336002.056017146,
+            "offset_from_center_s": 30671.279314672684,
+            "root_r_dot_v_au2_per_day": -2.927345865710862e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108264004018125,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536409744938567,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804617726,
+            "minimum_geocentric_range_km": 12011896.11798913,
+            "offset_from_center_s": -60081.028475940446,
+            "root_r_dot_v_au2_per_day": -5.776764700274328e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302478802910982e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211268431262738e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587551607,
+            "minimum_geocentric_range_km": 6207204.9812295865,
+            "offset_from_center_s": 7564.458813588484,
+            "root_r_dot_v_au2_per_day": 1.7381116077658243e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395719716482656e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062169498739474e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549916586,
+            "minimum_geocentric_range_km": 46336002.05601333,
+            "offset_from_center_s": 30671.279314762545,
+            "root_r_dot_v_au2_per_day": 1.5720931501039814e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826400402024,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153640974493388,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804617726,
+            "minimum_geocentric_range_km": 12011896.11798279,
+            "offset_from_center_s": -60081.02847360621,
+            "root_r_dot_v_au2_per_day": -1.748276003132876e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302478802925314e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112684312530884e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587551607,
+            "minimum_geocentric_range_km": 6207204.981235426,
+            "offset_from_center_s": 7564.458814339142,
+            "root_r_dot_v_au2_per_day": 8.622795403048777e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395719716487446e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062169498670485e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549916586,
+            "minimum_geocentric_range_km": 46336002.05601169,
+            "offset_from_center_s": 30671.27931478879,
+            "root_r_dot_v_au2_per_day": -1.3118846287074604e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826400402246,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536409744929593,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804617726,
+            "minimum_geocentric_range_km": 12011896.117985312,
+            "offset_from_center_s": -60081.02847450375,
+            "root_r_dot_v_au2_per_day": -7.216720710606639e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302478802920764e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112684312574865e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587551607,
+            "minimum_geocentric_range_km": 6207204.9812690215,
+            "offset_from_center_s": 7564.458818492312,
+            "root_r_dot_v_au2_per_day": -2.337810934421869e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395719716506688e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062169498158e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.4322427080684708e-14,
+      "labels": [
+        "q_100",
+        "nominal_sam-max"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549918476,
+            "minimum_geocentric_range_km": 46336001.51497842,
+            "offset_from_center_s": 30671.295646510123,
+            "root_r_dot_v_au2_per_day": 4.607859233063394e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108264684775604,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153640868692033,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804626113,
+            "minimum_geocentric_range_km": 12011894.146816112,
+            "offset_from_center_s": -60080.30386946814,
+            "root_r_dot_v_au2_per_day": -1.9109063290057016e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024835292299502e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112656464601274e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587557317,
+            "minimum_geocentric_range_km": 6207208.879811645,
+            "offset_from_center_s": 7564.952196202123,
+            "root_r_dot_v_au2_per_day": 3.0069669627527662e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395722043544755e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606211422908442e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549918476,
+            "minimum_geocentric_range_km": 46336001.514979206,
+            "offset_from_center_s": 30671.295646471983,
+            "root_r_dot_v_au2_per_day": 3.7947076036992655e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826468477456,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153640868692375,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046261123,
+            "minimum_geocentric_range_km": 12011894.146831488,
+            "offset_from_center_s": -60080.303875099984,
+            "root_r_dot_v_au2_per_day": 1.4738373282224826e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024835291901952e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112656464801102e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587557317,
+            "minimum_geocentric_range_km": 6207208.879762492,
+            "offset_from_center_s": 7564.952190117671,
+            "root_r_dot_v_au2_per_day": 1.7414997395548415e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395722043517131e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606211422977011e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549918476,
+            "minimum_geocentric_range_km": 46336001.51498545,
+            "offset_from_center_s": 30671.29564631321,
+            "root_r_dot_v_au2_per_day": 1.328147661294743e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826468476669,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536408686931885,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046261123,
+            "minimum_geocentric_range_km": 12011894.146841168,
+            "offset_from_center_s": -60080.30387875574,
+            "root_r_dot_v_au2_per_day": 3.3203691532368573e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024835291677665e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112656464955872e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587557317,
+            "minimum_geocentric_range_km": 6207208.879746553,
+            "offset_from_center_s": 7564.952188109805,
+            "root_r_dot_v_au2_per_day": 2.4292904927253334e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395722043506109e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606211422998942e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.901766637153165e-14,
+      "labels": [
+        "baseline_pre220"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989692,
+            "minimum_geocentric_range_km": 46336007.68453412,
+            "offset_from_center_s": 30671.109411318965,
+            "root_r_dot_v_au2_per_day": -1.8350121769317163e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825692195955,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536420751696472,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045304776,
+            "minimum_geocentric_range_km": 12011916.624563908,
+            "offset_from_center_s": -60088.56674337111,
+            "root_r_dot_v_au2_per_day": 1.0994487655360818e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024296339033727e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112974022253333e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874921996,
+            "minimum_geocentric_range_km": 6207164.423274135,
+            "offset_from_center_s": 7559.3260464244595,
+            "root_r_dot_v_au2_per_day": -1.9820570965750628e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395695507455988e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606274448337307e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989692,
+            "minimum_geocentric_range_km": 46336007.68454289,
+            "offset_from_center_s": 30671.109411110156,
+            "root_r_dot_v_au2_per_day": -1.951563910473908e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825692195182,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536420751712903,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045304776,
+            "minimum_geocentric_range_km": 12011916.624550564,
+            "offset_from_center_s": -60088.56673845416,
+            "root_r_dot_v_au2_per_day": 1.1519648082658485e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024296339318425e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211297402204539e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874921996,
+            "minimum_geocentric_range_km": 6207164.423261725,
+            "offset_from_center_s": 7559.326044804584,
+            "root_r_dot_v_au2_per_day": 2.8223137802513287e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395695507447449e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062744483529086e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989692,
+            "minimum_geocentric_range_km": 46336007.684540845,
+            "offset_from_center_s": 30671.109411149064,
+            "root_r_dot_v_au2_per_day": -3.63207727782644e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825692195412,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536420751709016,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045304776,
+            "minimum_geocentric_range_km": 12011916.624541882,
+            "offset_from_center_s": -60088.56673523797,
+            "root_r_dot_v_au2_per_day": -5.285485590866834e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024296339474425e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112974021925934e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874921996,
+            "minimum_geocentric_range_km": 6207164.423306626,
+            "offset_from_center_s": 7559.32605039998,
+            "root_r_dot_v_au2_per_day": 4.37069000783219e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395695507475573e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062744482887056e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.2370346315432452e-14,
+      "labels": [
+        "envelope_max",
+        "shape_elongated-max"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854992744,
+            "minimum_geocentric_range_km": 46335998.94994431,
+            "offset_from_center_s": 30671.37307505439,
+            "root_r_dot_v_au2_per_day": 1.2793585635328952e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108267912216467,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536403670909177,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046658733,
+            "minimum_geocentric_range_km": 12011884.801521145,
+            "offset_from_center_s": -60076.868527477076,
+            "root_r_dot_v_au2_per_day": 8.419507495707745e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302505936599126e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211252443765155e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875843903,
+            "minimum_geocentric_range_km": 6207227.362896659,
+            "offset_from_center_s": 7567.291316187624,
+            "root_r_dot_v_au2_per_day": -3.096752455161722e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395733076068719e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606185219705038e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854992744,
+            "minimum_geocentric_range_km": 46335998.94993543,
+            "offset_from_center_s": 30671.373075259206,
+            "root_r_dot_v_au2_per_day": -5.421010862427522e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108267912225747,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536403670894863,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046658738,
+            "minimum_geocentric_range_km": 12011884.801511036,
+            "offset_from_center_s": -60076.86852371773,
+            "root_r_dot_v_au2_per_day": 3.6422416731934915e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302505936620829e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112524437513e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875843903,
+            "minimum_geocentric_range_km": 6207227.36291402,
+            "offset_from_center_s": 7567.291318453716,
+            "root_r_dot_v_au2_per_day": 1.6059744679941534e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3957330760765504e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606185219685072e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854992744,
+            "minimum_geocentric_range_km": 46335998.94994179,
+            "offset_from_center_s": 30671.3730751233,
+            "root_r_dot_v_au2_per_day": -3.5236570605778894e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826791222108,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536403670904017,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046658733,
+            "minimum_geocentric_range_km": 12011884.801547596,
+            "offset_from_center_s": -60076.86853733868,
+            "root_r_dot_v_au2_per_day": -1.9532579763684166e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302505936538355e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112524438044587e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875843903,
+            "minimum_geocentric_range_km": 6207227.3629010655,
+            "offset_from_center_s": 7567.291316903288,
+            "root_r_dot_v_au2_per_day": 2.171792476760026e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3957330760680306e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606185219702126e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": 0.0,
+      "labels": [
+        "zero_yarkovsky"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8550030137,
+            "minimum_geocentric_range_km": 46335969.555235595,
+            "offset_from_center_s": 30672.26038824842,
+            "root_r_dot_v_au2_per_day": 1.1085967213664283e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108304897937896,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536346188591235,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.80512152,
+            "minimum_geocentric_range_km": 12011777.706388816,
+            "offset_from_center_s": -60037.500680157915,
+            "root_r_dot_v_au2_per_day": 1.1993986533120893e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302762719657581e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211101143931921e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587894647,
+            "minimum_geocentric_range_km": 6207439.173737822,
+            "offset_from_center_s": 7594.097497724599,
+            "root_r_dot_v_au2_per_day": 1.590727874943576e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.39585950462597e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.605884939321607e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8550030137,
+            "minimum_geocentric_range_km": 46335969.55523125,
+            "offset_from_center_s": 30672.260388359155,
+            "root_r_dot_v_au2_per_day": -7.806255641895632e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510830489794252,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536346188583214,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.80512152,
+            "minimum_geocentric_range_km": 12011777.706391606,
+            "offset_from_center_s": -60037.500681242236,
+            "root_r_dot_v_au2_per_day": -9.50370966819325e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3027627196525688e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211101143935693e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587894647,
+            "minimum_geocentric_range_km": 6207439.1737444755,
+            "offset_from_center_s": 7594.09749857586,
+            "root_r_dot_v_au2_per_day": -2.3361168685273603e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395859504628612e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.605884939312074e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8550030137,
+            "minimum_geocentric_range_km": 46335969.55522567,
+            "offset_from_center_s": 30672.26038849122,
+            "root_r_dot_v_au2_per_day": -4.0115480381963664e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510830489794813,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536346188572665,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.80512152,
+            "minimum_geocentric_range_km": 12011777.706397157,
+            "offset_from_center_s": -60037.500683322236,
+            "root_r_dot_v_au2_per_day": 1.1604351377383915e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3027627196329413e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2111011439443833e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587894647,
+            "minimum_geocentric_range_km": 6207439.173743818,
+            "offset_from_center_s": 7594.0974985501525,
+            "root_r_dot_v_au2_per_day": 7.674118502123961e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3958595046293004e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.605884939312894e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.9579666575451004e-14,
+      "labels": [
+        "nominal_pa-min"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989434,
+            "minimum_geocentric_range_km": 46336008.423015125,
+            "offset_from_center_s": 30671.087119481184,
+            "root_r_dot_v_au2_per_day": 1.6805133673525319e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825599277328,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422195819814,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045190303,
+            "minimum_geocentric_range_km": 12011919.315029114,
+            "offset_from_center_s": -60089.555767309364,
+            "root_r_dot_v_au2_per_day": -1.153658874160357e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024231829145387e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.21130120321787e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874844054,
+            "minimum_geocentric_range_km": 6207159.102027469,
+            "offset_from_center_s": 7558.652624493632,
+            "root_r_dot_v_au2_per_day": -1.895659735955124e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956923312003986e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606281992198185e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989434,
+            "minimum_geocentric_range_km": 46336008.42300928,
+            "offset_from_center_s": 30671.087119655152,
+            "root_r_dot_v_au2_per_day": 1.870248747537495e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825599277897,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422195808189,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045190303,
+            "minimum_geocentric_range_km": 12011919.315030279,
+            "offset_from_center_s": -60089.55576769536,
+            "root_r_dot_v_au2_per_day": -2.371692252312041e-20,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024231829100332e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113012032201614e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874844054,
+            "minimum_geocentric_range_km": 6207159.1019941745,
+            "offset_from_center_s": 7558.652620386965,
+            "root_r_dot_v_au2_per_day": 1.9583401740519424e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956923311829795e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606281992246164e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989434,
+            "minimum_geocentric_range_km": 46336008.42301423,
+            "offset_from_center_s": 30671.08711953713,
+            "root_r_dot_v_au2_per_day": 2.076247160309741e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255992775436,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422195817532,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045190303,
+            "minimum_geocentric_range_km": 12011919.315049658,
+            "offset_from_center_s": -60089.55577489267,
+            "root_r_dot_v_au2_per_day": -1.0045810754436002e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024231828658343e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.21130120324781e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874844054,
+            "minimum_geocentric_range_km": 6207159.102026918,
+            "offset_from_center_s": 7558.65262445204,
+            "root_r_dot_v_au2_per_day": -9.961107459710572e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395692331198516e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606281992198499e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.4602930592790802e-14,
+      "labels": [
+        "nominal_pa-max"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991719,
+            "minimum_geocentric_range_km": 46336001.88356028,
+            "offset_from_center_s": 30671.284520442707,
+            "root_r_dot_v_au2_per_day": 4.662069341687669e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826422100809,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153640940769606,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804620399,
+            "minimum_geocentric_range_km": 12011895.489697734,
+            "offset_from_center_s": -60080.797514937476,
+            "root_r_dot_v_au2_per_day": -1.2993485410880967e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302480309374617e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211267543636271e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875534266,
+            "minimum_geocentric_range_km": 6207206.22388284,
+            "offset_from_center_s": 7564.616076771338,
+            "root_r_dot_v_au2_per_day": 5.929230630780102e-20,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395720458224013e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606215188178533e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991719,
+            "minimum_geocentric_range_km": 46336001.88355654,
+            "offset_from_center_s": 30671.28452050694,
+            "root_r_dot_v_au2_per_day": 2.1955093992831465e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826422101153,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536409407689607,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804620399,
+            "minimum_geocentric_range_km": 12011895.489704007,
+            "offset_from_center_s": -60080.79751732758,
+            "root_r_dot_v_au2_per_day": -1.7279472123987727e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.30248030935732e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112675436463238e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875534266,
+            "minimum_geocentric_range_km": 6207206.223864996,
+            "offset_from_center_s": 7564.616074593036,
+            "root_r_dot_v_au2_per_day": 1.1519648082658485e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395720458214144e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606215188207006e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991719,
+            "minimum_geocentric_range_km": 46336001.883567244,
+            "offset_from_center_s": 30671.284520239813,
+            "root_r_dot_v_au2_per_day": 1.3552527156068805e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826422100252,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153640940770846,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804620399,
+            "minimum_geocentric_range_km": 12011895.489695445,
+            "offset_from_center_s": -60080.79751405828,
+            "root_r_dot_v_au2_per_day": 6.657678965418801e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024803093827776e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211267543634169e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875534266,
+            "minimum_geocentric_range_km": 6207206.223869672,
+            "offset_from_center_s": 7564.616075094983,
+            "root_r_dot_v_au2_per_day": 1.9193766584782446e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3957204582159136e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062151881974514e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -3.0012173590025014e-14,
+      "labels": [
+        "shape_elongated-min"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549892358,
+            "minimum_geocentric_range_km": 46336008.991324626,
+            "offset_from_center_s": 30671.069964381215,
+            "root_r_dot_v_au2_per_day": -1.2522535092207576e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825527770082,
+            "survey_r_dot_v_right_au2_per_day": 0.000215364233071693,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804510221,
+            "minimum_geocentric_range_km": 12011921.385580482,
+            "offset_from_center_s": -60090.31690915437,
+            "root_r_dot_v_au2_per_day": -1.4738373282224826e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302418218314619e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113041284217418e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587478407,
+            "minimum_geocentric_range_km": 6207155.0068588955,
+            "offset_from_center_s": 7558.134367475865,
+            "root_r_dot_v_au2_per_day": -1.9142944607947188e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956898867929265e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606287797865365e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549892358,
+            "minimum_geocentric_range_km": 46336008.99132958,
+            "offset_from_center_s": 30671.069964236256,
+            "root_r_dot_v_au2_per_day": -3.7947076036992655e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825527769375,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536423307179218,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804510221,
+            "minimum_geocentric_range_km": 12011921.385588713,
+            "offset_from_center_s": -60090.316912164206,
+            "root_r_dot_v_au2_per_day": 3.823506723905912e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302418218299128e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113041284346892e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587478407,
+            "minimum_geocentric_range_km": 6207155.0068640085,
+            "offset_from_center_s": 7558.134368130982,
+            "root_r_dot_v_au2_per_day": -2.5936148844926676e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395689886796831e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062877978602724e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549892358,
+            "minimum_geocentric_range_km": 46336008.99132862,
+            "offset_from_center_s": 30671.06996428084,
+            "root_r_dot_v_au2_per_day": 8.890457814381136e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255277694945,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536423307177649,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804510221,
+            "minimum_geocentric_range_km": 12011921.385593854,
+            "offset_from_center_s": -60090.316914107156,
+            "root_r_dot_v_au2_per_day": 1.2874900798265365e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024182182753314e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113041284397474e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587478407,
+            "minimum_geocentric_range_km": 6207155.006867887,
+            "offset_from_center_s": 7558.13436868419,
+            "root_r_dot_v_au2_per_day": 3.1035287187397564e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395689886797614e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606287797852579e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.969320170830687e-14,
+      "labels": [
+        "shape_rounded-min"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989382,
+            "minimum_geocentric_range_km": 46336008.57219644,
+            "offset_from_center_s": 30671.0826162393,
+            "root_r_dot_v_au2_per_day": -8.321251673826247e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255805064385,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422487549486,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804516718,
+            "minimum_geocentric_range_km": 12011919.858548354,
+            "offset_from_center_s": -60089.75556671445,
+            "root_r_dot_v_au2_per_day": 1.6263032587282567e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024218797060583e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113019710839497e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587482831,
+            "minimum_geocentric_range_km": 6207158.027014417,
+            "offset_from_center_s": 7558.516578037407,
+            "root_r_dot_v_au2_per_day": -3.6253010142484055e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395691689524438e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606283516230451e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989382,
+            "minimum_geocentric_range_km": 46336008.57219912,
+            "offset_from_center_s": 30671.082616195097,
+            "root_r_dot_v_au2_per_day": 5.936006894358137e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255805062374,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642248755492,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045167183,
+            "minimum_geocentric_range_km": 12011919.85852902,
+            "offset_from_center_s": -60089.75555956118,
+            "root_r_dot_v_au2_per_day": -1.328147661294743e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024218797478082e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.21130197105565e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587482831,
+            "minimum_geocentric_range_km": 6207158.027073008,
+            "offset_from_center_s": 7558.516585327882,
+            "root_r_dot_v_au2_per_day": -1.1468826105823227e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3956916895591954e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606283516146142e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854989382,
+            "minimum_geocentric_range_km": 46336008.57219226,
+            "offset_from_center_s": 30671.082616363536,
+            "root_r_dot_v_au2_per_day": -5.637851296924623e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825580506837,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536422487542038,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804516718,
+            "minimum_geocentric_range_km": 12011919.858567512,
+            "offset_from_center_s": -60089.75557384661,
+            "root_r_dot_v_au2_per_day": -7.132017415881209e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024218796664036e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113019711102264e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.587482831,
+            "minimum_geocentric_range_km": 6207158.027034624,
+            "offset_from_center_s": 7558.516580641839,
+            "root_r_dot_v_au2_per_day": 6.589916329638457e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395691689535952e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606283516202068e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.575453741725722e-14,
+      "labels": [
+        "shape_rounded-max"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.85499119,
+            "minimum_geocentric_range_km": 46336003.39677441,
+            "offset_from_center_s": 30671.238842312734,
+            "root_r_dot_v_au2_per_day": -1.2197274440461925e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826231701391,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536412366836516,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804596943,
+            "minimum_geocentric_range_km": 12011901.002835073,
+            "offset_from_center_s": -60082.82415453683,
+            "root_r_dot_v_au2_per_day": 8.605854744103691e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302467090416802e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112753323992146e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875374554,
+            "minimum_geocentric_range_km": 6207195.319974029,
+            "offset_from_center_s": 7563.23614079015,
+            "root_r_dot_v_au2_per_day": 2.4970531285056774e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.3957139496909006e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062306464969546e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.85499119,
+            "minimum_geocentric_range_km": 46336003.396772735,
+            "offset_from_center_s": 30671.238842350565,
+            "root_r_dot_v_au2_per_day": -2.9544509200229996e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108262317015395,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536412366834047,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.804596943,
+            "minimum_geocentric_range_km": 12011901.002814133,
+            "offset_from_center_s": -60082.824146721,
+            "root_r_dot_v_au2_per_day": 2.5224641169233064e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024670904734215e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112753323666154e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875374554,
+            "minimum_geocentric_range_km": 6207195.319985869,
+            "offset_from_center_s": 7563.236142213114,
+            "root_r_dot_v_au2_per_day": 1.6822074332470405e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395713949696686e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606230646486323e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.85499119,
+            "minimum_geocentric_range_km": 46336003.396777004,
+            "offset_from_center_s": 30671.23884225917,
+            "root_r_dot_v_au2_per_day": 1.870248747537495e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108262317012343,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536412366842617,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045969424,
+            "minimum_geocentric_range_km": 12011901.00285145,
+            "offset_from_center_s": -60082.82416057286,
+            "root_r_dot_v_au2_per_day": 1.3942162311805784e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024670903836313e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.21127533242143e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875374554,
+            "minimum_geocentric_range_km": 6207195.319936523,
+            "offset_from_center_s": 7563.236136117383,
+            "root_r_dot_v_au2_per_day": -1.624609192833748e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395713949669487e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.60623064655066e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -3.010803301909055e-14,
+      "labels": [
+        "shape_triaxial-min"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549891915,
+            "minimum_geocentric_range_km": 46336009.11729294,
+            "offset_from_center_s": 30671.066161928793,
+            "root_r_dot_v_au2_per_day": 7.562310153086393e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825511920294,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642355350131,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045082684,
+            "minimum_geocentric_range_km": 12011921.844512526,
+            "offset_from_center_s": -60090.485614340665,
+            "root_r_dot_v_au2_per_day": -1.128247885742728e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024171179157432e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211304776784569e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874770777,
+            "minimum_geocentric_range_km": 6207154.099209194,
+            "offset_from_center_s": 7558.019501583041,
+            "root_r_dot_v_au2_per_day": 1.9888333601530972e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395689345013846e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606289084628984e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549891915,
+            "minimum_geocentric_range_km": 46336009.11729008,
+            "offset_from_center_s": 30671.066162005303,
+            "root_r_dot_v_au2_per_day": 1.4230153513872246e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510825511920627,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536423553498535,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045082684,
+            "minimum_geocentric_range_km": 12011921.844509207,
+            "offset_from_center_s": -60090.485613041936,
+            "root_r_dot_v_au2_per_day": 6.606856988583543e-20,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024171179275204e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113047767816612e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874770777,
+            "minimum_geocentric_range_km": 6207154.099219198,
+            "offset_from_center_s": 7558.0195027313575,
+            "root_r_dot_v_au2_per_day": -3.0018847650692404e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395689345021257e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606289084615552e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549891915,
+            "minimum_geocentric_range_km": 46336009.11728367,
+            "offset_from_center_s": 30671.066162173975,
+            "root_r_dot_v_au2_per_day": 6.396792817664476e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108255119211644,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153642355348676,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8045082684,
+            "minimum_geocentric_range_km": 12011921.844510924,
+            "offset_from_center_s": -60090.48561372253,
+            "root_r_dot_v_au2_per_day": -9.114074512456272e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024171179240787e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2113047767835755e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5874770777,
+            "minimum_geocentric_range_km": 6207154.0992330825,
+            "offset_from_center_s": 7558.019504512538,
+            "root_r_dot_v_au2_per_day": -4.119968255444917e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.39568934502962e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062890845935934e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.4655310699600197e-14,
+      "labels": [
+        "shape_triaxial-max"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991695,
+            "minimum_geocentric_range_km": 46336001.952392526,
+            "offset_from_center_s": 30671.28244268438,
+            "root_r_dot_v_au2_per_day": 1.588356182691264e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108264134403075,
+            "survey_r_dot_v_right_au2_per_day": 0.000215364095422988,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046193323,
+            "minimum_geocentric_range_km": 12011895.740453256,
+            "offset_from_center_s": -60080.88969309079,
+            "root_r_dot_v_au2_per_day": -1.6601845766184287e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024797081279583e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112678978931213e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875527,
+            "minimum_geocentric_range_km": 6207205.727913404,
+            "offset_from_center_s": 7564.553309640734,
+            "root_r_dot_v_au2_per_day": -6.3019251275719945e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395720162179306e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606215891310286e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991695,
+            "minimum_geocentric_range_km": 46336001.95239344,
+            "offset_from_center_s": 30671.28244266558,
+            "root_r_dot_v_au2_per_day": 5.502326025363935e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826413440128,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536409542300653,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046193323,
+            "minimum_geocentric_range_km": 12011895.740442762,
+            "offset_from_center_s": -60080.88968920367,
+            "root_r_dot_v_au2_per_day": -1.6720430378799889e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024797081615618e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211267897879621e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875527,
+            "minimum_geocentric_range_km": 6207205.727887672,
+            "offset_from_center_s": 7564.553306392696,
+            "root_r_dot_v_au2_per_day": -2.498747194400186e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395720162165056e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6062158913487913e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.854991695,
+            "minimum_geocentric_range_km": 46336001.95239331,
+            "offset_from_center_s": 30671.282442660282,
+            "root_r_dot_v_au2_per_day": 7.318364664277155e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826413439993,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536409542298994,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046193323,
+            "minimum_geocentric_range_km": 12011895.740460858,
+            "offset_from_center_s": -60080.88969590786,
+            "root_r_dot_v_au2_per_day": 7.030373462210693e-19,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302479708115315e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112678979041994e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875527,
+            "minimum_geocentric_range_km": 6207205.727915955,
+            "offset_from_center_s": 7564.553310046836,
+            "root_r_dot_v_au2_per_day": 5.407458335271453e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395720162182959e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606215891305495e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    },
+    {
+      "a2_post_au_per_day2": -2.3333506202614578e-14,
+      "labels": [
+        "pole_1sigma_tilt-max"
+      ],
+      "profiles": {
+        "archived": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549923017,
+            "minimum_geocentric_range_km": 46336000.215532646,
+            "offset_from_center_s": 30671.33487176229,
+            "root_r_dot_v_au2_per_day": -1.3850682753502319e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.00025108266319796304,
+            "survey_r_dot_v_right_au2_per_day": 0.0002153640614581172,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046462554,
+            "minimum_geocentric_range_km": 12011889.412518876,
+            "offset_from_center_s": -60078.56353522726,
+            "root_r_dot_v_au2_per_day": -1.5365177663193008e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.3024948807286456e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211258958016489e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875710323,
+            "minimum_geocentric_range_km": 6207218.24330645,
+            "offset_from_center_s": 7566.137188984064,
+            "root_r_dot_v_au2_per_day": 2.546181039446427e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395727632599996e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6061981484195254e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "confirmation": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549923017,
+            "minimum_geocentric_range_km": 46336000.21554456,
+            "offset_from_center_s": 30671.334871444975,
+            "root_r_dot_v_au2_per_day": -1.7835125737386548e-17,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826631978521,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536406145832024,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046462554,
+            "minimum_geocentric_range_km": 12011889.412532898,
+            "offset_from_center_s": -60078.56354043283,
+            "root_r_dot_v_au2_per_day": 1.5195771073742148e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302494880690757e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.211258958037711e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875710323,
+            "minimum_geocentric_range_km": 6207218.243267579,
+            "offset_from_center_s": 7566.137184067037,
+            "root_r_dot_v_au2_per_day": -2.4275964268308248e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395727632575973e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.606198148473472e-05,
+            "window_half_width_day": 5
+          }
+        },
+        "strict": {
+          "2036": {
+            "center_jd_tdb": 2464779.5,
+            "jd_tdb": 2464779.8549923017,
+            "minimum_geocentric_range_km": 46336000.21553259,
+            "offset_from_center_s": 30671.334871777406,
+            "root_r_dot_v_au2_per_day": 3.2526065174565133e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -0.0002510826631979564,
+            "survey_r_dot_v_right_au2_per_day": 0.00021536406145812074,
+            "window_half_width_day": 5
+          },
+          "2044": {
+            "center_jd_tdb": 2467852.5,
+            "jd_tdb": 2467851.8046462554,
+            "minimum_geocentric_range_km": 12011889.412503524,
+            "offset_from_center_s": -60078.56352951929,
+            "root_r_dot_v_au2_per_day": -1.8431436932253575e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -2.302494880763914e-05,
+            "survey_r_dot_v_right_au2_per_day": 2.2112589579944623e-05,
+            "window_half_width_day": 5
+          },
+          "2051": {
+            "center_jd_tdb": 2470281.5,
+            "jd_tdb": 2470281.5875710323,
+            "minimum_geocentric_range_km": 6207218.243325833,
+            "offset_from_center_s": 7566.137191341167,
+            "root_r_dot_v_au2_per_day": -1.1045309632196076e-18,
+            "survey_cadence_day": 0.5,
+            "survey_r_dot_v_left_au2_per_day": -3.395727632611341e-05,
+            "survey_r_dot_v_right_au2_per_day": 3.6061981483926866e-05,
+            "window_half_width_day": 5
+          }
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "2036": {
+      "envelope_span_difference_from_de441_km": -2.987682819366455e-06,
+      "nominal_span_difference_from_de441_km": 3.8370490074157715e-06,
+      "numerical_controls": {
+        "archived_to_strict": {
+          "abs_envelope_span_shift_km": 4.850327968597412e-06,
+          "abs_nominal_span_shift_km": 3.0249357223510742e-06,
+          "max_abs_epoch_shift_s": 3.7179779610596597e-07,
+          "max_abs_range_shift_km": 1.4357268810272217e-05
+        },
+        "strict_to_confirmation": {
+          "abs_envelope_span_shift_km": 5.401670932769775e-06,
+          "abs_nominal_span_shift_km": 5.938112735748291e-06,
+          "max_abs_epoch_shift_s": 3.3243122743442655e-07,
+          "max_abs_range_shift_km": 1.1965632438659668e-05
+        }
+      },
+      "sample_monotonic_direction": "decreasing"
+    },
+    "2044": {
+      "numerical_controls": {
+        "archived_to_strict": {
+          "abs_envelope_span_shift_km": 6.355717778205872e-05,
+          "abs_nominal_span_shift_km": 1.9213184714317322e-05,
+          "max_abs_epoch_shift_s": 1.3834360288456082e-05,
+          "max_abs_range_shift_km": 3.7105754017829895e-05
+        },
+        "strict_to_confirmation": {
+          "abs_envelope_span_shift_km": 6.306357681751251e-05,
+          "abs_nominal_span_shift_km": 2.6697292923927307e-05,
+          "max_abs_epoch_shift_s": 1.4767814718652517e-05,
+          "max_abs_range_shift_km": 3.950484097003937e-05
+        }
+      },
+      "sample_monotonic_direction": "decreasing"
+    },
+    "2051": {
+      "numerical_controls": {
+        "archived_to_strict": {
+          "abs_envelope_span_shift_km": 2.7915462851524353e-05,
+          "abs_nominal_span_shift_km": 5.649495869874954e-05,
+          "max_abs_epoch_shift_s": 8.092317330010701e-06,
+          "max_abs_range_shift_km": 6.509199738502502e-05
+        },
+        "strict_to_confirmation": {
+          "abs_envelope_span_shift_km": 2.37245112657547e-05,
+          "abs_nominal_span_shift_km": 5.000270903110504e-06,
+          "max_abs_epoch_shift_s": 8.268202691397164e-06,
+          "max_abs_range_shift_km": 6.62822276353836e-05
+        }
+      },
+      "sample_monotonic_direction": "increasing"
+    }
+  },
+  "eih_source_count": 11,
+  "ephemeris_source": {
+    "de442s.bsp": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de442s.bsp",
+    "header.442": "https://ssd.jpl.nasa.gov/ftp/eph/planets/ascii/de442/header.442"
+  },
+  "event_tolerances": {
+    "max_epoch_difference_s": 0.01,
+    "max_range_difference_km": 0.001
+  },
+  "fixed_split_epoch_jd_tdb": 2462241.5,
+  "ias15": {
+    "mode": "global",
+    "profiles": {
+      "archived": {
+        "epsilon": 1e-09,
+        "min_dt_day": 0.001
+      },
+      "confirmation": {
+        "epsilon": 5e-11,
+        "min_dt_day": 0.00025
+      },
+      "strict": {
+        "epsilon": 1e-10,
+        "min_dt_day": 0.0005
+      }
+    },
+    "time_origin_jd_tdb": 2462240.5
+  },
+  "initial_heliocentric_icrf": {
+    "epoch_jd_tdb": 2459215.5,
+    "heliocentric_icrf_au_au_per_day": [
+      -0.40985308416867466,
+      0.9070198866053268,
+      0.32679194711087767,
+      -0.01507552412165123,
+      -0.003713559927742949,
+      -0.0017618679872479738
+    ]
+  },
+  "kernel_sha256": {
+    "apophis_eph_de441.bsp": "1e98d6f2d9b756e5d02aa12a22a5edc4511e54a49d236a7baedecdfe63d3c413",
+    "de442s.bsp": "54d97562a5b094d298b1b8eafa5a2e17e3e010ce85e1a366d07f003ad159323c",
+    "header.442": "6218da631cda46ff03b33b40b2271e4d333bde2ab66463dfa6542b7f35dc88ab",
+    "sb441_2003_2037.bsp": "fdbeb67641fb43d4ceef84880fde5ecffa2ceaa16443399fa393bbdbee22b617"
+  },
+  "marsden_law": {
+    "alpha": 1.0,
+    "nk": 0.0,
+    "nm": 2.0,
+    "r0_au": 1.0
+  },
+  "planetary_segments": [
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 1
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 2
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 3
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 4
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 5
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 6
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 7
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 8
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 9
+    },
+    {
+      "center": 0,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 10
+    },
+    {
+      "center": 3,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 301
+    },
+    {
+      "center": 3,
+      "start_jd_tdb": 2396752.5,
+      "stop_jd_tdb": 2506352.5,
+      "target": 399
+    }
+  ],
+  "post_flyby_ephemeris": "DE442s across all three encounter windows",
+  "post_flyby_forces": [
+    "SUN",
+    "PLANETS",
+    "EARTH_HARMONICS",
+    "GR_EIH",
+    "NON_GRAVITATIONAL"
+  ],
+  "requested_coverage_jd_tdb": [
+    2462241.5,
+    2470287.5
+  ],
+  "root_solver": {
+    "rtol": 1e-14,
+    "xtol_day": 2e-12
+  },
+  "software": {
+    "assist": "1.2.3",
+    "jplephem": "2.23",
+    "numpy": "2.4.6",
+    "python": "3.11.18",
+    "rebound": "4.5.0",
+    "scipy": "1.17.1"
+  },
+  "split_origin": "JPL orbit 220 propagated to 2029-04-15 with the archived strict DE441 model",
+  "split_state_icrf_aligned_barycentric_au_and_au_per_day": [
+    -0.905213407579581,
+    -0.38764005194320916,
+    -0.16706434461485986,
+    0.010229155221828374,
+    -0.013869704794270878,
+    -0.005250944977799651
+  ]
+}

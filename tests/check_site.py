@@ -14,7 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 LOG_COPY_EN = (
     "Lab log",
     "News",
-    "Optical predictions and resonant returns",
+    "Apophis after the 2029 flyby",
 )
 SECTIONS_EN = {
     "turnover": "Force-model sensitivity of impact ensembles",
@@ -23,7 +23,7 @@ SECTIONS_EN = {
     "flow": "Calculation flow",
 }
 LANGS = ("en", "ru", "de")
-LOG_ROWS = 13
+LOG_ROWS = 14
 TRACE = "**/data/apophis-clock-trace.json*"
 MODE_RESULTS = "**/data/ias15_modes_strict_result.json*"
 
@@ -88,9 +88,13 @@ class SiteTest(unittest.TestCase):
         expect(page.locator("#lab-log-nav")).to_have_attribute("href", "log.html")
         rows = page.locator("#versions .lab-log-list > li:visible")
         expect(rows).to_have_count(LOG_ROWS)
-        first_h3_span = rows.first.locator(f"h3 span[lang='{lang}']")
-        expect(first_h3_span).to_be_visible()
-        self.assertTrue(first_h3_span.inner_text().strip())
+        lead = rows.first.get_by_role("heading", level=3)
+        expect(lead).to_be_visible()
+        expect(lead).to_have_text({
+            "en": "Apophis after the 2029 flyby",
+            "ru": re.compile(r"[\u0400-\u052f]"),
+            "de": "Apophis nach dem Vorbeiflug 2029",
+        }[lang])
         if lang == "en":
             title, nav, first = LOG_COPY_EN
             expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
@@ -466,6 +470,21 @@ class SiteTest(unittest.TestCase):
             self.assertTrue(page.request.get(csv.evaluate("(a) => a.href")).ok)
         page.locator("#lang").select_option("ru")
         expect(page.get_by_role("heading", level=1)).to_contain_text(re.compile(r"[\u0400-\u052f]"))
+        replay = page.get_by_role("link", name=re.compile("DE442s.*JSON"))
+        replay_data = page.request.get(replay.evaluate("(a) => a.href"))
+        self.assertEqual(len(replay_data.json()["cases"]), 21)
+
+    def test_apophis_radar_holdout(self):
+        page = self.page()
+        page.goto(f"{self.base_url}apophis.html?lang=en#radar-holdout")
+        holdout = page.locator("#radar-holdout")
+        expect(holdout.get_by_role("heading")).to_have_text("Apophis radar holdout")
+        expect(holdout.get_by_text(re.compile("43.62 to 50.52 km"))).to_be_visible()
+        expect(holdout.locator("img")).to_have_js_property("complete", True)
+        for link in holdout.locator('a[href$=".csv"], a[href$="PROVENANCE.md"]').all():
+            self.assertTrue(page.request.get(link.evaluate("(a) => a.href")).ok)
+        page.locator("#lang").select_option("de")
+        expect(holdout.get_by_role("heading")).to_have_text("Apophis im Radartest")
 
     def test_returning_to_english_restores_source_copy(self):
         page = self.page()

@@ -49,7 +49,7 @@ def save_plot(output, figure, name, description):
     plt.close(figure)
 
 
-def derive(block):
+def derive(block, replay):
     reference_a2 = block["calibration"]["A2_pre_220_au_d2"]
     phase_ranges = []
     for key in VARIANTS:
@@ -96,18 +96,21 @@ def derive(block):
     envelope_span = span("envelope_min", "envelope_max")
     assert math.isclose(nominal_span, de441["nominal_dispersion"]["full_range_km"], abs_tol=1e-10)
     assert math.isclose(envelope_span, de441["nominal_dispersion"]["envelope_full_range_km"], abs_tol=1e-10)
-    horizons = [
-        {"year_tdb": 2036, "ephemeris": "DE441 and SB441-N16 subsets", "group": "nominal_phase_range",
-         "range_span_km": nominal_span},
-        {"year_tdb": 2036, "ephemeris": "DE441 and SB441-N16 subsets", "group": "six_variant_envelope",
-         "range_span_km": envelope_span},
-        {"year_tdb": 2044, "ephemeris": "DE442s", "group": "nominal_phase_range",
-         "range_span_km": block["de442s"]["dispersion_2044_km"]},
-        {"year_tdb": 2051, "ephemeris": "DE442s", "group": "nominal_phase_range",
-         "range_span_km": block["de442s"]["dispersion_2051_km"]},
-        {"year_tdb": 2051, "ephemeris": "DE442s", "group": "six_variant_envelope",
-         "range_span_km": abs(block["de442s"]["envelope_2051_km"])},
-    ]
+    group_labels = {
+        "nominal_phase_range": {"q_000", "q_100"},
+        "six_variant_envelope": {"envelope_min", "envelope_max"},
+    }
+    horizons = []
+    for year in (2036, 2044, 2051):
+        for group, labels in group_labels.items():
+            minima = [
+                row["profiles"]["archived"][str(year)]["minimum_geocentric_range_km"]
+                for row in replay["cases"] if labels.intersection(row["labels"])
+            ]
+            if len(minima) != 2:
+                raise ValueError(f"{year} {group} must have two distinct endpoint runs")
+            horizons.append({"year_tdb": year, "ephemeris": "DE442s", "group": group,
+                             "range_span_km": max(minima) - min(minima)})
     return phase_ranges, response, horizons
 
 
@@ -174,7 +177,9 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     source = ROOT.parent / "wave2-studies.json"
     archive = json.loads(source.read_bytes())["w2_d3_spin_yarkovsky"]
-    tables = derive(archive)
+    replay_path = ROOT / "apophis-de442s-replay.json"
+    replay = json.loads(replay_path.read_bytes())
+    tables = derive(archive, replay)
     artifacts = {}
     for name, rows, draw in zip(
         ("apophis-phase-ranges", "apophis-2036-response", "apophis-encounter-spans"), tables,
@@ -186,7 +191,7 @@ def main():
             filename = f"{name}.{extension}"
             artifacts[filename] = hashlib.sha256((args.output_dir / filename).read_bytes()).hexdigest()
     manifest = {
-        "source_sha256": {source.name: hashlib.sha256(source.read_bytes()).hexdigest()},
+        "source_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (source, replay_path)},
         "matplotlib_version": matplotlib.__version__,
         "generated_sha256": artifacts,
     }
