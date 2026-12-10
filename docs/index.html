@@ -7,14 +7,15 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=10" defer></script>
+  <script src="content.js?v=11" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
   <script src="apophis-clock.js?v=3" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
+  <script src="site.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-text="skip">Skip to content</a>
@@ -22,9 +23,12 @@
     <div class="shell masthead">
       <a class="brand" href="#main"><img src="icon.svg?v=3" width="32" height="32" alt=""><span>Orbit Encounter Lab</span></a>
       <nav data-label="nav" aria-label="Sections">
-        <a href="#results"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
-        <a href="#method"><span lang="en" data-lab-log-lang>Methods</span><span lang="ru" data-lab-log-lang hidden>Методы</span><span lang="de" data-lab-log-lang hidden>Methoden</span></a>
-        <a href="#sources"><span lang="en" data-lab-log-lang>Reproduce</span><span lang="ru" data-lab-log-lang hidden>Воспроизвести</span><span lang="de" data-lab-log-lang hidden>Nachrechnen</span></a>
+        <a href="#latest"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
+        <a href="optical.html" data-wave-text="opticalNav">Optical</a>
+        <a href="returns.html" data-wave-text="returnsNav">Returns</a>
+        <a href="validation.html" data-wave-text="validationNav">Validation</a>
+        <a href="methods.html" data-wave-text="methodsNav">Methods</a>
+        <a href="data.html" data-wave-text="dataNav">Data</a>
         <a id="lab-log-nav" href="#versions">
           <span lang="en" data-lab-log-lang>Lab log</span>
           <span lang="ru" data-lab-log-lang hidden>Журнал</span>
@@ -49,8 +53,8 @@
           <h1 id="hazard-title"><span lang="en" data-lab-log-lang>Asteroid impact hazard</span><span lang="ru" data-lab-log-lang hidden>Опасность столкновения с астероидами</span><span lang="de" data-lab-log-lang hidden>Einschlaggefahr durch Asteroiden</span></h1>
           <p class="lead"><span lang="en" data-lab-log-lang>We study how observations, dynamical models, and numerical methods shape estimates of impact probability across near-Earth asteroids.</span><span lang="ru" data-lab-log-lang hidden>Мы исследуем, как наблюдения, модели возмущающих сил и численные методы влияют на оценки вероятности столкновения околоземных астероидов с Землёй.</span><span lang="de" data-lab-log-lang hidden>Wir untersuchen, wie Beobachtungen, dynamische Modelle und numerische Verfahren die geschätzte Einschlagswahrscheinlichkeit erdnaher Asteroiden beeinflussen.</span></p>
           <div class="hero-actions">
-            <a href="#results" class="action"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
-            <a href="#sources" class="action action-secondary"><span lang="en" data-lab-log-lang>Reproduce</span><span lang="ru" data-lab-log-lang hidden>Воспроизвести</span><span lang="de" data-lab-log-lang hidden>Nachrechnen</span></a>
+            <a href="#latest" class="action"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
+            <a href="#sources" class="action action-secondary" data-page="data"><span lang="en" data-lab-log-lang>Reproduce</span><span lang="ru" data-lab-log-lang hidden>Воспроизвести</span><span lang="de" data-lab-log-lang hidden>Nachrechnen</span></a>
           </div>
         </div>
         <figure class="flyby">
@@ -70,6 +74,17 @@
           </figcaption>
         </figure>
       </div>
+    </section>
+    <section class="shell section" id="latest" aria-labelledby="latest-title">
+      <div class="section-head">
+        <h2 id="latest-title" data-wave-text="latestTitle">Latest calculations</h2>
+        <p data-wave-text="latestIntro">Optical predictions for two observed asteroids, a fixed-budget resonant search, and synthetic known-answer controls.</p>
+      </div>
+      <ul class="study-index research-index">
+        <li><h3><a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a></h3><p data-wave-text="opticalCard">2013 GM3 and 2024 YR4 predictions scored against later MPC observations.</p></li>
+        <li><h3><a href="returns.html" data-wave-text="returnsTitle">Resonant return searches</a></h3><p data-wave-text="returnsCard">Two 117-propagation searches for the archived 2013 GM3 return.</p></li>
+        <li><h3><a href="validation.html" data-wave-text="validationTitle">Known-answer validation</a></h3><p data-wave-text="validationCard">Synthetic search and audit controls with three analytically known branches.</p></li>
+      </ul>
     </section>
     <section class="milestones" id="milestones" aria-labelledby="milestones-title">
       <div class="shell milestone-wrap">
@@ -92,6 +107,8 @@
         <li><h3><a href="#wave2"><span lang="en" data-lab-log-lang>Orbit uncertainty and computation</span><span lang="ru" data-lab-log-lang hidden>Неопределённость орбит и вычислительные методы</span><span lang="de" data-lab-log-lang hidden>Bahnunsicherheit und numerische Verfahren</span></a></h3><p><span lang="en" data-lab-log-lang>Five studies cover orbit refitting, short observation arcs, spin dynamics, Bernstein range bounds, and GPU propagation.</span><span lang="ru" data-lab-log-lang hidden>Пять исследований посвящены повторному улучшению орбит, коротким дугам наблюдений, динамике вращения, оценкам в базисе Бернштейна и интегрированию на GPU.</span><span lang="de" data-lab-log-lang hidden>Fünf Studien behandeln erneute Bahnanpassung, kurze Beobachtungsbögen, Rotationsdynamik, Bernstein-Schranken und Bahnintegration auf der GPU.</span></p></li>
       </ul>
       <nav class="study-nav" aria-label="Detailed studies" data-label="detailNav">
+        <a href="encounters.html" data-wave-text="encountersTitle">Nominal close approaches</a>
+        <a href="archive.html" data-wave-text="archiveTitle">Research archive</a>
 <!-- turnover-nav:start -->
 <a href="#math">
   <span lang="en" data-lab-log-lang>Math</span>
@@ -3781,7 +3798,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.0.0">1.0.0</data>
+          <data value="1.1.0">1.1.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -3811,22 +3828,27 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span lang="en">English</span></th>
-              <td><data value="1">1</data></td>
-              <td><data value="1">1</data></td>
+              <td><data value="2">2</data></td>
+              <td><data value="2">2</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span lang="ru">Русский</span></th>
-              <td><data value="1">1</data></td>
-              <td><data value="1">1</data></td>
+              <td><data value="2">2</data></td>
+              <td><data value="2">2</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span lang="de">Deutsch</span></th>
-              <td><data value="1">1</data></td>
-              <td><data value="1">1</data></td>
+              <td><data value="2">2</data></td>
+              <td><data value="2">2</data></td>
             </tr>
           </tbody>
         </table>
       </details>
+    </footer>
+    <footer id="overview-footer" class="shell research-footer" hidden>
+      <a href="data.html" data-wave-text="dataTitle">Data and reproduction</a> ·
+      <a href="index.html#site-release" data-wave-text="releaseNav">Site version</a> ·
+      <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a>
     </footer>
   </main>
   <script>

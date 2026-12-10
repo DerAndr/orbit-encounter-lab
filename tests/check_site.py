@@ -136,7 +136,7 @@ class SiteTest(unittest.TestCase):
         self.visit(page, "en", "main")
         expect(page.get_by_role("heading", level=1, name="Asteroid impact hazard")).to_be_visible()
         hero = page.locator(".hero")
-        expect(hero.get_by_role("link", name="Results", exact=True)).to_have_attribute("href", "#results")
+        expect(hero.get_by_role("link", name="Results", exact=True)).to_have_attribute("href", "#latest")
         expect(hero.get_by_role("link", name="Reproduce", exact=True)).to_have_attribute("href", "#sources")
         expect(hero.locator("time")).to_have_attribute("datetime", "2029-04-13")
         expect(hero.locator(".encounter-range")).to_contain_text("38,011")
@@ -350,6 +350,45 @@ class SiteTest(unittest.TestCase):
         for chart in ("#step-chart", "#clock-chart", ".gpu-chart"):
             with self.subTest(chart=chart):
                 expect(page.locator(f"{chart} .bar-fill:visible").first).to_be_visible()
+
+    def test_paginated_research_navigation_and_language(self):
+        page = self.page(viewport={"width": 360, "height": 780})
+        page.goto(f"{self.base_url}?lang=ru")
+        expect(page.locator("#latest")).to_be_visible()
+        expect(page.locator("#turnover")).to_be_hidden()
+        page.locator('#latest a[href="optical.html"]').click()
+        expect(page).to_have_url(re.compile(r"optical\.html\?lang=ru$"))
+        expect(page.locator("html")).to_have_attribute("lang", "ru")
+        expect(page.locator("main table tbody tr")).to_have_count(4)
+        expect(page.locator("main table thead th").first).not_to_have_text("Object")
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 360)
+        page.locator('header a[href="methods.html"]').click()
+        expect(page).to_have_url(re.compile(r"methods\.html\?lang=ru$"))
+        expect(page.locator("#math")).to_be_visible()
+        expect(page.locator("#turnover")).to_have_count(0)
+        expect(page.locator("#step-chart .bar-fill").first).to_be_visible()
+        page.locator('header a[href="archive.html"]').click()
+        expect(page.locator("#wave2")).to_be_visible()
+        expect(page.locator("#math")).to_have_count(0)
+        expect(page.locator('header a[aria-current="page"]')).to_have_count(1)
+
+    def test_research_figures_and_tables_without_javascript(self):
+        page = self.page(java_script_enabled=False)
+        for filename, image_count in (("optical", 2), ("returns", 1), ("validation", 1)):
+            with self.subTest(page=filename):
+                response = page.goto(f"{self.base_url}{filename}.html")
+                self.assertEqual(response.status, 200)
+                figures = page.locator("main figure")
+                expect(figures).to_have_count(image_count)
+                expect(page.locator("main table tbody tr").first).to_be_visible()
+                for item in figures.all():
+                    img = item.locator("img")
+                    expect(img).to_have_js_property("complete", True)
+                    self.assertGreater(img.evaluate("img => img.naturalWidth"), 0)
+                    href = item.locator("figcaption a").get_attribute("href")
+                    dataset = page.request.get(self.base_url + href)
+                    self.assertEqual(dataset.status, 200)
+                    self.assertGreater(len(dataset.text().splitlines()), 1)
 
 
 if __name__ == "__main__":

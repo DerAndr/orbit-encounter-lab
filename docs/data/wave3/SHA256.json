@@ -1,0 +1,11 @@
+{
+  "gm3-affine-scores.csv": "f1f5ce3eb03f424b5fbadd482096931dd6c0dd54657565ff404bfed1eb5ff2e8",
+  "gm3-return-search.csv": "e3f782838f6bbea24df4df7e70019f97d08ad765c5485dbe6e1d805778769321",
+  "optical-exposures.csv": "9ba169526e708ee89be5b7f27fc6693a81e0f36bec9aa8f7ec682079a79410b3",
+  "optical-scores.csv": "58ec4da2f53005e8f8ac49b60f2b451afb9d6400118ee58b039efd354972c660",
+  "os-search-controls.csv": "893c99ef90609cef8473d0544d79db73c7903b77f3f687e9a36c0c709807f056",
+  "synthetic-discovery.csv": "d650038e714f8807c94721237078a4b1f695c2fa473b352ba825653bfb58fb4a",
+  "synthetic-omission.csv": "47d6b649741c002bb9d151add253685de2a38a9010ff833aeadd2cb6fa93a517",
+  "yr4-ranging-sensitivity.csv": "dc3c36e93bd812d923f5c569121b5550a87b82f53143fe4258dbd752c3549ba3",
+  "yr4-wls-sensitivity.csv": "4bf978c9829c6c43f1ec0f42c814940acb1b449b017872f1788bd50c3c7af116"
+}

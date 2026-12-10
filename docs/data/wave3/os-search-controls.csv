@@ -1,0 +1,4 @@
+method,searches,searches_with_entry,calls_per_search
+adaptive,1,1,117
+direct,8,0,117
+fixed_line,8,0,117

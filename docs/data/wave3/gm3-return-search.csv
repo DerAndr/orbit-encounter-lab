@@ -1,0 +1,3 @@
+trough,purpose,search_calls,velocity_calls,survey_calls,bplane_calls,classification_calls,scalar,coarse_min_km,coarse_jd_tdb,candidate_min_km,candidate_jd_tdb,entered_target_sphere,strict_reference_entry_jd_tdb,strict_reference_delta_s
+1,predeclared,117,13,52,51,1,-3.25,24786916.09765364,2464032.19,73377820.31185536,2464054.677651273,0,2464067.185520432,-0.0059545040130615234
+2,targeted diagnostic,117,13,52,51,1,2.0,15782144.91398209,2464032.19,69196991.20843534,2464056.0315123065,0,2464067.185520432,-0.0059545040130615234

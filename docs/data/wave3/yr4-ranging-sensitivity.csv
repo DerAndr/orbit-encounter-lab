@@ -1,0 +1,4 @@
+control,max_abs_rms_delta_arcsec,max_abs_mean_log_delta_nat
+both-half,1.2406958793675926e-09,4.69242911194101e-09
+half-integration,1.2406958793675926e-09,5.172233308314844e-09
+half-jacobian,0.0,7.254647993448771e-09

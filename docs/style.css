@@ -22,6 +22,35 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 [hidden] { display: none !important; }
+
+.masthead nav a[aria-current="page"] {
+  color: var(--night-ink);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.research-header { padding-block: clamp(2.5rem, 6vw, 5rem) 1.4rem; }
+.research-header h1 { font-size: clamp(2.25rem, 5vw, 4.3rem); max-width: 24ch; line-height: 1.05; }
+.research-article { padding-block: .4rem 3.2rem; }
+.research-article > p { max-width: 78ch; line-height: 1.65; }
+.research-article h2 { margin: 2rem 0 .75rem; max-width: 45ch; }
+.research-article > p:first-child { font-size: 1.12rem; }
+.research-article table { min-width: 32rem; }
+.research-article caption { text-align: left; font-weight: 650; caption-side: top; padding-bottom: .6rem; }
+.research-article .table-wrap { margin-block: 1.35rem; }
+.research-figure {
+  max-width: 47rem;
+  margin: 1.6rem 0 1.8rem;
+  padding: clamp(.55rem, 2vw, 1.2rem);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.research-figure img { display: block; width: 100%; height: auto; }
+.research-figure figcaption { margin-top: .65rem; line-height: 1.5; }
+.research-links { padding-inline-start: 1.25rem; }
+.research-links li { margin-block: .35rem; }
+.research-footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; }
+#library-content > .section:first-child { padding-top: 1rem; }
+#latest { padding-bottom: 2.4rem; }
 a { color: var(--blue); text-underline-offset: .22em; }
 a:hover { color: var(--blue-hover); }
 :focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; }

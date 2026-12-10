@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Known-answer validation. Numerical research at Orbit Encounter Lab.">
+  <title>Known-answer validation · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="content.js?v=11" defer></script>
+  <script src="site.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Overview</span></a>
+        <a href="optical.html"><span data-wave-text="opticalNav">Optical</span></a>
+        <a href="returns.html"><span data-wave-text="returnsNav">Returns</span></a>
+        <a href="validation.html" aria-current="page"><span data-wave-text="validationNav">Validation</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="archive.html"><span data-wave-text="archiveNav">Archive</span></a>
+        <a href="data.html"><span data-wave-text="dataNav">Data</span></a>
+        <a href="log.html"><span data-wave-text="logNav">Lab log</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" lang="en">English</option><option value="ru" lang="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</option><option value="de" lang="de">Deutsch</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title data-wave-text="validationTitle">Known-answer validation</h1>
+    </header>
+    <article class="shell research-article">
+<p><span data-wave-text="validationLead">These synthetic known-answer controls isolate search geometry and omission correction. Each fixture has three distinct Gaussian branches with analytic probability masses 0.0030, 0.0015, and 0.0007. The published asteroid results are based on observed objects and are available on the optical and return pages.</span></p>
+<h2 data-wave-text="recallHeading">Discovery depends on search geometry</h2><figure class="research-figure">
+      <img src="data/wave3/synthetic-recall.svg" alt="Grouped bars show a higher recall for a single curve in geometry A and for multiple starts in geometry B." data-wave-alt="recallFigureAlt">
+      <figcaption><span data-wave-text="recallFigure">Each method used 256 Boolean oracle evaluations per repetition across 256 repetitions in each geometry. Bars report the mean fraction of the three known branches found.</span> <a href="data/wave3/synthetic-discovery.csv"><span data-wave-text="recallFigureData">Discovery CSV</span></a></figcaption>
+    </figure><h2 data-wave-text="auditHeading">Correction for a deliberately omitted branch</h2><div class="table-wrap"><table><caption><span data-wave-text="auditTable">Synthetic audit against known total mass 0.0052</span></caption><thead><tr><th scope="col"><span data-wave-text="methodCol">Method</span></th><th scope="col"><span data-wave-text="callsCol">Exact evaluations</span></th><th scope="col"><span data-wave-text="probRmse">Probability RMSE</span></th><th scope="col"><span data-wave-text="coveredCol">Intervals covering truth</span></th></tr></thead><tbody><tr><th scope="row"><span data-wave-text="directAudit">Direct Monte Carlo</span></th><td><span data-number="4096.0" data-digits="0">4,096</span></td><td><span data-number="0.001035339645550315" data-digits="7">0.0010353</span></td><td>250 / 256</td></tr>
+<tr><th scope="row"><span data-wave-text="screenAudit">Uncorrected screen</span></th><td><span data-number="0.0" data-digits="0">0</span></td><td><span data-number="0.00159326115816597" data-digits="7">0.0015933</span></td><td>41 / 256</td></tr>
+<tr><th scope="row"><span data-wave-text="correctedAudit">Screen plus audit</span></th><td><span data-number="4096.0" data-digits="0">4,096</span></td><td><span data-number="0.0007135387935748819" data-digits="7">0.0007135</span></td><td>256 / 256</td></tr></tbody></table></div><p><span data-wave-text="auditInterpret">The correction reduced RMSE from 0.00103534 to 0.00071354 at 4,096 exact evaluations per repetition. Its conservative interval covered the true total in 256 of 256 repetitions. The exact 95% binomial interval on the coverage rate is 98.57%–100%. The production curved line-of-variations comparison at matched error and coverage remains open.</span></p>
+<p><a href="data/wave3/synthetic-omission.csv"><span data-wave-text="auditCsv">Omission audit and coverage intervals (CSV)</span></a> · <a href="data/wave3/PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></p></article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>

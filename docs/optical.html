@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Optical orbit prediction. Numerical research at Orbit Encounter Lab.">
+  <title>Optical orbit prediction · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="content.js?v=11" defer></script>
+  <script src="site.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Overview</span></a>
+        <a href="optical.html" aria-current="page"><span data-wave-text="opticalNav">Optical</span></a>
+        <a href="returns.html"><span data-wave-text="returnsNav">Returns</span></a>
+        <a href="validation.html"><span data-wave-text="validationNav">Validation</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="archive.html"><span data-wave-text="archiveNav">Archive</span></a>
+        <a href="data.html"><span data-wave-text="dataNav">Data</span></a>
+        <a href="log.html"><span data-wave-text="logNav">Lab log</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" lang="en">English</option><option value="ru" lang="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</option><option value="de" lang="de">Deutsch</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title data-wave-text="opticalTitle">Optical orbit prediction</h1>
+    </header>
+    <article class="shell research-article">
+<p><span data-wave-text="opticalLead">How do orbit predictions change when the fit can use more observations? The pilot and transfer use real optical astrometry from the Minor Planet Center (MPC). Each object&#x27;s two fits are scored on the same later observations.</span></p>
+<h2 data-wave-text="gm3Heading">2013 GM3 · Retrospective observation-time split</h2><p><span data-wave-text="gm3Split">The 4 and 8 April 2013 UTC cutoffs used 22 and 38 observations. Both forecasts were scored on 25 observations from 10–13 April. The archive establishes reception dates; historical availability at each cutoff is unknown. An independent rerun reproduced the complete early Newtonian fit, forecast, and score byte for byte.</span></p>
+<h2 data-wave-text="yr4Heading">2024 YR4 · Dated publication cutoffs</h2><p><span data-wave-text="yr4Split">MPEC 2024-Y140 and 2024-Y189 define the 27 and 29 December 2024 UTC cutoffs (17 and 58 observations). Both forecasts used 41 later observations for scoring. Eleven earlier acquisitions published after the cutoff were excluded.</span></p>
+<div class="table-wrap"><table><caption><span data-wave-text="opticalTable">Newtonian weighted least squares</span></caption><thead><tr><th scope="col"><span data-wave-text="objectCol">Object</span></th><th scope="col"><span data-wave-text="cutoffCol">Cutoff</span></th><th scope="col"><span data-wave-text="trainingCol">Fit N</span></th><th scope="col"><span data-wave-text="testCol">Test N</span></th><th scope="col"><span data-wave-text="rmsCol">RMS (arcsec)</span></th><th scope="col"><span data-wave-text="logCol">Mean log density (nat)</span></th></tr></thead><tbody><tr><th scope="row">2013 GM3</th><td><span data-wave-text="earlyCut">Early</span></td><td>22</td><td>25</td><td><span data-number="40.930358941282435" data-digits="3">40.930</span></td><td><span data-number="-9.066141288617706" data-digits="3">−9.066</span></td></tr>
+<tr><th scope="row">2013 GM3</th><td><span data-wave-text="lateCut">Late</span></td><td>38</td><td>25</td><td><span data-number="1.1079429608132254" data-digits="3">1.108</span></td><td><span data-number="-3.679948187437795" data-digits="3">−3.680</span></td></tr>
+<tr><th scope="row">2024 YR4</th><td><span data-wave-text="Y140Cut">Y140</span></td><td>17</td><td>41</td><td><span data-number="0.5840403888334693" data-digits="3">0.584</span></td><td><span data-number="-3.824227158811358" data-digits="3">−3.824</span></td></tr>
+<tr><th scope="row">2024 YR4</th><td><span data-wave-text="Y189Cut">Y189</span></td><td>58</td><td>41</td><td><span data-number="1.5656105455112026" data-digits="3">1.566</span></td><td><span data-number="-3.117707206309912" data-digits="3">−3.118</span></td></tr></tbody></table></div><figure class="research-figure">
+      <img src="data/wave3/optical-errors.svg" alt="Two scatterplots of great-circle error for early and late Newtonian WLS fits, with logarithmic distance axes." data-wave-alt="errorFigureAlt">
+      <figcaption><span data-wave-text="errorFigure">Newtonian weighted least squares. Each point is a later measured reception. The vertical axes are logarithmic and scaled separately by object.</span> <a href="data/wave3/optical-exposures.csv"><span data-wave-text="errorFigureData">Per-observation CSV</span></a></figcaption>
+    </figure><p><span data-wave-text="opticalInterpret">For 2024 YR4, the early fit had smaller angular RMS and the late fit had higher mean predictive log density. RMS measures the offset of the predicted direction. Log density also accounts for forecast dispersion and the measurement model. The log-density reference area is one square arcsecond in the common gnomonic chart.</span></p>
+<h2 data-wave-text="checksHeading">Numerical and model sensitivity</h2><p><span data-wave-text="strictWls">All four 2024 YR4 weighted least-squares refits halved the fixed IAS15 step from 0.025 to 0.0125 day and halved the forecast Jacobian differences. The largest RMS change was 5.39 × 10⁻⁸ arcsec and the largest individual log-score change was 2.14 × 10⁻⁵ nat. Twelve separate forecast controls preserved the local ranging states and weights. Global ranging coverage and the physical interpretation of the small force contrast remain unresolved.</span></p>
+<figure class="research-figure">
+      <img src="data/wave3/gm3-affine.svg" alt="Original GM3 grid gives a positive difference; two affine estimates are close to zero and differ in sign." data-wave-alt="affineFigureAlt">
+      <figcaption><span data-wave-text="affineFigure">Late Newtonian 2013 GM3 solution on the same 25 observations. Changing the local quadrature moved the ranging-minus-WLS mean log score from +0.185 nat to values of opposite sign near zero. The method ranking remains unresolved.</span> <a href="data/wave3/gm3-affine-scores.csv"><span data-wave-text="affineFigureData">Quadrature CSV</span></a></figcaption>
+    </figure><ul class="research-links"><li><a href="data/wave3/optical-scores.csv"><span data-wave-text="allScores">All optical scores · both methods and force models (CSV)</span></a></li><li><a href="data/wave3/yr4-wls-sensitivity.csv"><span data-wave-text="wlsCsv">2024 YR4 strict least-squares comparison (CSV)</span></a></li><li><a href="data/wave3/yr4-ranging-sensitivity.csv"><span data-wave-text="rangingCsv">2024 YR4 fixed-mixture forecast controls (CSV)</span></a></li><li><a href="https://minorplanetcenter.net/mpec/K24/K24YE0.html"><span data-wave-text="mpecY140">MPC Circular 2024-Y140</span></a></li><li><a href="https://minorplanetcenter.net/mpec/K24/K24YI9.html"><span data-wave-text="mpecY189">MPC Circular 2024-Y189</span></a></li><li><a href="data/wave3/PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li></ul></article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>

@@ -52,10 +52,11 @@
   }
 
   function drawEncounter(lex) {
+    const plot = document.getElementById("minima");
+    if (!plot) return;
     const trajectory = data[selected];
     const [kmUnit, mUnit] = lex.units;
     const rows = trajectory.minima;
-    const plot = document.getElementById("minima");
     const compact = window.matchMedia("(max-width: 40rem)").matches;
     const width = compact ? 400 : 640;
     const left = compact ? 72 : 77;
@@ -142,7 +143,7 @@
   function drawGpu(lex) {
     const report = window.orbitGpu?.[lang];
     const panel = document.getElementById("gpu");
-    if (!report) return;
+    if (!report || !panel) return;
     const groups = element("div", undefined, "gpu-groups");
     for (const group of report.groups) {
       const item = element("section", undefined, "gpu-group");
@@ -177,15 +178,15 @@
     const lex = content[lang];
     const [, mUnit, mmUnit, umUnit, nsUnit, secondUnit] = lex.units;
     document.documentElement.lang = lang;
-    document.title = lex.title + " · Orbit Encounter Lab";
+    if (!document.body.dataset.library) document.title = lex.title + " · Orbit Encounter Lab";
     for (const node of document.querySelectorAll("[data-text]")) node.textContent = lex[node.dataset.text];
     for (const node of document.querySelectorAll("[data-label]")) node.setAttribute("aria-label", lex[node.dataset.label]);
     for (const img of document.querySelectorAll("img[data-alt]")) img.alt = lex[img.dataset.alt];
     drawEncounter(lex);
-    document.getElementById("step-chart").replaceChildren(createBars(data.steps.map(([count, delta], index) => ({
+    document.getElementById("step-chart")?.replaceChildren(createBars(data.steps.map(([count, delta], index) => ({
       name: lex.steps[index], magnitude: count, value: number(count) + " · " + number(delta, 3, true) + " " + mmUnit,
     })), lex.stepTitle));
-    document.getElementById("clock-chart").replaceChildren(createBars(data.clocks.map((delta, index) => ({
+    document.getElementById("clock-chart")?.replaceChildren(createBars(data.clocks.map((delta, index) => ({
       name: lex.clocks[index], magnitude: delta, value: number(delta, 3, true) + " " + mUnit,
     })), lex.clockTitle));
     const locatorRows = ["eros", "apophis"].map(key => {
@@ -193,7 +194,7 @@
       return [lex[key], number(row.matched), number(row.unresolved), number(row.distanceUm, 2) + " " + umUnit,
         number(row.timeNs, 2) + " " + nsUnit, number(row.scanSeconds, 3) + " / " + number(row.isolateSeconds, 3) + " " + secondUnit];
     });
-    document.getElementById("locator-table").replaceChildren(makeTable(lex.locCols, locatorRows, lex.locTitle));
+    document.getElementById("locator-table")?.replaceChildren(makeTable(lex.locCols, locatorRows, lex.locTitle));
     drawGpu(lex);
   }
 
