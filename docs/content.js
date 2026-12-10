@@ -148,6 +148,7 @@ window.orbitContent = {
 window.wave3Copy = {
   ru: {
     homeNav: "Обзор", opticalNav: "Астрометрия", returnsNav: "Возвраты", validationNav: "Проверки",
+    optionEn: "Английский", optionRu: "Русский", optionDe: "Немецкий",
     methodsNav: "Методы", archiveNav: "Архив", dataNav: "Данные", logNav: "Журнал",
     skipNav: "Перейти к содержанию", languageNav: "Язык", releaseNav: "Версия сайта",
     latestTitle: "Новые расчёты",
@@ -210,6 +211,7 @@ window.wave3Copy = {
   },
   de: {
     homeNav: "Übersicht", opticalNav: "Astrometrie", returnsNav: "Wiederbegegnungen", validationNav: "Validierung",
+    optionEn: "Englisch", optionRu: "Russisch", optionDe: "Deutsch",
     methodsNav: "Methoden", archiveNav: "Archiv", dataNav: "Daten", logNav: "Laborjournal",
     skipNav: "Zum Inhalt", languageNav: "Sprache", releaseNav: "Website-Version",
     latestTitle: "Neue Berechnungen",

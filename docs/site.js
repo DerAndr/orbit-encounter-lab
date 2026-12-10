@@ -21,7 +21,13 @@
   const view = document.body.dataset.library;
   const home = !!document.querySelector(".hero");
   const fragmentView = new Map();
+  const englishSource = new WeakMap();
   const titles = document.querySelector("[data-site-title]");
+
+  function localized(node, key, readSource) {
+    if (!englishSource.has(node)) englishSource.set(node, readSource());
+    return copies[language]?.[key] ?? englishSource.get(node);
+  }
 
   function localize() {
     document.documentElement.lang = language;
@@ -29,12 +35,10 @@
       node.hidden = node.lang !== language;
     }
     for (const node of document.querySelectorAll("[data-wave-text]")) {
-      const text = copies[language]?.[node.dataset.waveText] ?? copies.en?.[node.dataset.waveText];
-      if (text) node.textContent = text;
+      node.textContent = localized(node, node.dataset.waveText, () => node.textContent);
     }
     for (const node of document.querySelectorAll("[data-wave-alt]")) {
-      const text = copies[language]?.[node.dataset.waveAlt] ?? copies.en?.[node.dataset.waveAlt];
-      if (text) node.alt = text;
+      node.alt = localized(node, node.dataset.waveAlt, () => node.alt);
     }
     for (const node of document.querySelectorAll("[data-number]")) {
       const options = {maximumFractionDigits: Number(node.dataset.digits ?? 3)};

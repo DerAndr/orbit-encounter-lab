@@ -14,7 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 LOG_COPY_EN = (
     "Lab log",
     "Lab log",
-    "Completed five second-wave studies (joint OD, short-arc likelihood, 2029 spin\u2013orbit, Bernstein range bounds, two-part-time CUDA)",
+    "Published optical predictions and resonant search results",
 )
 SECTIONS_EN = {
     "turnover": "Force-model sensitivity of impact ensembles",
@@ -23,7 +23,7 @@ SECTIONS_EN = {
     "flow": "Calculation flow",
 }
 LANGS = ("en", "ru", "de")
-LOG_ROWS = 12
+LOG_ROWS = 13
 TRACE = "**/data/apophis-clock-trace.json*"
 MODE_RESULTS = "**/data/ias15_modes_strict_result.json*"
 
@@ -389,6 +389,35 @@ class SiteTest(unittest.TestCase):
                     dataset = page.request.get(self.base_url + href)
                     self.assertEqual(dataset.status, 200)
                     self.assertGreater(len(dataset.text().splitlines()), 1)
+
+    def test_returning_to_english_restores_source_copy(self):
+        page = self.page()
+        for route in ("", "optical.html", "returns.html", "validation.html", "encounters.html",
+                      "methods.html", "archive.html", "data.html", "log.html"):
+            with self.subTest(route=route):
+                page.goto(f"{self.base_url}{route}?lang=en")
+                if route in ("encounters.html", "methods.html", "archive.html", "data.html", "log.html"):
+                    expect(page.locator("#library-content > :first-child")).not_to_have_attribute(
+                        "data-library-status", ""
+                    )
+                capture = """() => ({
+                    strings: Array.from(document.querySelectorAll('[data-wave-text]'), node => node.textContent),
+                    alt: Array.from(document.querySelectorAll('[data-wave-alt]'), node => node.alt),
+                    title: document.title
+                })"""
+                original = page.evaluate(capture)
+                self.assertNotRegex(page.locator("body").inner_text(), r"[\u0400-\u052f]")
+                for locale in ("ru", "de"):
+                    page.locator("#lang").select_option(locale)
+                    self.assertNotEqual(page.evaluate(capture)["strings"], original["strings"])
+                    page.locator("#lang").select_option("en")
+                    expect(page.locator("html")).to_have_attribute("lang", "en")
+                    self.assertEqual(page.evaluate(capture), original)
+                    self.assertNotRegex(page.locator("body").inner_text(), r"[\u0400-\u052f]")
+        page.goto(f"{self.base_url}log.html?lang=en")
+        entry = page.locator("#wave3-release")
+        expect(entry.locator("time")).to_have_attribute("datetime", "2026-12-10")
+        expect(entry.locator("a")).to_have_count(4)
 
 
 if __name__ == "__main__":

@@ -9,13 +9,13 @@
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=6">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=11" defer></script>
+  <script src="content.js?v=12" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
   <script src="apophis-clock.js?v=3" defer></script>
   <script src="app.js?v=5" defer></script>
-  <script src="site.js?v=1" defer></script>
+  <script src="site.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-text="skip">Skip to content</a>
@@ -38,9 +38,9 @@
       <label class="locale">
         <span class="sr" data-text="language">Language</span>
         <select id="lang">
-          <option value="en" lang="en">English</option>
-          <option value="ru" lang="ru">Русский</option>
-          <option value="de" lang="de">Deutsch</option>
+          <option value="en" data-wave-text="optionEn">English</option>
+          <option value="ru" data-wave-text="optionRu">Russian</option>
+          <option value="de" data-wave-text="optionDe">German</option>
         </select>
       </label>
     </div>
@@ -3355,6 +3355,36 @@
         <span lang="de" data-lab-log-lang hidden>Neueste Arbeiten zuerst.</span>
       </p>
       <ol class="lab-log-list" role="list">
+        <li id="wave3-release">
+          <article>
+            <p class="caption"><time datetime="2026-12-10">
+              <span lang="en" data-lab-log-lang>10 December 2026</span>
+              <span lang="ru" data-lab-log-lang hidden>10 декабря 2026 года</span>
+              <span lang="de" data-lab-log-lang hidden>10. Dezember 2026</span>
+            </time></p>
+            <h3>
+              <span lang="en" data-lab-log-lang>Published optical predictions and resonant search results</span>
+              <span lang="ru" data-lab-log-lang hidden>Опубликованы оптические прогнозы и результаты поиска резонансного возврата</span>
+              <span lang="de" data-lab-log-lang hidden>Optische Vorhersagen und Ergebnisse der Suche nach resonanten Wiederbegegnungen veröffentlicht</span>
+            </h3>
+            <p>
+              <span lang="en" data-lab-log-lang>An independent repeat of the early Newtonian 2013 GM3 fit, forecast, and score matched the original files byte for byte. The two 2024 YR4 cutoffs used 17 and 58 training observations and shared 41 later MPC observations for evaluation. All four weighted least-squares refits passed the numerical sensitivity checks. Global coverage of systematic ranging remains unresolved.</span>
+              <span lang="ru" data-lab-log-lang hidden>Независимый повтор ранней ньютоновской подгонки орбиты 2013 GM3, прогноза и его оценки воспроизвёл исходные файлы побайтно. Для двух срезов 2024 YR4 в подгонке использовано 17 и 58 наблюдений, а для оценки обоих прогнозов — одни и те же 41 более позднее наблюдение MPC. Все четыре повторные подгонки взвешенным методом наименьших квадратов прошли проверку численной чувствительности. Глобальная полнота поиска методом дальностей остаётся неустановленной.</span>
+              <span lang="de" data-lab-log-lang hidden>Die unabhängige Wiederholung der frühen newtonschen Bahnanpassung, Vorhersage und Bewertung für 2013 GM3 stimmte bytegenau mit den Originaldateien überein. Für die beiden Stichtage von 2024 YR4 gingen 17 beziehungsweise 58 Beobachtungen in die Anpassung ein. Beide Vorhersagen wurden anhand derselben 41 späteren MPC-Beobachtungen bewertet. Alle vier Wiederholungen mit gewichteten kleinsten Quadraten bestanden die numerische Sensitivitätsprüfung. Die globale Abdeckung des systematischen Ranging-Verfahrens bleibt offen.</span>
+            </p>
+            <p>
+              <span lang="en" data-lab-log-lang>Two searches with 117 propagations each missed the archived 2013 GM3 9:8 return. Strict integration of the reference trajectory reproduced its sphere-entry time within 0.006 s. The study pages provide figures and link to synthetic controls, CSV tables, and provenance.</span>
+              <span lang="ru" data-lab-log-lang hidden>Два поиска по 117 интегрирований каждый пропустили архивный резонансный возврат 9:8 для 2013 GM3. Строгое интегрирование опорной траектории воспроизвело момент входа в сферу с отклонением в пределах 0,006 с. На страницах исследований приведены графики и ссылки на синтетические проверки, таблицы CSV и сведения о происхождении данных.</span>
+              <span lang="de" data-lab-log-lang hidden>Zwei Suchen mit je 117 Bahnintegrationen verfehlten die archivierte resonante 9:8-Wiederbegegnung von 2013 GM3. Die verschärfte Integration der Referenzbahn reproduzierte den Zeitpunkt des Kugeleintritts bis auf 0,006 s. Die Studienseiten zeigen Abbildungen und verlinken auf synthetische Kontrollfälle, CSV-Tabellen und Angaben zur Datenherkunft.</span>
+            </p>
+            <p class="caption lab-log-sources">
+              <a href="optical.html" data-wave-text="opticalNav">Optical</a> ·
+              <a href="returns.html" data-wave-text="returnsNav">Returns</a> ·
+              <a href="validation.html" data-wave-text="validationNav">Validation</a> ·
+              <a href="data.html" data-wave-text="dataNav">Data</a>
+            </p>
+          </article>
+        </li>
 <!-- turnover-log:start -->
 <li>
 <article>
@@ -3798,7 +3828,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.1.0">1.1.0</data>
+          <data value="1.1.1">1.1.1</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -3827,19 +3857,19 @@
           </thead>
           <tbody>
             <tr data-edition="en">
-              <th scope="row"><span lang="en">English</span></th>
-              <td><data value="2">2</data></td>
-              <td><data value="2">2</data></td>
+              <th scope="row"><span data-wave-text="optionEn">English</span></th>
+              <td><data value="3">3</data></td>
+              <td><data value="3">3</data></td>
             </tr>
             <tr data-edition="ru">
-              <th scope="row"><span lang="ru">Русский</span></th>
-              <td><data value="2">2</data></td>
-              <td><data value="2">2</data></td>
+              <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
+              <td><data value="3">3</data></td>
+              <td><data value="3">3</data></td>
             </tr>
             <tr data-edition="de">
-              <th scope="row"><span lang="de">Deutsch</span></th>
-              <td><data value="2">2</data></td>
-              <td><data value="2">2</data></td>
+              <th scope="row"><span data-wave-text="optionDe">German</span></th>
+              <td><data value="3">3</data></td>
+              <td><data value="3">3</data></td>
             </tr>
           </tbody>
         </table>
