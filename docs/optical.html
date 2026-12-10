@@ -6,24 +6,22 @@
   <meta name="description" content="Optical orbit prediction. Numerical research at Orbit Encounter Lab.">
   <title>Optical orbit prediction · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="content.js?v=12" defer></script>
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="content.js?v=13" defer></script>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
   <header class="top">
     <div class="shell masthead">
       <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
-      <nav aria-label="Site pages">
-        <a href="index.html"><span data-wave-text="homeNav">Overview</span></a>
-        <a href="optical.html" aria-current="page"><span data-wave-text="opticalNav">Optical</span></a>
-        <a href="returns.html"><span data-wave-text="returnsNav">Returns</span></a>
-        <a href="validation.html"><span data-wave-text="validationNav">Validation</span></a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html" aria-current="location"><span data-wave-text="calculationsNav">Calculations</span></a>
         <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
-        <a href="archive.html"><span data-wave-text="archiveNav">Archive</span></a>
-        <a href="data.html"><span data-wave-text="dataNav">Data</span></a>
-        <a href="log.html"><span data-wave-text="logNav">Lab log</span></a>
+        <a href="asteroids.html"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
       </nav>
       <label class="locale">
         <span class="sr"><span data-wave-text="languageNav">Language</span></span>
@@ -37,9 +35,9 @@
     </header>
     <article class="shell research-article">
 <p><span data-wave-text="opticalLead">How do orbit predictions change when the fit can use more observations? The pilot and transfer use real optical astrometry from the Minor Planet Center (MPC). Each object&#x27;s two fits are scored on the same later observations.</span></p>
-<h2 data-wave-text="gm3Heading">2013 GM3 · Retrospective observation-time split</h2><p><span data-wave-text="gm3Split">The 4 and 8 April 2013 UTC cutoffs used 22 and 38 observations. Both forecasts were scored on 25 observations from 10–13 April. The archive establishes reception dates; historical availability at each cutoff is unknown. An independent rerun reproduced the complete early Newtonian fit, forecast, and score byte for byte.</span></p>
-<h2 data-wave-text="yr4Heading">2024 YR4 · Dated publication cutoffs</h2><p><span data-wave-text="yr4Split">MPEC 2024-Y140 and 2024-Y189 define the 27 and 29 December 2024 UTC cutoffs (17 and 58 observations). Both forecasts used 41 later observations for scoring. Eleven earlier acquisitions published after the cutoff were excluded.</span></p>
-<div class="table-wrap"><table><caption><span data-wave-text="opticalTable">Newtonian weighted least squares</span></caption><thead><tr><th scope="col"><span data-wave-text="objectCol">Object</span></th><th scope="col"><span data-wave-text="cutoffCol">Cutoff</span></th><th scope="col"><span data-wave-text="trainingCol">Fit N</span></th><th scope="col"><span data-wave-text="testCol">Test N</span></th><th scope="col"><span data-wave-text="rmsCol">RMS (arcsec)</span></th><th scope="col"><span data-wave-text="logCol">Mean log density (nat)</span></th></tr></thead><tbody><tr><th scope="row">2013 GM3</th><td><span data-wave-text="earlyCut">Early</span></td><td>22</td><td>25</td><td><span data-number="40.930358941282435" data-digits="3">40.930</span></td><td><span data-number="-9.066141288617706" data-digits="3">−9.066</span></td></tr>
+<section id="gm3-optical"><h2 data-wave-text="gm3Heading">2013 GM3 · Retrospective observation-time split</h2><p><span data-wave-text="gm3Split">The 4 and 8 April 2013 UTC cutoffs used 22 and 38 observations. Both forecasts were scored on 25 observations from 10–13 April. The archive establishes reception dates; historical availability at each cutoff is unknown. An independent rerun reproduced the complete early Newtonian fit, forecast, and score byte for byte.</span></p>
+</section><section id="yr4-optical"><h2 data-wave-text="yr4Heading">2024 YR4 · Dated publication cutoffs</h2><p><span data-wave-text="yr4Split">MPEC 2024-Y140 and 2024-Y189 define the 27 and 29 December 2024 UTC cutoffs (17 and 58 observations). Both forecasts used 41 later observations for scoring. Eleven earlier acquisitions published after the cutoff were excluded.</span></p>
+</section><div class="table-wrap"><table><caption><span data-wave-text="opticalTable">Newtonian weighted least squares</span></caption><thead><tr><th scope="col"><span data-wave-text="objectCol">Object</span></th><th scope="col"><span data-wave-text="cutoffCol">Cutoff</span></th><th scope="col"><span data-wave-text="trainingCol">Fit N</span></th><th scope="col"><span data-wave-text="testCol">Test N</span></th><th scope="col"><span data-wave-text="rmsCol">RMS (arcsec)</span></th><th scope="col"><span data-wave-text="logCol">Mean log density (nat)</span></th></tr></thead><tbody><tr><th scope="row">2013 GM3</th><td><span data-wave-text="earlyCut">Early</span></td><td>22</td><td>25</td><td><span data-number="40.930358941282435" data-digits="3">40.930</span></td><td><span data-number="-9.066141288617706" data-digits="3">−9.066</span></td></tr>
 <tr><th scope="row">2013 GM3</th><td><span data-wave-text="lateCut">Late</span></td><td>38</td><td>25</td><td><span data-number="1.1079429608132254" data-digits="3">1.108</span></td><td><span data-number="-3.679948187437795" data-digits="3">−3.680</span></td></tr>
 <tr><th scope="row">2024 YR4</th><td><span data-wave-text="Y140Cut">Y140</span></td><td>17</td><td>41</td><td><span data-number="0.5840403888334693" data-digits="3">0.584</span></td><td><span data-number="-3.824227158811358" data-digits="3">−3.824</span></td></tr>
 <tr><th scope="row">2024 YR4</th><td><span data-wave-text="Y189Cut">Y189</span></td><td>58</td><td>41</td><td><span data-number="1.5656105455112026" data-digits="3">1.566</span></td><td><span data-number="-3.117707206309912" data-digits="3">−3.118</span></td></tr></tbody></table></div><figure class="research-figure">

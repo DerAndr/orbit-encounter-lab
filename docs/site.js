@@ -58,6 +58,9 @@
     }
     const compactFooter = document.querySelector("#overview-footer");
     if (compactFooter) compactFooter.hidden = !overview;
+    for (const id of ["results", "milestones"]) {
+      document.getElementById(id).hidden = overview && location.hash !== "#" + id;
+    }
   }
 
   function indexFragments(source) {
@@ -76,15 +79,6 @@
       const fragment = link.getAttribute("href");
       const page = fragmentView.get(fragment.slice(1));
       if (page && page !== currentView) link.href = filenames[page] + fragment;
-    }
-  }
-
-  function enableLegacyLinks() {
-    const links = document.querySelectorAll("a[data-page]");
-    for (const link of links) {
-      const page = link.dataset.page;
-      const original = link.getAttribute("href");
-      if (filenames[page] && original.startsWith("#")) link.href = filenames[page] + original;
     }
   }
 
@@ -113,7 +107,6 @@
   if (home) {
     showHome();
     window.addEventListener("hashchange", showHome);
-    enableLegacyLinks();
     if (!location.hash || ["#main", "#results", "#milestones", "#latest"].includes(location.hash)) {
       indexFragments(document);
       for (const section of document.querySelectorAll(".masthead nav, #results, #milestones")) {
@@ -139,7 +132,7 @@
       target.replaceChildren(fragment);
       localize();
       for (const name of ["measurements.js?v=8", "gpu-content.js?v=8", "apophis-clock-content.js?v=9",
-                          "apophis-clock.js?v=3", "app.js?v=5"]) {
+                          "apophis-clock.js?v=3", "app.js?v=6"]) {
         const script = document.createElement("script");
         script.src = name;
         script.async = false;

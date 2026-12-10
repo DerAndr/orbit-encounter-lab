@@ -4,8 +4,9 @@
   const data = window.orbitMeasurements;
   const bodyButtons = document.querySelectorAll("[data-body]");
   const svgNS = "http://www.w3.org/2000/svg";
-  let selected = "apophis";
-  const requested = new URLSearchParams(location.search).get("lang");
+  const params = new URLSearchParams(location.search);
+  let selected = params.get("body") === "eros" ? "eros" : "apophis";
+  const requested = params.get("lang");
   let lang = Object.hasOwn(content, requested) ? requested : "en";
 
   function element(tag, value, className) {

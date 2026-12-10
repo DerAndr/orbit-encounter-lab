@@ -6,24 +6,22 @@
   <meta name="description" content="Resonant return searches. Numerical research at Orbit Encounter Lab.">
   <title>Resonant return searches · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="content.js?v=12" defer></script>
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="content.js?v=13" defer></script>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
   <header class="top">
     <div class="shell masthead">
       <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
-      <nav aria-label="Site pages">
-        <a href="index.html"><span data-wave-text="homeNav">Overview</span></a>
-        <a href="optical.html"><span data-wave-text="opticalNav">Optical</span></a>
-        <a href="returns.html" aria-current="page"><span data-wave-text="returnsNav">Returns</span></a>
-        <a href="validation.html"><span data-wave-text="validationNav">Validation</span></a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html" aria-current="location"><span data-wave-text="calculationsNav">Calculations</span></a>
         <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
-        <a href="archive.html"><span data-wave-text="archiveNav">Archive</span></a>
-        <a href="data.html"><span data-wave-text="dataNav">Data</span></a>
-        <a href="log.html"><span data-wave-text="logNav">Lab log</span></a>
+        <a href="asteroids.html"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
       </nav>
       <label class="locale">
         <span class="sr"><span data-wave-text="languageNav">Language</span></span>
@@ -37,14 +35,14 @@
     </header>
     <article class="shell research-article">
 <p><span data-wave-text="returnsLead">Can a short adaptive orbit search recover a known resonant return on a second asteroid? Two fixed-budget searches tested two troughs of the same coarse 2013 GM3 survey.</span></p>
-<h2 data-wave-text="returnReference">Reference trajectory and search outcome</h2><p><span data-wave-text="reference">The historical comparator is the 9:8 return in April 2034 from archived 2013 GM3 orbit solution 20 at JD 2456388.5 TDB. Strict propagation of the archived reference reproduced the entry at JD 2464067.185520501 TDB within 0.006 s. The event is first entry inside the 6,378.1363 km geocentric sphere during the specified window.</span></p>
+<section id="gm3-return"><h2 data-wave-text="returnReference">Reference trajectory and search outcome</h2><p><span data-wave-text="reference">The historical comparator is the 9:8 return in April 2034 from archived 2013 GM3 orbit solution 20 at JD 2456388.5 TDB. Strict propagation of the archived reference reproduced the entry at JD 2464067.185520501 TDB within 0.006 s. The event is first entry inside the 6,378.1363 km geocentric sphere during the specified window.</span></p>
 <figure class="research-figure">
       <img src="data/wave3/gm3-return.svg" alt="Logarithmic geocentric distances for the two GM3 troughs and the Earth-centered classification radius." data-wave-alt="returnFigureAlt">
       <figcaption><span data-wave-text="returnFigure">The point pairs show coarse-sample and refined-candidate distances for the two separate searches. Both coarse values occur at the first time in the window. The horizontal line is the classification radius.</span> <a href="data/wave3/gm3-return-search.csv"><span data-wave-text="returnFigureData">Search CSV</span></a></figcaption>
     </figure><div class="table-wrap"><table><caption><span data-wave-text="returnTable">2013 GM3 search outcomes</span></caption><thead><tr><th scope="col"><span data-wave-text="troughCol">Trough</span></th><th scope="col"><span data-wave-text="callsCol">Propagations</span></th><th scope="col"><span data-wave-text="coarseCol">Coarse minimum (km)</span></th><th scope="col"><span data-wave-text="candidateCol">Refined minimum (km)</span></th><th scope="col"><span data-wave-text="eventCol">Sphere entry</span></th></tr></thead><tbody><tr><th scope="row">1</th><td>117</td><td><span data-number="24786916.09765364" data-digits="0">24,786,916</span></td><td><span data-number="73377820.31185536" data-digits="0">73,377,820</span></td><td><span data-wave-text="noEntry">None</span></td></tr>
 <tr><th scope="row">2</th><td>117</td><td><span data-number="15782144.91398209" data-digits="0">15,782,145</span></td><td><span data-number="69196991.20843534" data-digits="0">69,196,991</span></td><td><span data-wave-text="noEntry">None</span></td></tr></tbody></table></div><p><span data-wave-text="returnBudget">Each search used 13 velocity probes, 52 survey points including subdivision, 51 b-plane evaluations, and one event classification. The second trough was selected after inspecting the first survey. The independent repropagation of the archived reference was outside both search budgets.</span></p>
-<p><span data-wave-text="osControl">With the same 117-call cap, the 2026 OS adaptive control recovered its archived event. The direct and fixed-line controls found zero events in eight searches each. These fixed cases establish an implementation check and a failure to recover the known GM3 event at the tested budget. Search completeness, missed probability mass, and cost at matched accuracy remain unresolved.</span></p>
-<p><a href="data/wave3/os-search-controls.csv"><span data-wave-text="osCsv">2026 OS matched-call controls (CSV)</span></a> · <a href="data/wave3/PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></p></article>
+</section><section id="os-return-control"><h2 data-wave-text="osHeading">2026 OS control</h2><p><span data-wave-text="osControl">With the same 117-call cap, the 2026 OS adaptive control recovered its archived event. The direct and fixed-line controls found zero events in eight searches each. These fixed cases establish an implementation check and a failure to recover the known GM3 event at the tested budget. Search completeness, missed probability mass, and cost at matched accuracy remain unresolved.</span></p>
+</section><p><a href="data/wave3/os-search-controls.csv"><span data-wave-text="osCsv">2026 OS matched-call controls (CSV)</span></a> · <a href="data/wave3/PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></p></article>
   </main>
   <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
 </body>

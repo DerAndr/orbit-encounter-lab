@@ -13,8 +13,8 @@ from playwright.sync_api import expect, sync_playwright
 
 LOG_COPY_EN = (
     "Lab log",
-    "Lab log",
-    "Published optical predictions and resonant search results",
+    "News",
+    "Optical predictions and resonant returns",
 )
 SECTIONS_EN = {
     "turnover": "Force-model sensitivity of impact ensembles",
@@ -77,16 +77,15 @@ class SiteTest(unittest.TestCase):
 
     def check_log(self, page, lang):
         title_span = page.locator(f"#lab-log-title span[lang='{lang}']")
-        nav_span = page.locator(f"#lab-log-nav span[lang='{lang}']")
+        nav_span = page.locator("#lab-log-nav span")
         expect(title_span).to_be_visible()
         expect(nav_span).to_be_visible()
         self.assertTrue(title_span.inner_text().strip())
-        self.assertTrue(nav_span.inner_text().strip())
+        expect(nav_span).to_have_text({"en": "News", "ru": "\u041d\u043e\u0432\u043e\u0441\u0442\u0438", "de": "Aktuelles"}[lang])
         for other in LANGS:
             if other != lang:
                 expect(page.locator(f"#lab-log-title span[lang='{other}']")).to_be_hidden()
-                expect(page.locator(f"#lab-log-nav span[lang='{other}']")).to_be_hidden()
-        expect(page.locator("#lab-log-nav")).to_have_attribute("href", "#versions")
+        expect(page.locator("#lab-log-nav")).to_have_attribute("href", "log.html")
         rows = page.locator("#versions .lab-log-list > li:visible")
         expect(rows).to_have_count(LOG_ROWS)
         first_h3_span = rows.first.locator(f"h3 span[lang='{lang}']")
@@ -95,7 +94,7 @@ class SiteTest(unittest.TestCase):
         if lang == "en":
             title, nav, first = LOG_COPY_EN
             expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
-            expect(page.get_by_role("link", name=nav, exact=True)).to_have_attribute("href", "#versions")
+            expect(page.get_by_role("link", name=nav, exact=True)).to_have_attribute("href", "log.html")
             expect(rows.first.get_by_role("heading", name=first, exact=True)).to_be_visible()
         for row in rows.all():
             headings = row.get_by_role("heading", level=3)
@@ -136,8 +135,8 @@ class SiteTest(unittest.TestCase):
         self.visit(page, "en", "main")
         expect(page.get_by_role("heading", level=1, name="Asteroid impact hazard")).to_be_visible()
         hero = page.locator(".hero")
-        expect(hero.get_by_role("link", name="Results", exact=True)).to_have_attribute("href", "#latest")
-        expect(hero.get_by_role("link", name="Reproduce", exact=True)).to_have_attribute("href", "#sources")
+        expect(hero.get_by_role("link", name="Calculations", exact=True)).to_have_attribute("href", "calculations.html")
+        expect(hero.get_by_role("link", name="Asteroid catalog", exact=True)).to_have_attribute("href", "asteroids.html")
         expect(hero.locator("time")).to_have_attribute("datetime", "2029-04-13")
         expect(hero.locator(".encounter-range")).to_contain_text("38,011")
         self.assertGreater(hero.locator("img").evaluate("img => img.naturalWidth"), 0)
@@ -150,9 +149,9 @@ class SiteTest(unittest.TestCase):
         expect(page.locator("#results")).to_contain_text("2013 GM3")
         expect(page.locator("#results")).to_contain_text("2022 SX55")
         self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
-        hero.get_by_role("link", name="Reproduce", exact=True).click()
-        expect(page).to_have_url(re.compile(r"#sources$"))
-        expect(page.locator("#sources a[href$='studies/wave2']")).to_be_visible()
+        hero.get_by_role("link", name="Calculations", exact=True).click()
+        expect(page).to_have_url(re.compile(r"calculations\.html$"))
+        expect(page.locator("#satellites")).to_contain_text("NASA CARA")
 
     def test_hazard_opening_language_switch(self):
         page = self.page()
@@ -367,10 +366,30 @@ class SiteTest(unittest.TestCase):
         expect(page.locator("#math")).to_be_visible()
         expect(page.locator("#turnover")).to_have_count(0)
         expect(page.locator("#step-chart .bar-fill").first).to_be_visible()
-        page.locator('header a[href="archive.html"]').click()
+        page.locator('header a[href="data.html"]').click()
+        page.locator('main a[href="archive.html"]').click()
         expect(page.locator("#wave2")).to_be_visible()
         expect(page.locator("#math")).to_have_count(0)
-        expect(page.locator('header a[aria-current="page"]')).to_have_count(1)
+        expect(page.locator('header a[aria-current="location"]')).to_have_attribute("href", "data.html")
+
+    def test_primary_navigation_catalog_and_satellite_section(self):
+        page = self.page(viewport={"width": 360, "height": 780})
+        page.goto(self.base_url)
+        nav = page.locator(".primary-nav")
+        expect(nav.get_by_role("link")).to_have_text(
+            ["Home", "Calculations", "Methods", "Asteroids", "Details", "News"]
+        )
+        nav.get_by_role("link", name="Calculations").click()
+        expect(page.locator("#asteroid-calculations").get_by_role("link", name="Optical orbit prediction")).to_be_visible()
+        expect(page.locator("#satellites")).to_contain_text("First benchmark planned")
+        nav.get_by_role("link", name="Asteroids").click()
+        catalog = page.locator(".catalog-list")
+        expect(catalog.get_by_role("heading", level=2)).to_have_count(6)
+        expect(catalog.locator('a[href="archive.html#sx55-control"]')).to_be_visible()
+        catalog.locator('a[href*="body=eros"]').click()
+        expect(page.locator('[data-body="eros"]')).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#minima circle:visible")).to_have_count(5)
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 360)
 
     def test_research_figures_and_tables_without_javascript(self):
         page = self.page(java_script_enabled=False)
@@ -392,7 +411,7 @@ class SiteTest(unittest.TestCase):
 
     def test_returning_to_english_restores_source_copy(self):
         page = self.page()
-        for route in ("", "optical.html", "returns.html", "validation.html", "encounters.html",
+        for route in ("", "calculations.html", "asteroids.html", "optical.html", "returns.html", "validation.html", "encounters.html",
                       "methods.html", "archive.html", "data.html", "log.html"):
             with self.subTest(route=route):
                 page.goto(f"{self.base_url}{route}?lang=en")

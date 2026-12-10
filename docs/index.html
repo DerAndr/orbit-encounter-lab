@@ -7,33 +7,28 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=12" defer></script>
+  <script src="content.js?v=13" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
   <script src="apophis-clock.js?v=3" defer></script>
-  <script src="app.js?v=5" defer></script>
-  <script src="site.js?v=2" defer></script>
+  <script src="app.js?v=6" defer></script>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-text="skip">Skip to content</a>
   <header class="top">
     <div class="shell masthead">
       <a class="brand" href="#main"><img src="icon.svg?v=3" width="32" height="32" alt=""><span>Orbit Encounter Lab</span></a>
-      <nav data-label="nav" aria-label="Sections">
-        <a href="#latest"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
-        <a href="optical.html" data-wave-text="opticalNav">Optical</a>
-        <a href="returns.html" data-wave-text="returnsNav">Returns</a>
-        <a href="validation.html" data-wave-text="validationNav">Validation</a>
-        <a href="methods.html" data-wave-text="methodsNav">Methods</a>
-        <a href="data.html" data-wave-text="dataNav">Data</a>
-        <a id="lab-log-nav" href="#versions">
-          <span lang="en" data-lab-log-lang>Lab log</span>
-          <span lang="ru" data-lab-log-lang hidden>Журнал</span>
-          <span lang="de" data-lab-log-lang hidden>Laborjournal</span>
-        </a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html" aria-current="page"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html"><span data-wave-text="calculationsNav">Calculations</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="asteroids.html"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html" id="lab-log-nav"><span data-wave-text="newsNav">News</span></a>
       </nav>
       <label class="locale">
         <span class="sr" data-text="language">Language</span>
@@ -49,12 +44,11 @@
     <section class="hero" aria-labelledby="hazard-title">
       <div class="shell hero-wrap">
         <div class="intro">
-          <p class="eyebrow"><span lang="en" data-lab-log-lang>Celestial mechanics · Planetary defense</span><span lang="ru" data-lab-log-lang hidden>Небесная механика · Планетарная защита</span><span lang="de" data-lab-log-lang hidden>Himmelsmechanik · Planetare Verteidigung</span></p>
           <h1 id="hazard-title"><span lang="en" data-lab-log-lang>Asteroid impact hazard</span><span lang="ru" data-lab-log-lang hidden>Опасность столкновения с астероидами</span><span lang="de" data-lab-log-lang hidden>Einschlaggefahr durch Asteroiden</span></h1>
           <p class="lead"><span lang="en" data-lab-log-lang>We study how observations, dynamical models, and numerical methods shape estimates of impact probability across near-Earth asteroids.</span><span lang="ru" data-lab-log-lang hidden>Мы исследуем, как наблюдения, модели возмущающих сил и численные методы влияют на оценки вероятности столкновения околоземных астероидов с Землёй.</span><span lang="de" data-lab-log-lang hidden>Wir untersuchen, wie Beobachtungen, dynamische Modelle und numerische Verfahren die geschätzte Einschlagswahrscheinlichkeit erdnaher Asteroiden beeinflussen.</span></p>
           <div class="hero-actions">
-            <a href="#latest" class="action"><span lang="en" data-lab-log-lang>Results</span><span lang="ru" data-lab-log-lang hidden>Результаты</span><span lang="de" data-lab-log-lang hidden>Ergebnisse</span></a>
-            <a href="#sources" class="action action-secondary" data-page="data"><span lang="en" data-lab-log-lang>Reproduce</span><span lang="ru" data-lab-log-lang hidden>Воспроизвести</span><span lang="de" data-lab-log-lang hidden>Nachrechnen</span></a>
+            <a href="calculations.html" class="action" data-wave-text="calculationsNav">Calculations</a>
+            <a href="asteroids.html" class="action action-secondary" data-wave-text="catalogTitle">Asteroid catalog</a>
           </div>
         </div>
         <figure class="flyby">
@@ -77,13 +71,12 @@
     </section>
     <section class="shell section" id="latest" aria-labelledby="latest-title">
       <div class="section-head">
-        <h2 id="latest-title" data-wave-text="latestTitle">Latest calculations</h2>
-        <p data-wave-text="latestIntro">Optical predictions for two observed asteroids, a fixed-budget resonant search, and synthetic known-answer controls.</p>
+        <h2 id="latest-title" data-wave-text="latestTitle">Recent results</h2>
       </div>
       <ul class="study-index research-index">
         <li><h3><a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a></h3><p data-wave-text="opticalCard">2013 GM3 and 2024 YR4 predictions scored against later MPC observations.</p></li>
         <li><h3><a href="returns.html" data-wave-text="returnsTitle">Resonant return searches</a></h3><p data-wave-text="returnsCard">Two 117-propagation searches for the archived 2013 GM3 return.</p></li>
-        <li><h3><a href="validation.html" data-wave-text="validationTitle">Known-answer validation</a></h3><p data-wave-text="validationCard">Synthetic search and audit controls with three analytically known branches.</p></li>
+        <li><h3><a href="log.html#wave3-release" data-wave-text="latestLogLink">Latest lab entry</a></h3><p><time datetime="2026-12-10" data-wave-text="latestLogDate">10 December 2026</time></p></li>
       </ul>
     </section>
     <section class="milestones" id="milestones" aria-labelledby="milestones-title">
@@ -506,7 +499,7 @@
 <span lang="de" data-lab-log-lang hidden>0,0003</span></td><td><span lang="en" data-lab-log-lang>0.0004</span>
 <span lang="ru" data-lab-log-lang hidden>0,0004</span>
 <span lang="de" data-lab-log-lang hidden>0,0004</span></td></tr>
-<tr><td>2022 SX55</td><td><span lang="en" data-lab-log-lang>none (direct impactor)</span>
+<tr id="sx55-control"><td>2022 SX55</td><td><span lang="en" data-lab-log-lang>none (direct impactor)</span>
 <span lang="ru" data-lab-log-lang hidden>нет (прямое столкновение)</span>
 <span lang="de" data-lab-log-lang hidden>keine (direkter Einschlag)</span></td><td>—</td><td><span lang="en" data-lab-log-lang>solar 1PN → full gravity</span>
 <span lang="ru" data-lab-log-lang hidden>упрощённая → полная гравитационная модель</span>
@@ -3349,11 +3342,6 @@
         <span lang="ru" data-lab-log-lang hidden>Журнал лаборатории</span>
         <span lang="de" data-lab-log-lang hidden>Laborjournal</span>
       </h2>
-      <p class="caption">
-        <span lang="en" data-lab-log-lang>Entries are listed in reverse chronological order.</span>
-        <span lang="ru" data-lab-log-lang hidden>Сначала новые записи.</span>
-        <span lang="de" data-lab-log-lang hidden>Neueste Arbeiten zuerst.</span>
-      </p>
       <ol class="lab-log-list" role="list">
         <li id="wave3-release">
           <article>
@@ -3363,9 +3351,9 @@
               <span lang="de" data-lab-log-lang hidden>10. Dezember 2026</span>
             </time></p>
             <h3>
-              <span lang="en" data-lab-log-lang>Published optical predictions and resonant search results</span>
-              <span lang="ru" data-lab-log-lang hidden>Опубликованы оптические прогнозы и результаты поиска резонансного возврата</span>
-              <span lang="de" data-lab-log-lang hidden>Optische Vorhersagen und Ergebnisse der Suche nach resonanten Wiederbegegnungen veröffentlicht</span>
+              <span lang="en" data-lab-log-lang>Optical predictions and resonant returns</span>
+              <span lang="ru" data-lab-log-lang hidden>Оптические прогнозы и резонансные возвраты</span>
+              <span lang="de" data-lab-log-lang hidden>Optische Vorhersagen und resonante Wiederbegegnungen</span>
             </h3>
             <p>
               <span lang="en" data-lab-log-lang>An independent repeat of the early Newtonian 2013 GM3 fit, forecast, and score matched the original files byte for byte. The two 2024 YR4 cutoffs used 17 and 58 training observations and shared 41 later MPC observations for evaluation. All four weighted least-squares refits passed the numerical sensitivity checks. Global coverage of systematic ranging remains unresolved.</span>
@@ -3378,9 +3366,9 @@
               <span lang="de" data-lab-log-lang hidden>Zwei Suchen mit je 117 Bahnintegrationen verfehlten die archivierte resonante 9:8-Wiederbegegnung von 2013 GM3. Die verschärfte Integration der Referenzbahn reproduzierte den Zeitpunkt des Kugeleintritts bis auf 0,006 s. Die Studienseiten zeigen Abbildungen und verlinken auf synthetische Kontrollfälle, CSV-Tabellen und Angaben zur Datenherkunft.</span>
             </p>
             <p class="caption lab-log-sources">
-              <a href="optical.html" data-wave-text="opticalNav">Optical</a> ·
-              <a href="returns.html" data-wave-text="returnsNav">Returns</a> ·
-              <a href="validation.html" data-wave-text="validationNav">Validation</a> ·
+              <a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a> ·
+              <a href="returns.html" data-wave-text="returnsTitle">Resonant return searches</a> ·
+              <a href="validation.html" data-wave-text="validationTitle">Known-answer validation</a> ·
               <a href="data.html" data-wave-text="dataNav">Data</a>
             </p>
           </article>
@@ -3828,7 +3816,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.1.1">1.1.1</data>
+          <data value="1.2.0">1.2.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -3858,18 +3846,18 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="3">3</data></td>
-              <td><data value="3">3</data></td>
+              <td><data value="4">4</data></td>
+              <td><data value="4">4</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="3">3</data></td>
-              <td><data value="3">3</data></td>
+              <td><data value="4">4</data></td>
+              <td><data value="4">4</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="3">3</data></td>
-              <td><data value="3">3</data></td>
+              <td><data value="4">4</data></td>
+              <td><data value="4">4</data></td>
             </tr>
           </tbody>
         </table>
