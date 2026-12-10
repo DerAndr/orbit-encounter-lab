@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2022 SX55. Numerical research at Orbit Encounter Lab.">
+  <title>2022 SX55 · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="content.js?v=14" defer></script>
+  <script src="site.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html"><span data-wave-text="calculationsNav">Calculations</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="asteroids.html" aria-current="location"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" data-wave-text="optionEn">English</option><option value="ru" data-wave-text="optionRu">Russian</option><option value="de" data-wave-text="optionDe">German</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title>2022 SX55</h1>
+    </header>
+    <article class="shell research-article">
+<p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p><p><span data-wave-text="sx55ObjectLead">This direct-impact control uses a frozen historical orbit scenario and 512 paired model trajectories. It compares Newtonian dynamics with the full gravitational model.</span></p>
+<figure class="research-figure">
+      <img src="data/asteroids/sx55-ensemble.svg" alt="Counts of shared impacts, shared misses, losses, and gains for 2022 SX55." data-wave-alt="sx55ObjectEnsembleAlt">
+      <figcaption><span data-wave-text="sx55ObjectEnsemble">Counts of paired model classifications. The 232 shared hits and 280 shared misses are sample counts. The probability estimate below uses the archive&#x27;s sampling weights.</span> <a href="data/asteroids/sx55-ensemble.csv"><span data-wave-text="sx55ObjectEnsembleData">Classification CSV</span></a></figcaption>
+    </figure><div class="table-wrap compact-table"><table><caption><span data-wave-text="sx55ModelResults">Weighted estimate in the historical scenario</span></caption><thead><tr><th scope="col"><span data-wave-text="sampleTrajectories">Paired trajectories</span></th><th scope="col"><span data-wave-text="estimateCol">Probability estimate</span></th><th scope="col"><span data-wave-text="sampleErrorCol">Standard error</span></th></tr></thead><tbody><tr><th scope="row">512</th><td><span data-number="0.00406258059384116" data-digits="8">0.00406258</span></td><td><span data-number="0.00019905096590057446" data-digits="8">0.00019905</span></td></tr></tbody></table></div><p><span data-wave-text="sx55ArchiveScope">The published archive contains outcome counts and the weighted estimate. It does not expose the historical initial-state sample. The live JPL catalog record is a separate reference.</span></p>
+<h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="data/turnover-studies.json"><span data-wave-text="turnoverArchive">Archived ensemble results (JSON)</span></a></li><li><a href="data/TURNOVER-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li><li><a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2022%20SX55"><span data-wave-text="liveJplRecord">Current JPL catalog record</span></a></li><li><a href="archive.html#sx55-control"><span data-wave-text="directImpactLink">Direct-impact control</span></a></li></ul></article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>

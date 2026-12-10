@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2024 YR4. Numerical research at Orbit Encounter Lab.">
+  <title>2024 YR4 · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="content.js?v=14" defer></script>
+  <script src="site.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html"><span data-wave-text="calculationsNav">Calculations</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="asteroids.html" aria-current="location"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" data-wave-text="optionEn">English</option><option value="ru" data-wave-text="optionRu">Russian</option><option value="de" data-wave-text="optionDe">German</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title>2024 YR4</h1>
+    </header>
+    <article class="shell research-article">
+<p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p><p><span data-wave-text="yr4ObjectLead">The 27 and 29 December 2024 UTC release cutoffs used 17 and 58 optical observations. Both forecasts were scored against 41 later MPC observations. Eleven earlier acquisitions published after the cutoff were excluded.</span></p>
+<figure class="research-figure">
+      <img src="data/asteroids/yr4-optical-errors.svg" alt="Great-circle forecast errors for two Newtonian WLS fits of 2024 YR4." data-wave-alt="yr4ObjectErrorsAlt">
+      <figcaption><span data-wave-text="yr4ObjectErrors">Newtonian weighted least squares. The two fits are scored on the same 41 observations. The error axis is logarithmic.</span> <a href="data/asteroids/yr4-optical-exposures.csv"><span data-wave-text="yr4ObjectErrorsData">Per-observation CSV</span></a></figcaption>
+    </figure><div class="table-wrap"><table><caption><span data-wave-text="opticalTable">Newtonian weighted least squares</span></caption><thead><tr><th scope="col"><span data-wave-text="cutoffCol">Cutoff</span></th><th scope="col"><span data-wave-text="trainingCol">Fit N</span></th><th scope="col"><span data-wave-text="testCol">Test N</span></th><th scope="col"><span data-wave-text="rmsCol">RMS (arcsec)</span></th><th scope="col"><span data-wave-text="logCol">Mean log density (nat)</span></th></tr></thead><tbody><tr><th scope="row"><span data-wave-text="Y140Cut">Y140</span></th><td>17</td><td>41</td><td><span data-number="0.5840403888334693" data-digits="3">0.584</span></td><td><span data-number="-3.824227158811358" data-digits="3">−3.824</span></td></tr>
+<tr><th scope="row"><span data-wave-text="Y189Cut">Y189</span></th><td>58</td><td>41</td><td><span data-number="1.5656105455112026" data-digits="3">1.566</span></td><td><span data-number="-3.117707206309912" data-digits="3">−3.118</span></td></tr></tbody></table></div><p><span data-wave-text="opticalInterpret">For 2024 YR4, the early fit had smaller angular RMS and the late fit had higher mean predictive log density. RMS measures the offset of the predicted direction. Log density also accounts for forecast dispersion and the measurement model. The log-density reference area is one square arcsecond in the common gnomonic chart.</span></p>
+<h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://sbnmpc.astro.umd.edu/mpecwatch/byObject/object_K24Y04R.html"><span data-wave-text="yr4MpcIndex">MPC circular index</span></a></li><li><a href="https://minorplanetcenter.net/mpec/K24/K24YE0.html"><span data-wave-text="mpecY140">MPC Circular 2024-Y140</span></a></li><li><a href="https://minorplanetcenter.net/mpec/K24/K24YI9.html"><span data-wave-text="mpecY189">MPC Circular 2024-Y189</span></a></li><li><a href="data/wave3/yr4-wls-sensitivity.csv"><span data-wave-text="wlsCsv">2024 YR4 strict least-squares comparison (CSV)</span></a></li><li><a href="optical.html"><span data-wave-text="opticalTitle">Optical orbit prediction</span></a></li><li><a href="data/wave3/PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li></ul></article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>

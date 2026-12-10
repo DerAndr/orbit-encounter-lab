@@ -6,9 +6,9 @@
   <meta name="description" content="Optical orbit prediction. Numerical research at Orbit Encounter Lab.">
   <title>Optical orbit prediction · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="content.js?v=13" defer></script>
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="content.js?v=14" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
@@ -44,7 +44,8 @@
       <img src="data/wave3/optical-errors.svg" alt="Two scatterplots of great-circle error for early and late Newtonian WLS fits, with logarithmic distance axes." data-wave-alt="errorFigureAlt">
       <figcaption><span data-wave-text="errorFigure">Newtonian weighted least squares. Each point is a later measured reception. The vertical axes are logarithmic and scaled separately by object.</span> <a href="data/wave3/optical-exposures.csv"><span data-wave-text="errorFigureData">Per-observation CSV</span></a></figcaption>
     </figure><p><span data-wave-text="opticalInterpret">For 2024 YR4, the early fit had smaller angular RMS and the late fit had higher mean predictive log density. RMS measures the offset of the predicted direction. Log density also accounts for forecast dispersion and the measurement model. The log-density reference area is one square arcsecond in the common gnomonic chart.</span></p>
-<h2 data-wave-text="checksHeading">Numerical and model sensitivity</h2><p><span data-wave-text="strictWls">All four 2024 YR4 weighted least-squares refits halved the fixed IAS15 step from 0.025 to 0.0125 day and halved the forecast Jacobian differences. The largest RMS change was 5.39 × 10⁻⁸ arcsec and the largest individual log-score change was 2.14 × 10⁻⁵ nat. Twelve separate forecast controls preserved the local ranging states and weights. Global ranging coverage and the physical interpretation of the small force contrast remain unresolved.</span></p>
+<h2 data-wave-text="radarHeading">Why optical data?</h2><p><span data-wave-text="radarExplanation">Optical astrometry measures the object&#x27;s direction on the sky. Radar delay and Doppler add precise constraints on range and line-of-sight velocity when echoes are available. These experiments ask what could be predicted from optical observations alone at the chosen cutoffs. The reported tests score later optical directions.</span></p>
+<p><a href="https://ssd.jpl.nasa.gov/sb/radar.html"><span data-wave-text="radarSource">JPL small-body radar astrometry</span></a></p><h2 data-wave-text="checksHeading">Numerical and model sensitivity</h2><p><span data-wave-text="strictWls">All four 2024 YR4 weighted least-squares refits halved the fixed IAS15 step from 0.025 to 0.0125 day and halved the forecast Jacobian differences. The largest RMS change was 5.39 × 10⁻⁸ arcsec and the largest individual log-score change was 2.14 × 10⁻⁵ nat. Twelve separate forecast controls preserved the local ranging states and weights. Global ranging coverage and the physical interpretation of the small force contrast remain unresolved.</span></p>
 <figure class="research-figure">
       <img src="data/wave3/gm3-affine.svg" alt="Original GM3 grid gives a positive difference; two affine estimates are close to zero and differ in sign." data-wave-alt="affineFigureAlt">
       <figcaption><span data-wave-text="affineFigure">Late Newtonian 2013 GM3 solution on the same 25 observations. Changing the local quadrature moved the ranging-minus-WLS mean log score from +0.185 nat to values of opposite sign near zero. The method ranking remains unresolved.</span> <a href="data/wave3/gm3-affine-scores.csv"><span data-wave-text="affineFigureData">Quadrature CSV</span></a></figcaption>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="99942 Apophis. Numerical research at Orbit Encounter Lab.">
+  <title>99942 Apophis · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="content.js?v=14" defer></script>
+  <script src="site.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html"><span data-wave-text="calculationsNav">Calculations</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="asteroids.html" aria-current="location"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" data-wave-text="optionEn">English</option><option value="ru" data-wave-text="optionRu">Russian</option><option value="de" data-wave-text="optionDe">German</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title data-wave-text="apophisName">99942 Apophis</h1>
+    </header>
+    <article class="shell research-article">
+<p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p><p><span data-wave-text="apophisObjectLead">Nominal Earth-encounter minima from JPL solution 220 at JD 2459215.5 TDB. The two featured minima are compared with the JPL reference transfer SPK ephemeris.</span></p>
+<figure class="research-figure">
+      <img src="data/asteroids/apophis-minima.svg" alt="Seventeen geocentric distance minima for Apophis, with the 2029 and 2036 encounters highlighted." data-wave-alt="apophisMinimaAlt">
+      <figcaption><span data-wave-text="apophisMinima">Seventeen minima on the integrated nominal trajectory. The highlighted points are the 2029 flyby and the 2036 encounter.</span> <a href="data/asteroids/apophis-minima.csv"><span data-wave-text="apophisMinimaData">Encounter minima (CSV)</span></a></figcaption>
+    </figure><div class="table-wrap compact-table"><table><caption><span data-wave-text="benchmarkMinima">Benchmark minima</span></caption><thead><tr><th scope="col"><span data-wave-text="tdbEpochCol">Epoch (JD TDB)</span></th><th scope="col"><span data-wave-text="rangeKmCol">Geocentric distance (km)</span></th><th scope="col"><span data-wave-text="referenceDifferenceCol">Integration minus reference (m)</span></th></tr></thead><tbody><tr><th scope="row"><span data-number="2462240.4070919724" data-digits="6" data-grouping="off">2462240.407092</span></th><td><span data-number="38011.453531735184" data-digits="3">38011.454</span></td><td><span data-number="0.009719551599118859" data-digits="3">0.010</span></td></tr>
+<tr><th scope="row"><span data-number="2464779.8550041514" data-digits="6" data-grouping="off">2464779.855004</span></th><td><span data-number="46335958.997600034" data-digits="3">46335958.998</span></td><td><span data-number="373.20803850889206" data-digits="3">373.208</span></td></tr></tbody></table></div><figure class="research-figure">
+      <img src="apophis-flyby-2029.png" width="1404" height="585" alt="Projected path of Apophis past Earth in 2029" data-wave-alt="apophisProjectionAlt">
+      <figcaption><span data-wave-text="apophisProjection">Geocentric projection of the 2029 flyby from the JPL reference ephemeris. Earth is shown to scale.</span>
+        <a href="data/apophis-flyby-2029.json"><span data-wave-text="projectedTrajectoryData">Trajectory samples (JSON)</span></a></figcaption>
+    </figure><h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/src/orbit_encounter_lab/data/apophis_sbdb.json"><span data-wave-text="nominalOrbitInput">Frozen JPL orbit solution (JSON)</span></a></li><li><a href="https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/apophis/sb-99942-220.tsp"><span data-wave-text="apophisReferenceInput">JPL solution-220 reference (SPK)</span></a></li><li><a href="data/everhart27_isolation_apophis.json"><span data-wave-text="nominalResult">Archived integration (JSON)</span></a></li><li><a href="data/CPU-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li><li><a href="methods.html#apophis-clock"><span data-wave-text="timePrecisionLink">Numerical time precision</span></a></li></ul></article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>

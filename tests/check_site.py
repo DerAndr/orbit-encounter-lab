@@ -385,11 +385,41 @@ class SiteTest(unittest.TestCase):
         nav.get_by_role("link", name="Asteroids").click()
         catalog = page.locator(".catalog-list")
         expect(catalog.get_by_role("heading", level=2)).to_have_count(6)
-        expect(catalog.locator('a[href="archive.html#sx55-control"]')).to_be_visible()
-        catalog.locator('a[href*="body=eros"]').click()
+        expect(catalog.locator('a[href="2022-sx55.html"]')).to_be_visible()
+        catalog.get_by_role("link", name="433 Eros").click()
+        expect(page).to_have_url(re.compile(r"eros\.html\?lang=en$"))
+        expect(nav.locator('a[aria-current="location"]')).to_have_text("Asteroids")
+        page.locator('main a[href*="body=eros"]').click()
         expect(page.locator('[data-body="eros"]')).to_have_attribute("aria-pressed", "true")
         expect(page.locator("#minima circle:visible")).to_have_count(5)
         self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 360)
+
+    def test_asteroid_pages_link_figures_tables_and_sources(self):
+        page = self.page(java_script_enabled=False)
+        page.goto(f"{self.base_url}asteroids.html")
+        objects = {
+            "eros.html": ("433 Eros", "eros-minima.csv", "eros_sbdb.json"),
+            "apophis.html": ("99942 Apophis", "apophis-minima.csv", "apophis_sbdb.json"),
+            "2013-gm3.html": ("2013 GM3", "gm3-optical-exposures.csv", "2013_GM3_ades.json"),
+            "2022-sx55.html": ("2022 SX55", "sx55-ensemble.csv", "turnover-studies.json"),
+            "2024-yr4.html": ("2024 YR4", "yr4-optical-exposures.csv", "K24YE0.html"),
+            "2026-os.html": ("2026 OS", "os2026-ensemble.csv", "2026_OS_sbdb.json"),
+        }
+        links = page.locator(".catalog-list h2 a")
+        self.assertEqual({a.get_attribute("href") for a in links.all()}, set(objects))
+        for path, (name, dataset, source) in objects.items():
+            with self.subTest(object=name):
+                response = page.goto(f"{self.base_url}{path}")
+                self.assertEqual(response.status, 200)
+                expect(page.get_by_role("heading", level=1)).to_have_text(name)
+                expect(page.locator("main table tbody tr").first).to_be_visible()
+                expect(page.locator('#sources a[href$="' + source + '"]')).to_be_visible()
+                img = page.locator("main figure img").first
+                expect(img).to_have_js_property("complete", True)
+                self.assertGreater(img.evaluate("img => img.naturalWidth"), 0)
+                fig_data = page.locator(f'main figure a[href$="{dataset}"]')
+                expect(fig_data).to_be_visible()
+                self.assertEqual(page.request.get(self.base_url + fig_data.get_attribute("href")).status, 200)
 
     def test_research_figures_and_tables_without_javascript(self):
         page = self.page(java_script_enabled=False)
@@ -412,7 +442,8 @@ class SiteTest(unittest.TestCase):
     def test_returning_to_english_restores_source_copy(self):
         page = self.page()
         for route in ("", "calculations.html", "asteroids.html", "optical.html", "returns.html", "validation.html", "encounters.html",
-                      "methods.html", "archive.html", "data.html", "log.html"):
+                      "methods.html", "archive.html", "data.html", "log.html",
+                      "eros.html", "apophis.html", "2013-gm3.html", "2022-sx55.html", "2024-yr4.html", "2026-os.html"):
             with self.subTest(route=route):
                 page.goto(f"{self.base_url}{route}?lang=en")
                 if route in ("encounters.html", "methods.html", "archive.html", "data.html", "log.html"):

@@ -35,7 +35,9 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 .research-article > section > p { max-width: 78ch; line-height: 1.65; }
 .research-article h2 { margin: 2rem 0 .75rem; max-width: 45ch; }
 .research-article > p:first-child { font-size: 1.12rem; }
+.research-article > .catalog-back:first-child { font-size: .92rem; margin-bottom: 1rem; }
 .research-article table { min-width: 32rem; }
+.research-article .compact-table table { min-width: 0; }
 .research-article caption { text-align: left; font-weight: 650; caption-side: top; padding-bottom: .6rem; }
 .research-article .table-wrap { margin-block: 1.35rem; }
 .research-figure {

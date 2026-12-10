@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026 OS. Numerical research at Orbit Encounter Lab.">
+  <title>2026 OS · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="content.js?v=14" defer></script>
+  <script src="site.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html"><span data-wave-text="calculationsNav">Calculations</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="asteroids.html" aria-current="location"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" data-wave-text="optionEn">English</option><option value="ru" data-wave-text="optionRu">Russian</option><option value="de" data-wave-text="optionDe">German</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title>2026 OS</h1>
+    </header>
+    <article class="shell research-article">
+<p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p><p><span data-wave-text="osObjectLead">The nominal 2026 Earth encounter is based on frozen orbit solution 1 at JD 2461241.5 TDB. The ensemble below evaluates the archived 2036 return scenario.</span></p>
+<div class="table-wrap compact-table"><table><caption><span data-wave-text="osNominalDistance">Nominal 2026 Earth encounter</span></caption><thead><tr><th scope="col"><span data-wave-text="cadEpochCol">JPL CAD epoch (JD TDB)</span></th><th scope="col"><span data-wave-text="rangeKmCol">Geocentric distance (km)</span></th><th scope="col"><span data-wave-text="cadDifferenceCol">Integration minus JPL CAD (m)</span></th></tr></thead><tbody><tr><th scope="row"><span data-number="2461254.335623307" data-digits="6" data-grouping="off">2461254.335623</span></th><td><span data-number="1178434.7512969454" data-digits="3">1178434.751</span></td><td><span data-number="0.5751005373895168" data-digits="3">0.575</span></td></tr></tbody></table></div><figure class="research-figure">
+      <img src="data/asteroids/os2026-ensemble.svg" alt="Weighted model probability by force model for 2026 OS, with one standard error." data-wave-alt="osObjectEnsembleAlt">
+      <figcaption><span data-wave-text="osObjectEnsemble">The four force models use the same 1,024 model trajectories. Whiskers show one standard error of each weighted estimate. The probabilities describe the archived orbit scenario.</span> <a href="data/asteroids/os2026-ensemble.csv"><span data-wave-text="osObjectEnsembleData">Ensemble CSV</span></a></figcaption>
+    </figure><p><span data-wave-text="osObjectSearch">The adaptive control recovered the archived event in one search with 117 propagations. Direct and fixed-line search each missed it in eight trials at the same cap.</span></p>
+<h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/studies/wave2/od/data/2026_OS_sbdb.json"><span data-wave-text="nominalOrbitInput">Frozen JPL orbit solution (JSON)</span></a></li><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/studies/wave2/od/data/2026_OS_ades.json"><span data-wave-text="mpcArchivedInput">Frozen MPC optical observations (ADES JSON)</span></a></li><li><a href="data/wave3/os-search-controls.csv"><span data-wave-text="osCsv">2026 OS matched-call controls (CSV)</span></a></li><li><a href="data/turnover-studies.json"><span data-wave-text="turnoverArchive">Archived ensemble results (JSON)</span></a></li><li><a href="data/TURNOVER-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li></ul></article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>

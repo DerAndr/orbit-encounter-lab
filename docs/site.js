@@ -41,7 +41,10 @@
       node.alt = localized(node, node.dataset.waveAlt, () => node.alt);
     }
     for (const node of document.querySelectorAll("[data-number]")) {
-      const options = {maximumFractionDigits: Number(node.dataset.digits ?? 3)};
+      const options = {
+        maximumFractionDigits: Number(node.dataset.digits ?? 3),
+        useGrouping: node.dataset.grouping !== "off",
+      };
       node.textContent = new Intl.NumberFormat(language, options).format(Number(node.dataset.number));
     }
     if (titles) document.title = titles.textContent + " · Orbit Encounter Lab";

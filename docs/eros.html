@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="433 Eros. Numerical research at Orbit Encounter Lab.">
+  <title>433 Eros · Orbit Encounter Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="content.js?v=14" defer></script>
+  <script src="site.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-wave-text="skipNav">Skip to content</span></a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="index.html"><img src="icon.svg" width="32" height="32" alt="">Orbit Encounter Lab</a>
+      <nav class="primary-nav" aria-label="Site pages">
+        <a href="index.html"><span data-wave-text="homeNav">Home</span></a>
+        <a href="calculations.html"><span data-wave-text="calculationsNav">Calculations</span></a>
+        <a href="methods.html"><span data-wave-text="methodsNav">Methods</span></a>
+        <a href="asteroids.html" aria-current="location"><span data-wave-text="asteroidsNav">Asteroids</span></a>
+        <a href="data.html"><span data-wave-text="detailsNav">Details</span></a>
+        <a href="log.html"><span data-wave-text="newsNav">News</span></a>
+      </nav>
+      <label class="locale">
+        <span class="sr"><span data-wave-text="languageNav">Language</span></span>
+        <select id="lang"><option value="en" data-wave-text="optionEn">English</option><option value="ru" data-wave-text="optionRu">Russian</option><option value="de" data-wave-text="optionDe">German</option></select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <header class="shell research-header">
+      <h1 data-site-title data-wave-text="erosName">433 Eros</h1>
+    </header>
+    <article class="shell research-article">
+<p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p><p><span data-wave-text="erosObjectLead">Nominal Earth-encounter minima from JPL solution 659 at JD 2453311.5 TDB. The independent benchmark uses archived geocentric Horizons states.</span></p>
+<figure class="research-figure">
+      <img src="data/asteroids/eros-minima.svg" alt="Five geocentric distance minima for 433 Eros from 2005 to 2012 on a logarithmic scale." data-wave-alt="erosMinimaAlt">
+      <figcaption><span data-wave-text="erosMinima">Five minima from the nominal integration. The highlighted point is the January 2012 benchmark.</span> <a href="data/asteroids/eros-minima.csv"><span data-wave-text="erosMinimaData">Encounter minima (CSV)</span></a></figcaption>
+    </figure><div class="table-wrap compact-table"><table><caption><span data-wave-text="benchmarkMinima">Benchmark minima</span></caption><thead><tr><th scope="col"><span data-wave-text="tdbEpochCol">Epoch (JD TDB)</span></th><th scope="col"><span data-wave-text="rangeKmCol">Geocentric distance (km)</span></th><th scope="col"><span data-wave-text="referenceDifferenceCol">Integration minus reference (m)</span></th></tr></thead><tbody><tr><th scope="row"><span data-number="2455957.958754861" data-digits="6" data-grouping="off">2455957.958755</span></th><td><span data-number="26729521.371072147" data-digits="3">26729521.371</span></td><td><span data-number="137.49851658940315" data-digits="3">137.499</span></td></tr></tbody></table></div><h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/src/orbit_encounter_lab/data/eros_sbdb.json"><span data-wave-text="nominalOrbitInput">Frozen JPL orbit solution (JSON)</span></a></li><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/src/orbit_encounter_lab/data/eros_horizons.json"><span data-wave-text="erosReferenceInput">Frozen Horizons reference (JSON)</span></a></li><li><a href="data/everhart27_isolation_eros.json"><span data-wave-text="nominalResult">Archived integration (JSON)</span></a></li><li><a href="data/CPU-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li><li><a href="encounters.html?body=eros#encounters"><span data-wave-text="interactiveEncounters">Interactive encounter comparison</span></a></li></ul></article>
+  </main>
+  <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
+</body>
+</html>
