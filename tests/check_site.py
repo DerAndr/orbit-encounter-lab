@@ -465,7 +465,8 @@ class SiteTest(unittest.TestCase):
         expect(page.locator("figure img")).to_have_count(3)
         for img in page.locator("figure img").all():
             img.scroll_into_view_if_needed()
-            self.assertTrue(img.evaluate("(img) => img.complete && img.naturalWidth > 0"))
+            expect(img).to_have_js_property("complete", True)
+            self.assertGreater(img.evaluate("(img) => img.naturalWidth"), 0)
         for csv in page.locator('a[href$=".csv"]').all():
             self.assertTrue(page.request.get(csv.evaluate("(a) => a.href")).ok)
         page.locator("#lang").select_option("ru")
