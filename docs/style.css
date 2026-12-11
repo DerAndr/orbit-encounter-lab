@@ -67,6 +67,28 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 .orbit-scale-layout .research-figure { margin: 0; }
 .orbit-scale-layout .table-wrap { margin-top: 0; }
 .orbit-scale-layout td { font-variant-numeric: tabular-nums; }
+.flyby-interactive { min-width: 0; }
+.flyby-controls { padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); }
+.flyby-slider-row, .flyby-control-row { display: flex; align-items: center; gap: .55rem; }
+.flyby-slider-row { margin-block: .35rem .7rem; }
+.flyby-control-row { flex-wrap: wrap; }
+.flyby-slider-row input { flex: 1; min-width: 0; accent-color: var(--blue); }
+.flyby-slider-row output { min-width: 5.5ch; text-align: end; font-variant-numeric: tabular-nums; }
+.flyby-control-row button, .flyby-control-row select { font: inherit; padding: .25rem .55rem; border: 1px solid var(--control-line); border-radius: .2rem; background: var(--paper); color: var(--ink); }
+.flyby-interactive canvas { display: block; width: 100%; aspect-ratio: 1.15; height: auto; margin-block: .65rem; background: var(--surface); border: 1px solid var(--line); }
+.flyby-interactive canvas[data-view="moon"] { aspect-ratio: 1.65; }
+.flyby-legend { display: flex; flex-wrap: wrap; gap: .2rem .8rem; list-style: none; padding: 0; margin: .55rem 0 .85rem; }
+.flyby-legend li::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-inline-end: .3rem; background: var(--guide); }
+.guide-earth { --guide: #2f5c80; }
+.guide-leo { --guide: #2f747f; }
+.guide-gps { --guide: #3d677e; }
+.guide-geo { --guide: #6a588d; }
+.guide-asteroid { --guide: #a34722; }
+.guide-moon { --guide: #586579; }
+.flyby-distances { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-block: .75rem; }
+.flyby-distances dd { font-weight: 650; font-variant-numeric: tabular-nums; margin: 0; }
+.flyby-radius-status { margin-bottom: .45rem; }
+#flyby-projection { color: var(--muted); font-size: .9rem; }
 @media (max-width: 46rem) {
   .orbit-scale-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }

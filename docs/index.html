@@ -7,15 +7,17 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=18" defer></script>
+  <script src="content.js?v=19" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
   <script src="apophis-clock.js?v=3" defer></script>
   <script src="app.js?v=6" defer></script>
-  <script src="site.js?v=5" defer></script>
+  <script src="site.js?v=6" defer></script>
+  <link rel="preload" href="data/apophis-orbit-scales/ephemeris.json" as="fetch" crossorigin>
+  <script src="apophis-flyby.js?v=1" defer></script>
   <script src="carousel.js?v=1" defer></script>
 </head>
 <body>
@@ -67,7 +69,7 @@
           <img src="apophis-flyby-2029.png" width="1404" height="585" data-alt="flybyAlt" alt="Projected path of Apophis past Earth, with the predicted closest approach marked.">
           <figcaption><span lang="en" data-lab-log-lang>Geocentric trajectory predicted from observations using JPL orbit 220 and DE441. Earth is shown to scale.</span><span lang="ru" data-lab-log-lang hidden>Прогноз геоцентрической траектории по наблюдениям с использованием решения JPL № 220 и эфемериды DE441. Земля изображена в масштабе.</span><span lang="de" data-lab-log-lang hidden>Aus Beobachtungen vorhergesagte geozentrische Bahn nach JPL-Bahnlösung 220 und DE441. Die Erde ist maßstabsgetreu dargestellt.</span>
             <a href="data/apophis-flyby-2029.json"><span lang="en" data-lab-log-lang>Trajectory data</span><span lang="ru" data-lab-log-lang hidden>Данные траектории</span><span lang="de" data-lab-log-lang hidden>Bahndaten</span></a>
-            <a href="#orbit-scales" data-wave-text="orbitScaleTitle">Apophis, satellites, and the Moon</a>
+            <a href="#orbit-scales" data-wave-text="flybyExplore">Interactive flyby</a>
           </figcaption>
         </figure>
       </div>
@@ -87,7 +89,44 @@
       <h2 id="orbit-scales-title" data-wave-text="orbitScaleTitle">Apophis, satellites, and the Moon</h2>
       <p class="orbit-scale-lead" data-wave-text="orbitScaleLead">At closest approach, Apophis passes about 38,011 km from Earth's center, roughly 4,153 km inside the geostationary radius and one tenth of the mean Earth–Moon distance.</p>
       <div class="orbit-scale-layout">
-        <figure class="research-figure">
+        <div class="flyby-interactive" data-flyby-interactive hidden>
+          <div class="flyby-controls">
+            <label for="flyby-time"><span data-wave-text="flybyTime">Time relative to closest approach (TDB)</span></label>
+            <div class="flyby-slider-row">
+              <input id="flyby-time" type="range" min="-240" max="240" step="5" value="0">
+              <output for="flyby-time" data-flyby-offset>0 min</output>
+            </div>
+            <div class="flyby-control-row">
+              <label for="flyby-zoom"><span data-wave-text="flybyZoom">Scale</span></label>
+              <select id="flyby-zoom">
+                <option value="near" data-wave-text="flybyZoomNear">Close-up</option>
+                <option value="orbits" selected data-wave-text="flybyZoomOrbits">Satellite orbits</option>
+                <option value="moon" data-wave-text="flybyZoomMoon">Earth and Moon</option>
+              </select>
+              <button type="button" data-flyby-reset data-wave-text="flybyReset">Closest approach</button>
+            </div>
+          </div>
+          <canvas width="600" height="520" role="img" aria-labelledby="orbit-scales-title" aria-describedby="flyby-projection"></canvas>
+          <ul class="flyby-legend">
+            <li class="guide-earth"><span data-wave-text="flybyEarth">Earth</span></li>
+            <li class="guide-leo">LEO</li>
+            <li class="guide-gps">GPS</li>
+            <li class="guide-geo">GEO</li>
+            <li class="guide-asteroid"><span data-wave-text="flybyAsteroid">Apophis</span></li>
+            <li class="guide-moon"><span data-wave-text="flybyMoon">Moon</span></li>
+          </ul>
+          <p data-flyby-outside hidden data-wave-text="flybyAsteroidOutside">Apophis is outside this view. Select a wider scale to see it.</p>
+          <dl class="flyby-distances">
+            <div><dt data-wave-text="flybyToEarth">Apophis to Earth’s center</dt><dd data-flyby-earth></dd></div>
+            <div><dt data-wave-text="flybyToMoon">Apophis to the Moon’s center</dt><dd data-flyby-moon></dd></div>
+          </dl>
+          <p class="flyby-radius-status">
+            <span data-flyby-inside-geo data-wave-text="flybyInsideGeo" hidden>Closer to Earth than the geostationary radius.</span>
+            <span data-flyby-outside-geo data-wave-text="flybyOutsideGeo" hidden>At or beyond the geostationary radius.</span>
+          </p>
+          <p id="flyby-projection" data-wave-text="flybyProjection">Apophis and Moon positions are projected onto the flyby plane. The distances shown above use all three spatial coordinates. The satellite rings show reference radii.</p>
+        </div>
+        <figure class="research-figure" data-flyby-static>
           <a href="data/apophis-orbit-scales/distance-scales.png"><img src="data/apophis-orbit-scales/distance-scales.png" width="1278" height="1314" loading="lazy"
             alt="Two scales compare the projected Apophis flyby, reference circles for low Earth orbit, GPS and geostationary orbit, and the much greater mean distance to the Moon." data-wave-alt="orbitScaleAlt"></a>
           <figcaption><span data-wave-text="orbitScaleCaption">The circles mark distances in the projected flyby plane. The satellite references are nominal orbital radii, and the Moon marker gives its mean distance. A conjunction with any specific satellite would require its position at the time of the flyby.</span></figcaption>
@@ -98,16 +137,18 @@
               <thead><tr><th scope="col" data-wave-text="orbitScaleReference">Distance reference</th><th scope="col" data-wave-text="rangeKmCol">Geocentric distance (km)</th></tr></thead>
               <tbody>
               <tr><th scope="row" data-wave-text="orbitScaleEarth">Earth's reference surface</th><td><span data-number="6378.1363" data-digits="0">6,378</span></td></tr>
-              <tr><th scope="row" data-wave-text="orbitScaleLeo">Low orbit, 500 km altitude</th><td><span data-number="6878.1363" data-digits="0">6,878</span></td></tr>
-              <tr><th scope="row" data-wave-text="orbitScaleGps">GPS orbit</th><td><span data-number="26578.1363" data-digits="0">26,578</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleLeo">Low orbit, 500 km altitude</th><td><span data-orbit-guide="leo" data-number="6878.1363" data-digits="0">6,878</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleGps">GPS orbit</th><td><span data-orbit-guide="gps" data-number="26578.1363" data-digits="0">26,578</span></td></tr>
               <tr><th scope="row" data-wave-text="orbitScaleApophis">Apophis at closest approach</th><td><span data-number="38011.45352200101" data-digits="0">38,011</span></td></tr>
-              <tr><th scope="row" data-wave-text="orbitScaleGeo">Geostationary orbit</th><td><span data-number="42164.1363" data-digits="0">42,164</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleGeo">Geostationary orbit</th><td><span data-orbit-guide="geo" data-number="42164.1363" data-digits="0">42,164</span></td></tr>
               <tr><th scope="row" data-wave-text="orbitScaleMoon">Moon, mean distance</th><td><span data-number="384400" data-digits="0">384,400</span></td></tr>
               </tbody>
             </table>
           </div>
           <ul class="research-links">
             <li><a href="data/apophis-orbit-scales/distances.csv" data-wave-text="orbitScaleCsv">Distance data (CSV)</a></li>
+            <li><a href="data/apophis-orbit-scales/ephemeris.json" data-wave-text="flybyData">Apophis and Moon ephemeris samples (JSON)</a></li>
+            <li><a href="data/apophis-orbit-scales/distance-scales.png" data-wave-text="flybyStatic">Static distance comparison</a></li>
             <li><a href="data/apophis-orbit-scales/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
           </ul>
         </div>
@@ -3918,7 +3959,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.7.0">1.7.0</data>
+          <data value="1.8.0">1.8.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -3948,18 +3989,18 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="9">9</data></td>
-              <td><data value="9">9</data></td>
+              <td><data value="10">10</data></td>
+              <td><data value="10">10</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="9">9</data></td>
-              <td><data value="9">9</data></td>
+              <td><data value="10">10</data></td>
+              <td><data value="10">10</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="9">9</data></td>
-              <td><data value="9">9</data></td>
+              <td><data value="10">10</data></td>
+              <td><data value="10">10</data></td>
             </tr>
           </tbody>
         </table>

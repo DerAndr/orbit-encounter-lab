@@ -23,7 +23,7 @@ def check_kernel(path, expected):
         raise ValueError(f"{path.name} SHA-256 mismatch: {actual}")
 
 
-def sample_flyby(apophis_path, planets_path):
+def sample_flyby(apophis_path, planets_path, *, include_spatial=False):
     check_kernel(apophis_path, APOPHIS_SHA256)
     check_kernel(planets_path, DE441_SHA256)
     asteroid, planets = SPK.open(str(apophis_path)), SPK.open(str(planets_path))
@@ -70,7 +70,7 @@ def sample_flyby(apophis_path, planets_path):
         positions = np.array(
             [relative(closest + minute / 1440)[0] for minute in elapsed]
         )
-        return {
+        trajectory = {
             "source_jpl_orbit_220_tsp": APOPHIS_URL,
             "source_jpl_orbit_220_tsp_sha256": "c2b392e363ebfe639c658da587737a90c15e97d4cb49529bd5b2f452c7e21907",
             "source_apophis_spk_sha256": APOPHIS_SHA256,
@@ -86,6 +86,28 @@ def sample_flyby(apophis_path, planets_path):
             .round(6)
             .tolist(),
         }
+        if include_spatial:
+            axes = np.stack((x_axis, y_axis, np.cross(x_axis, y_axis)))
+            offsets = closest + elapsed / 1440
+            moon = (
+                planets[3, 301].compute(MIDNIGHT_JD_TDB, offsets)
+                - planets[3, 399].compute(MIDNIGHT_JD_TDB, offsets)
+            ).T
+            trajectory["spatial"] = {
+                "closest_jd_tdb": trajectory["closest_jd_tdb"],
+                "source_apophis_spk_sha256": APOPHIS_SHA256,
+                "source_de441_subset_sha256": DE441_SHA256,
+                "earth_reference_radius_km": EARTH_RADIUS_KM,
+                "columns": [
+                    "minutes_from_closest_approach_tdb",
+                    "apophis_x_km", "apophis_y_km", "apophis_z_km",
+                    "moon_x_km", "moon_y_km", "moon_z_km",
+                ],
+                "samples": np.column_stack((elapsed, positions @ axes.T, moon @ axes.T))
+                .round(6)
+                .tolist(),
+            }
+        return trajectory
     finally:
         asteroid.close()
         planets.close()
@@ -184,10 +206,19 @@ def main():
     parser.add_argument(
         "--data", required=True, type=Path, help="Destination JSON samples"
     )
-    parser.add_argument("--plot", required=True, type=Path, help="Destination PNG plot")
+    parser.add_argument("--plot", type=Path, help="Optional destination PNG plot")
+    parser.add_argument("--spatial-data", type=Path, help="Optional 3D Apophis and Moon sample JSON")
     args = parser.parse_args()
-    trajectory = sample_flyby(args.apophis, args.de441)
-    render(trajectory, args.plot)
+    trajectory = sample_flyby(args.apophis, args.de441, include_spatial=args.spatial_data is not None)
+    if args.spatial_data is not None:
+        spatial = trajectory.pop("spatial")
+        args.spatial_data.write_text(
+            json.dumps(spatial, indent=2, allow_nan=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+    if args.plot is not None:
+        render(trajectory, args.plot)
     args.data.write_text(
         json.dumps(trajectory, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",

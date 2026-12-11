@@ -677,3 +677,73 @@ Object.assign(window.wave3Copy.de, {
   orbitScaleMoon: "Mond, mittlere Entfernung",
   orbitScaleCsv: "Abstandsdaten (CSV)",
 });
+
+Object.assign(window.wave3Copy.en, {
+  flybyExplore: "Interactive flyby",
+  flybyTime: "Time relative to closest approach (TDB)",
+  flybyZoom: "Scale",
+  flybyZoomNear: "Close-up",
+  flybyZoomOrbits: "Satellite orbits",
+  flybyZoomMoon: "Earth and Moon",
+  flybyReset: "Closest approach",
+  flybyEarth: "Earth",
+  flybyAsteroid: "Apophis",
+  flybyMoon: "Moon",
+  flybyToEarth: "Apophis to Earth’s center",
+  flybyToMoon: "Apophis to the Moon’s center",
+  flybyProjection: "Apophis and Moon positions are projected onto the flyby plane. The distances shown above use all three spatial coordinates. The satellite rings show reference radii.",
+  flybyAsteroidOutside: "Apophis is outside this view. Select a wider scale to see it.",
+  flybyData: "Apophis and Moon ephemeris samples (JSON)",
+  flybyStatic: "Static distance comparison",
+});
+
+Object.assign(window.wave3Copy.ru, {
+  flybyExplore: "Интерактивная схема пролёта",
+  flybyTime: "Время относительно момента максимального сближения (TDB)",
+  flybyZoom: "Масштаб",
+  flybyZoomNear: "Ближний план",
+  flybyZoomOrbits: "Орбиты спутников",
+  flybyZoomMoon: "Земля и Луна",
+  flybyReset: "К моменту сближения",
+  flybyEarth: "Земля",
+  flybyAsteroid: "Апофис",
+  flybyMoon: "Луна",
+  flybyToEarth: "От Апофиса до центра Земли",
+  flybyToMoon: "От Апофиса до центра Луны",
+  flybyProjection: "Положения Апофиса и Луны спроецированы на плоскость пролёта. Расстояния выше рассчитаны по всем трём пространственным координатам. Кольца спутников показывают характерные радиусы орбит.",
+  flybyAsteroidOutside: "Апофис за пределами кадра. Выберите более широкий масштаб.",
+  flybyData: "Отсчёты эфемерид Апофиса и Луны (JSON)",
+  flybyStatic: "Статическая схема расстояний",
+});
+
+Object.assign(window.wave3Copy.de, {
+  flybyExplore: "Interaktiver Vorbeiflug",
+  flybyTime: "Zeit relativ zur größten Annäherung (TDB)",
+  flybyZoom: "Maßstab",
+  flybyZoomNear: "Größte Annäherung",
+  flybyZoomOrbits: "Satellitenbahnen",
+  flybyZoomMoon: "Erde und Mond",
+  flybyReset: "Zur größten Annäherung",
+  flybyEarth: "Erde",
+  flybyAsteroid: "Apophis",
+  flybyMoon: "Mond",
+  flybyToEarth: "Apophis bis zum Erdmittelpunkt",
+  flybyToMoon: "Apophis bis zum Mondmittelpunkt",
+  flybyProjection: "Die Positionen von Apophis und Mond sind auf die Vorbeiflugebene projiziert. Die oben angegebenen Abstände berücksichtigen alle drei Raumkoordinaten. Die Satellitenringe zeigen Referenzradien.",
+  flybyAsteroidOutside: "Apophis liegt außerhalb des Ausschnitts. Wählen Sie einen größeren Ausschnitt.",
+  flybyData: "Ephemeridenwerte für Apophis und Mond (JSON)",
+  flybyStatic: "Statischer Abstandsvergleich",
+});
+
+Object.assign(window.wave3Copy.en, {
+  flybyInsideGeo: "Closer to Earth than the geostationary radius.",
+  flybyOutsideGeo: "At or beyond the geostationary radius.",
+});
+Object.assign(window.wave3Copy.ru, {
+  flybyInsideGeo: "Расстояние до центра Земли меньше радиуса геостационарной орбиты.",
+  flybyOutsideGeo: "Расстояние до центра Земли достигает радиуса геостационарной орбиты или превышает его.",
+});
+Object.assign(window.wave3Copy.de, {
+  flybyInsideGeo: "Der Abstand zum Erdmittelpunkt ist kleiner als der geostationäre Bahnradius.",
+  flybyOutsideGeo: "Der Abstand zum Erdmittelpunkt erreicht oder überschreitet den geostationären Bahnradius.",
+});

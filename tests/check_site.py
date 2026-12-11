@@ -1,5 +1,6 @@
 """Exercise the published research site using an isolated headless browser."""
 
+import math
 import os
 import re
 import unittest
@@ -447,13 +448,59 @@ class SiteTest(unittest.TestCase):
             expect(scales.locator("tbody tr")).to_have_count(6)
             measured = scales.locator("tbody tr").last.locator("td").inner_text()
             self.assertEqual(re.sub(r"\s", " ", measured), lunar_distance)
-            image = scales.locator("img")
-            expect(image).to_have_js_property("complete", True)
-            self.assertGreater(image.evaluate("(img) => img.naturalWidth"), 0)
+            expect(scales.locator("canvas")).to_be_visible(timeout=10000)
+            expect(scales.locator("[data-flyby-earth]")).to_contain_text(re.compile(r"38\D011"))
+            expect(scales.locator("[data-flyby-static]")).to_be_hidden()
+            expect(page.locator("#turnover")).to_be_hidden()
             dataset = page.request.get(f"{self.base_url}data/apophis-orbit-scales/distances.csv")
             self.assertTrue(dataset.ok)
             self.assertEqual(len(dataset.text().splitlines()), 7)
             self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
+
+    def test_interactive_flyby_time_zoom_and_distances(self):
+        page = self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        self.visit(page, "en", "orbit-scales")
+        view = page.locator("[data-flyby-interactive]")
+        canvas = view.locator("canvas")
+        slider = view.locator("#flyby-time")
+        zoom = view.locator("#flyby-zoom")
+        expect(view).to_be_visible()
+        expect(view.locator("[data-flyby-inside-geo]")).to_be_visible()
+        initial = canvas.evaluate("(canvas) => canvas.toDataURL()")
+        slider.press("End")
+        expect(slider).to_have_attribute("aria-valuetext", re.compile(r"\+240"))
+        expect(view.locator("[data-flyby-outside-geo]")).to_be_visible()
+        self.assertNotEqual(initial, canvas.evaluate("(canvas) => canvas.toDataURL()"))
+        response = page.request.get(f"{self.base_url}data/apophis-orbit-scales/ephemeris.json")
+        self.assertEqual(response.status, 200)
+        _, ax, ay, az, mx, my, mz = response.json()["samples"][-1]
+        expect(view.locator("[data-flyby-earth]")).to_contain_text(f"{math.hypot(ax, ay, az):,.0f}")
+        expect(view.locator("[data-flyby-moon]")).to_contain_text(f"{math.dist((ax, ay, az), (mx, my, mz)):,.0f}")
+        zoom.select_option("near")
+        expect(view.locator("[data-flyby-outside]")).to_be_visible()
+        before = canvas.evaluate("(canvas) => canvas.toDataURL()")
+        zoom.select_option("moon")
+        expect(view.locator("[data-flyby-outside]")).to_be_hidden()
+        self.assertNotEqual(before, canvas.evaluate("(canvas) => canvas.toDataURL()"))
+        page.locator("#lang").select_option("ru")
+        expect(zoom).to_have_value("moon")
+        expect(slider).to_have_value("240")
+        view.locator("[data-flyby-reset]").click()
+        expect(slider).to_have_value("0")
+        expect(view.locator("[data-flyby-inside-geo]")).to_be_visible()
+
+    def test_interactive_flyby_keeps_static_fallback(self):
+        page = self.page()
+        page.route("**/apophis-orbit-scales/ephemeris.json", lambda route: route.abort())
+        self.visit(page, "en", "orbit-scales")
+        canvas = page.locator("#orbit-scales canvas")
+        figure = page.locator("[data-flyby-static]")
+        expect(figure).to_be_visible()
+        expect(canvas).to_be_hidden()
+        figure.scroll_into_view_if_needed()
+        image = figure.locator("img")
+        expect(image).to_have_js_property("complete", True)
+        self.assertGreater(image.evaluate("(img) => img.naturalWidth"), 0)
 
     def test_research_figures_and_tables_without_javascript(self):
         page = self.page(java_script_enabled=False)
