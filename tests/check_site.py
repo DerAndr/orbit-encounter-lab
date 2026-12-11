@@ -14,7 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 LOG_COPY_EN = (
     "Lab log",
     "News",
-    "Apophis after the 2029 flyby",
+    "Asteroid and satellite calculation review",
 )
 SECTIONS_EN = {
     "turnover": "Force-model sensitivity of impact ensembles",
@@ -23,7 +23,7 @@ SECTIONS_EN = {
     "flow": "Calculation flow",
 }
 LANGS = ("en", "ru", "de")
-LOG_ROWS = 14
+LOG_ROWS = 15
 TRACE = "**/data/apophis-clock-trace.json*"
 MODE_RESULTS = "**/data/ias15_modes_strict_result.json*"
 
@@ -91,9 +91,9 @@ class SiteTest(unittest.TestCase):
         lead = rows.first.get_by_role("heading", level=3)
         expect(lead).to_be_visible()
         expect(lead).to_have_text({
-            "en": "Apophis after the 2029 flyby",
+            "en": "Asteroid and satellite calculation review",
             "ru": re.compile(r"[\u0400-\u052f]"),
-            "de": "Apophis nach dem Vorbeiflug 2029",
+            "de": "Prüfung der Asteroiden- und Satellitenrechnungen",
         }[lang])
         if lang == "en":
             title, nav, first = LOG_COPY_EN
@@ -385,7 +385,7 @@ class SiteTest(unittest.TestCase):
         )
         nav.get_by_role("link", name="Calculations").click()
         expect(page.locator("#asteroid-calculations").get_by_role("link", name="Optical orbit prediction")).to_be_visible()
-        expect(page.locator("#satellites")).to_contain_text("First benchmark planned")
+        expect(page.locator("#satellites")).to_contain_text("Independent quadrature reproduced")
         nav.get_by_role("link", name="Asteroids").click()
         catalog = page.locator(".catalog-list")
         expect(catalog.get_by_role("heading", level=2)).to_have_count(6)
@@ -443,6 +443,31 @@ class SiteTest(unittest.TestCase):
                     self.assertEqual(dataset.status, 200)
                     self.assertGreater(len(dataset.text().splitlines()), 1)
 
+    def test_photometry_comparison_and_calculation_review(self):
+        page = self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        for lang in LANGS:
+            response = page.goto(f"{self.base_url}log.html?lang={lang}")
+            self.assertEqual(response.status, 200)
+            release = page.locator("#calculation-review")
+            expect(release).to_be_visible()
+            release.locator('a[href^="uncertainty.html"]').click()
+            comparison = page.locator("#photometry-and-yorp")
+            expect(comparison.locator("tbody tr")).to_have_count(3)
+            figure = comparison.locator("img")
+            expect(figure).to_be_visible()
+            expect(figure).not_to_have_attribute("alt", "")
+            expect(figure).to_have_js_property("complete", True)
+            self.assertGreater(figure.evaluate("(img) => img.naturalWidth"), 0)
+            if lang != "en":
+                expect(comparison.locator("h2")).not_to_have_text("Apophis thermal sensitivity")
+                expect(comparison.locator("tbody td").first).to_have_text("5,469")
+            else:
+                expect(comparison.locator("h2")).to_have_text("Apophis thermal sensitivity")
+                expect(comparison.locator("tbody td").first).to_have_text("5.469")
+            dataset = page.request.get(f"{self.base_url}data/asteroid-closeout/apophis-yorp.csv")
+            self.assertTrue(dataset.ok)
+            self.assertEqual(len(dataset.text().splitlines()), 13)
+
     def test_home_asteroid_carousel_and_uncertainty(self):
         page = self.page()
         page.goto(f"{self.base_url}?lang=en#post-encounter")
@@ -462,7 +487,7 @@ class SiteTest(unittest.TestCase):
         expect(uncertainty.locator("img")).to_be_visible()
         uncertainty.get_by_role("heading").get_by_role("link").click()
         expect(page.locator("html")).to_have_attribute("lang", "de")
-        expect(page.locator("figure img")).to_have_count(3)
+        expect(page.locator("figure img")).to_have_count(4)
         for img in page.locator("figure img").all():
             img.scroll_into_view_if_needed()
             expect(img).to_have_js_property("complete", True)

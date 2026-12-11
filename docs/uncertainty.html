@@ -7,7 +7,7 @@
   <title>Post-encounter uncertainty · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=9">
-  <script src="content.js?v=16" defer></script>
+  <script src="content.js?v=17" defer></script>
   <script src="site.js?v=5" defer></script>
 </head>
 <body>
@@ -34,10 +34,37 @@
       <h1 data-site-title data-wave-text="uncertaintyTitle">Post-encounter uncertainty</h1>
     </header>
     <article class="shell research-article">
-      <p data-wave-text="uncertaintyLead">In the Apophis experiment, different modeled rotations during the 2029 Earth flyby lead to different amounts of thermal recoil afterward. Across the six attitude and shape variants, the tested recoil coefficients give a span of 11.80 km in the minimum geocentric distance in 2036.</p>
+      <section id="photometry-and-yorp">
+        <h2 data-wave-text="yorpReviewTitle">Apophis thermal sensitivity</h2>
+        <p data-wave-text="yorpMethods">We used DK154 and TESS Sector 35 light curves to constrain the rotation phase at the 2029 flyby. The latest model calculates the YORP torque on the PDS radar shape with finite thermal inertia, nonlinear emission proportional to T⁴, and radiative exchange between facets. The comparison uses 64 matched orbit and thermal draws.</p>
+        <p data-wave-text="yorpFineResult">At a fixed initial orbit, the central 90% interval of minimum geocentric distance in 2036 narrowed by 46.08% with the zero-inertia optical shape and by 18.33% with the linear radar model. The nonlinear radar model gave a 5.76% reduction on the fine grid and a 0.50% increase on the coarse grid. The sign of the change depends on numerical resolution.</p>
+        <figure class="research-figure">
+          <a href="data/asteroid-closeout/apophis-yorp.png"><img src="data/asteroid-closeout/apophis-yorp.png" alt="Bars show 46.08%, 18.33%, and 5.76% narrowing with photometry-derived phases, and 0.50% widening for the coarse nonlinear model." data-wave-alt="yorpPlotAlt" width="1368" height="684"></a>
+          <figcaption><span data-wave-text="yorpPlotLabel">2036 central 90% distance width with a fixed initial orbit</span></figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <caption data-wave-text="yorpTable">Fixed-orbit 90% distance widths, fine nonlinear model</caption>
+            <thead><tr><th scope="col" data-wave-text="yorpYear">Encounter year</th><th scope="col" data-wave-text="yorpUniform">Uniform phases (km)</th><th scope="col" data-wave-text="yorpPhotometry">Photometry-derived phases (km)</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">2036</th><td><span data-number="5.469384469091892" data-digits="3">5.469</span></td><td><span data-number="5.154182963073254" data-digits="3">5.154</span></td></tr>
+            <tr><th scope="row">2044</th><td><span data-number="19.930576149374247" data-digits="3">19.931</span></td><td><span data-number="18.78195687942207" data-digits="3">18.782</span></td></tr>
+            <tr><th scope="row">2051</th><td><span data-number="39.449270891956985" data-digits="3">39.449</span></td><td><span data-number="37.17581848800182" data-digits="3">37.176</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-wave-text="yorpJointResult">When orbital uncertainty is included, the nonlinear model's projected 90% region areas changed by at most 0.116% across the 2036, 2044, and 2051 encounters. The full distance-interval widths increased by up to 22.90 km. These comparisons depend on the adopted spin, orbit, and thermal distributions.</p>
+        <ul class="research-links">
+          <li><a href="data/asteroid-closeout/apophis-yorp.csv" data-wave-text="yorpCsv">Thermal comparison (CSV)</a></li>
+          <li><a href="data/asteroid-closeout/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
+          <li><a href="https://sbn.psi.edu/pds/resource/apophis_shape.html" data-wave-text="yorpSources">PDS radar shape</a></li>
+          <li><a href="data/asteroid-closeout/plot.py" data-wave-text="uncertaintyRebuild">Figure rebuild script</a></li>
+        </ul>
+      </section>
 
       <section id="spin">
         <h2 data-wave-text="uncertaintySpin">How the flyby changes thermal recoil</h2>
+        <p data-wave-text="uncertaintyLead">In the Apophis experiment, different modeled rotations during the 2029 Earth flyby lead to different amounts of thermal recoil afterward. Across the six attitude and shape variants, the tested recoil coefficients give a span of 11.80 km in the minimum geocentric distance in 2036.</p>
         <p data-wave-text="uncertaintySpinText">Earth's gravitational torque changes the asteroid's spin. The study integrates 128 initial rotational phases for each of six variants and maps the resulting rotation to A₂, the transverse coefficient of the Yarkovsky acceleration. The dashed line marks zero change from the frozen pre-flyby JPL solution 220 coefficient, −2.90177 × 10⁻¹⁴ au/day².</p>
         <figure class="research-figure">
           <a href="data/uncertainty/apophis-phase-ranges.svg"><img src="data/uncertainty/apophis-phase-ranges.svg" alt="Six horizontal intervals from the minimum to the maximum sampled transverse coefficient change." data-wave-alt="uncertaintySpinAlt"></a>
@@ -78,7 +105,7 @@
 
       <section id="scope">
         <h2 data-wave-text="uncertaintyScope">What the ranges represent</h2>
-        <p data-wave-text="uncertaintyScopeText">These ranges describe sensitivity to the tested post-flyby coefficient at a fixed initial orbit. An orbital confidence region would also require propagating uncertainty in the fitted orbit and assigning probability weights to the physical models. The separate GM3 resonant-return searches compare candidate trajectories under a fixed search budget.</p>
+        <p data-wave-text="yorpScope">The six-variant sweep above measures sensitivity to the post-flyby coefficient at a fixed initial orbit. The photometry comparison reports fixed-orbit and joint-ensemble results. Both sets of results depend on the tested physical models.</p>
         <ul class="research-links">
           <li><a href="apophis.html"><span data-wave-text="uncertaintyApophis">Apophis encounter record</span></a></li>
           <li><a href="returns.html"><span data-wave-text="returnsTitle">Resonant return searches</span></a></li>

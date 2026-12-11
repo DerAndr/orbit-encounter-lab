@@ -7,7 +7,7 @@
   <title>Calculations · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=9">
-  <script src="content.js?v=16" defer></script>
+  <script src="content.js?v=17" defer></script>
   <script src="site.js?v=5" defer></script>
 </head>
 <body>
@@ -34,11 +34,23 @@
       <h1 data-site-title data-wave-text="calculationsNav">Calculations</h1>
     </header>
     <article class="shell research-article">
-<ul class="topic-links"><li><a href="#asteroid-calculations"><span data-wave-text="asteroidsNav">Asteroids</span></a></li><li><a href="#validation"><span data-wave-text="validationResults">Validation results</span></a></li><li><a href="#satellites"><span data-wave-text="satelliteHeading">Satellites</span></a></li></ul><section id="asteroid-calculations"><h2 data-wave-text="asteroidsNav">Asteroids</h2><ul class="topic-list"><li><h3><a href="encounters.html"><span data-wave-text="encountersTitle">Nominal close approaches</span></a></h3><p><span data-wave-text="calcEncounters">433 Eros and 99942 Apophis trajectories compared with JPL ephemerides.</span></p>
+<ul class="topic-links"><li><a href="#asteroid-calculations"><span data-wave-text="asteroidsNav">Asteroids</span></a></li><li><a href="#asteroid-review" data-wave-text="asteroidReview">Reviewed asteroid results</a></li><li><a href="#validation"><span data-wave-text="validationResults">Validation results</span></a></li><li><a href="#satellites"><span data-wave-text="satelliteHeading">Satellites</span></a></li></ul><section id="asteroid-calculations"><h2 data-wave-text="asteroidsNav">Asteroids</h2><ul class="topic-list"><li><h3><a href="encounters.html"><span data-wave-text="encountersTitle">Nominal close approaches</span></a></h3><p><span data-wave-text="calcEncounters">433 Eros and 99942 Apophis trajectories compared with JPL ephemerides.</span></p>
 </li><li><h3><a href="optical.html"><span data-wave-text="opticalTitle">Optical orbit prediction</span></a></h3><p><span data-wave-text="opticalCard">2013 GM3 and 2024 YR4 predictions scored against later MPC observations.</span></p>
 </li><li><h3><a href="returns.html"><span data-wave-text="returnsTitle">Resonant return searches</span></a></h3><p><span data-wave-text="returnsCard">Two 117-propagation searches for the archived 2013 GM3 return.</span></p>
 </li><li><h3><a href="uncertainty.html"><span data-wave-text="uncertaintyTitle">Post-encounter uncertainty</span></a></h3><p data-wave-text="uncertaintyResponseCaptionShort">How modeled thermal recoil after the 2029 Apophis flyby changes the distances of later Earth encounters.</p></li><li><h3><a href="archive.html"><span data-wave-text="archiveTitle">Research archive</span></a></h3><p><span data-wave-text="calcArchive">Force-model sensitivity, orbital uncertainty, and CPU/GPU benchmarks.</span></p>
-</li></ul></section><section id="validation" class="topic-section">
+</li></ul></section>
+    <section id="asteroid-review" class="topic-section">
+      <h2 data-wave-text="asteroidReview">Reviewed asteroid results</h2>
+      <p data-wave-text="asteroidYr4">The 2024 YR4 tests used 17 and 58 training observations from dated MPC releases and the same 41 later observations for evaluation. All four weighted least-squares refits passed the integration and forecast sensitivity checks. The early solar-relativity contrast was below the numerical resolution of the comparison. The small late contrast remains sensitive to observational and model assumptions.</p>
+      <p data-wave-text="asteroidGm3">The 2013 GM3 optical study used a retrospective MPC split. First availability at the fit cutoffs is unknown, and the late comparison between weighted least squares and systematic ranging changes sign with the quadrature rule. At 117 propagations, the adaptive search recovered the archived 2026 OS entry. Two separate 117-propagation searches for the archived 2013 GM3 entry each found zero entries. Recovery of the reference trajectory was checked separately.</p>
+      <ul class="research-links">
+        <li><a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a></li>
+        <li><a href="returns.html" data-wave-text="returnsTitle">Resonant return searches</a></li>
+        <li><a href="uncertainty.html#photometry-and-yorp" data-wave-text="yorpReviewTitle">Apophis thermal sensitivity</a></li>
+        <li><a href="data/asteroid-closeout/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
+      </ul>
+    </section>
+    <section id="validation" class="topic-section">
       <h2 data-wave-text="validationTitle">Known-answer validation</h2>
       <p><span data-wave-text="validationNavScope">Three synthetic branches with analytic probability masses test search and omission correction.</span></p>
 
@@ -46,7 +58,8 @@
     </section>
     <section id="satellites" class="topic-section">
       <h2 data-wave-text="satelliteHeading">Satellites</h2>
-      <p><span data-wave-text="satellitePlan">First benchmark planned: reproduce the NASA CARA encounter-plane collision probability for a documented conjunction.</span></p>
+      <p data-wave-text="satCARAResult">Independent quadrature reproduced NASA CARA Example 1's two-dimensional collision probability, 0.010281653, for a combined hard-body radius of 20 m. The absolute difference from the printed reference was 3.82 × 10⁻¹⁰.</p>
+      <p data-wave-text="satPrepared">We checked 12 nominal branches and four analytic event controls for two simulated repeated-conjunction geometries. With Earth J₂ and drag and without a maneuver, each geometry had four minima within 50 m. The collision probability over the full horizon remains to be calculated.</p>
 
       <p><a href="https://github.com/nasa/CARA_Analysis_Tools/blob/4d1d54e69f8c425084c6b9dba0ff76ed9201badd/DistributedMatlab/ProbabilityOfCollision/Pc3D_Hall_Utils/Pc3D_Hall_Example1.m">NASA CARA Example 1</a></p>
     </section></article>
