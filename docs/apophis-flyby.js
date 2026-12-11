@@ -9,6 +9,7 @@
   const time = interactive.querySelector("#flyby-time");
   const zoom = interactive.querySelector("#flyby-zoom");
   const speed = interactive.querySelector("#flyby-speed");
+  const mode = interactive.querySelector("#flyby-mode");
   const play = interactive.querySelector("[data-flyby-play]");
   const playLabel = play.querySelector("[data-play-label]");
   const pauseLabel = play.querySelector("[data-pause-label]");
@@ -135,8 +136,9 @@
       const view = views[zoom.value];
       const scale = Math.min(width, height) / (2 * view.span);
       const cx = width / 2, cy = height / 2;
-      const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw);
-      const cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
+      const flat = mode.value === "2d";
+      const cosYaw = flat ? 1 : Math.cos(yaw), sinYaw = flat ? 0 : Math.sin(yaw);
+      const cosPitch = flat ? 1 : Math.cos(pitch), sinPitch = flat ? 0 : Math.sin(pitch);
       const project = ([x, y, z]) => {
         const horizontal = x * cosYaw + z * sinYaw;
         const depth = z * cosYaw - x * sinYaw;
@@ -237,6 +239,11 @@
       draw();
     });
     zoom.addEventListener("change", draw);
+    mode.addEventListener("change", () => {
+      canvas.dataset.mode = mode.value;
+      interactive.querySelector(".flyby-camera").hidden = mode.value === "2d";
+      draw();
+    });
     language.addEventListener("change", draw);
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) pause();
@@ -253,7 +260,7 @@
       draw();
     });
     canvas.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
+      if (mode.value === "2d" || !event.isPrimary || event.button !== 0) return;
       canvas.setPointerCapture(event.pointerId);
       pointer = [event.clientX, event.clientY];
     });
@@ -270,7 +277,7 @@
       const directions = {ArrowLeft: [-.13, 0], ArrowRight: [.13, 0],
         ArrowUp: [0, -.13], ArrowDown: [0, .13]};
       const angles = directions[event.key];
-      if (!angles) return;
+      if (!angles || mode.value === "2d") return;
       event.preventDefault();
       rotate(...angles);
     });

@@ -7,17 +7,18 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=20" defer></script>
+  <script src="content.js?v=21" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
   <script src="apophis-clock.js?v=3" defer></script>
   <script src="app.js?v=6" defer></script>
-  <script src="site.js?v=6" defer></script>
+  <script src="site.js?v=7" defer></script>
   <link rel="preload" href="data/apophis-orbit-scales/ephemeris.json?v=2" as="fetch" crossorigin>
-  <script src="apophis-flyby.js?v=2" defer></script>
+  <script src="apophis-flyby.js?v=3" defer></script>
+  <script src="satellite-snapshot.js?v=1" defer></script>
   <script src="carousel.js?v=1" defer></script>
 </head>
 <body>
@@ -88,6 +89,7 @@
     <section class="shell section" id="orbit-scales" aria-labelledby="orbit-scales-title">
       <h2 id="orbit-scales-title" data-wave-text="orbitScaleTitle">Apophis, satellites, and the Moon</h2>
       <p class="orbit-scale-lead" data-wave-text="orbitScaleLead">At closest approach, Apophis passes about 38,011 km from Earth's center, roughly 4,153 km inside the geostationary radius and one tenth of the mean Earth–Moon distance.</p>
+      <p class="orbit-scale-lead"><a href="#satellite-snapshot" data-wave-text="satSnapshotTitle">Satellite positions at a common epoch</a></p>
       <div class="orbit-scale-layout">
         <div class="flyby-interactive" data-flyby-interactive hidden>
           <div class="flyby-controls">
@@ -116,6 +118,7 @@
                 <option value="orbits" selected data-wave-text="flybyZoomOrbits">Satellite orbits</option>
                 <option value="moon" data-wave-text="flybyZoomMoon">Earth and Moon</option>
               </select>
+              <label for="flyby-mode"><span data-wave-text="flybyView">View</span></label><select id="flyby-mode"><option value="3d" data-wave-text="flybyRotatable">3D rotatable</option><option value="2d" data-wave-text="flybyOriginal">2D flyby plane</option></select>
               <button type="button" data-flyby-reset data-wave-text="flybyReset">Closest approach</button>
             </div>
           </div>
@@ -168,6 +171,51 @@
             <li><a href="data/apophis-orbit-scales/ephemeris.json" data-wave-text="flybyData">Apophis and Moon ephemeris samples (JSON)</a></li>
             <li><a href="data/apophis-orbit-scales/distance-scales.png" data-wave-text="flybyStatic">Static distance comparison</a></li>
             <li><a href="data/apophis-orbit-scales/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="shell section" id="satellite-snapshot" aria-labelledby="satellite-snapshot-title">
+      <h2 id="satellite-snapshot-title" data-wave-text="satSnapshotTitle">Satellite positions at a common epoch</h2>
+      <p class="orbit-scale-lead" data-wave-text="satSnapshotLead">Positions and orbit tracks calculated from CelesTrak GP elements with SGP4. The UTC timestamp applies to all dots. Select a satellite to inspect its orbit and source epoch.</p>
+      <p class="orbit-scale-lead"><span data-wave-text="satSnapshotTime">Snapshot epoch (UTC)</span> <strong><time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00</time></strong></p>
+      <div class="orbit-scale-layout">
+        <div class="flyby-interactive" data-sat-snapshot hidden>
+          <div class="flyby-controls">
+            <div class="flyby-control-row">
+              <label for="sat-snapshot-group"><span data-wave-text="satSnapshotGroup">Satellite group</span></label><select id="sat-snapshot-group"><option value="starlink">Starlink</option><option value="gps-ops">GPS</option><option value="glo-ops">GLONASS</option><option value="galileo">Galileo</option><option value="stations" data-wave-text="satSnapshotStations">ISS and Tiangong</option><option value="geo" data-wave-text="satSnapshotGeo">Geosynchronous satellites</option><option value="all" data-wave-text="satSnapshotAll">All selected groups</option></select>
+              <label for="sat-snapshot-mode"><span data-wave-text="flybyView">View</span></label><select id="sat-snapshot-mode"><option value="3d" data-wave-text="flybyRotatable">3D rotatable</option><option value="2d" data-wave-text="satSnapshot2D">2D equatorial projection</option></select>
+            </div>
+            <div class="flyby-control-row">
+              <label for="sat-snapshot-object"><span data-wave-text="satSnapshotObject">Satellite</span></label><select id="sat-snapshot-object"></select>
+            </div>
+          </div>
+          <canvas tabindex="0" width="600" height="520" aria-labelledby="satellite-snapshot-title"></canvas>
+          <ul class="flyby-legend sat-legend">
+            <li data-group="starlink">Starlink</li>
+            <li data-group="gps-ops">GPS</li>
+            <li data-group="glo-ops">GLONASS</li>
+            <li data-group="galileo">Galileo</li>
+            <li data-group="stations" data-wave-text="satSnapshotStations">ISS and Tiangong</li>
+            <li data-group="geo" data-wave-text="satSnapshotGeo">Geosynchronous satellites</li>
+          </ul>
+          <div class="flyby-control-row flyby-camera" data-sat-camera>
+            <p data-wave-text="flybyRotate">Drag to rotate, or focus the view and use the arrow keys.</p>
+            <button type="button" data-sat-camera-reset data-wave-text="flybyCamera">Reset view</button>
+          </div>
+        </div>
+        <div>
+          <dl class="flyby-distances" data-sat-readouts hidden>
+            <div><dt data-wave-text="satSnapshotCoords">Position in TEME (km)</dt><dd data-sat-coordinates></dd></div>
+            <div><dt data-wave-text="satSnapshotInclination">Catalog inclination</dt><dd data-sat-inclination></dd></div>
+            <div><dt data-wave-text="satSnapshotEpoch">Element epoch (UTC)</dt><dd><time data-sat-epoch></time></dd></div>
+          </dl>
+          <p data-wave-text="satSnapshotCaveat">This is a dated snapshot based on public orbit estimates. The 2029 Apophis view uses a separate ephemeris and shows reference satellite planes for that encounter.</p>
+          <ul class="research-links">
+            <li><a href="#orbit-scales" data-wave-text="satSnapshotFlyby">Apophis flyby on 13 April 2029</a></li>
+            <li><a href="data/satellite-snapshot/elements.csv" data-wave-text="satSnapshotElements">Archived GP elements (CSV)</a></li>
+            <li><a href="data/satellite-snapshot/snapshot.json" data-wave-text="satSnapshotData">Computed positions and tracks (JSON)</a></li>
+            <li><a href="data/satellite-snapshot/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
           </ul>
         </div>
       </div>
@@ -3977,7 +4025,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.9.0">1.9.0</data>
+          <data value="1.10.0">1.10.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -4007,18 +4055,18 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="11">11</data></td>
-              <td><data value="11">11</data></td>
+              <td><data value="12">12</data></td>
+              <td><data value="12">12</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="11">11</data></td>
-              <td><data value="11">11</data></td>
+              <td><data value="12">12</data></td>
+              <td><data value="12">12</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="11">11</data></td>
-              <td><data value="11">11</data></td>
+              <td><data value="12">12</data></td>
+              <td><data value="12">12</data></td>
             </tr>
           </tbody>
         </table>

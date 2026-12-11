@@ -50,7 +50,7 @@
     if (titles) document.title = titles.textContent + " · Orbit Encounter Lab";
   }
 
-  const homeOverviewFragments = ["#main", "#results", "#milestones", "#latest", "#asteroid-carousel", "#post-encounter", "#orbit-scales"];
+  const homeOverviewFragments = ["#main", "#results", "#milestones", "#latest", "#asteroid-carousel", "#post-encounter", "#orbit-scales", "#satellite-snapshot"];
 
   function showHome() {
     // Historic fragment URLs retain the original in-page archive.
