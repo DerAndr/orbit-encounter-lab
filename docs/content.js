@@ -747,3 +747,42 @@ Object.assign(window.wave3Copy.de, {
   flybyInsideGeo: "Der Abstand zum Erdmittelpunkt ist kleiner als der geostationäre Bahnradius.",
   flybyOutsideGeo: "Der Abstand zum Erdmittelpunkt erreicht oder überschreitet den geostationären Bahnradius.",
 });
+
+Object.assign(window.wave3Copy.en, {
+  flybyPlay: "Play",
+  flybyPause: "Pause",
+  flybySpeed: "Playback speed",
+  flybyRotate: "Drag to rotate, or focus the view and use the arrow keys.",
+  flybyCamera: "Reset view",
+  flybyPlaneNote: "The 3D trajectories use JPL ephemerides. GEO follows the mean Earth equator. GPS shows six nominal 55° planes, and LEO is a 51.6° example. No individual satellite positions are shown.",
+  flybyEquator: "Signed offset from the Earth equator",
+  flybySpeedSlow: "0.5×",
+  flybyZoomNear: "Close-up",
+  flybyExplore: "Interactive 3D flyby",
+});
+
+Object.assign(window.wave3Copy.ru, {
+  flybyPlay: "Воспроизвести",
+  flybyPause: "Пауза",
+  flybySpeed: "Скорость воспроизведения",
+  flybyRotate: "Перетаскивайте схему для вращения или выберите её клавишей Tab и используйте стрелки.",
+  flybyCamera: "Сбросить вид",
+  flybyPlaneNote: "Траектории в 3D построены по эфемеридам JPL. Геостационарная орбита лежит в плоскости среднего экватора Земли. Для GPS показаны шесть номинальных плоскостей с наклонением 55°, а для низкой орбиты — пример с наклонением 51,6°. Положения отдельных спутников на схеме не показаны.",
+  flybyEquator: "Смещение от плоскости земного экватора",
+  flybySpeedSlow: "0,5×",
+  flybyZoomNear: "Ближний план",
+  flybyExplore: "Интерактивный пролёт в 3D",
+});
+
+Object.assign(window.wave3Copy.de, {
+  flybyPlay: "Abspielen",
+  flybyPause: "Pause",
+  flybySpeed: "Wiedergabegeschwindigkeit",
+  flybyRotate: "Zum Drehen die Ansicht ziehen oder mit Tab auswählen und die Pfeiltasten verwenden.",
+  flybyCamera: "Ansicht zurücksetzen",
+  flybyPlaneNote: "Die 3D-Bahnen beruhen auf JPL-Ephemeriden. GEO folgt dem mittleren Erdäquator. GPS ist durch sechs nominelle Ebenen mit 55° Neigung dargestellt. LEO ist ein Beispiel mit 51,6° Neigung. Einzelne Satellitenpositionen sind nicht dargestellt.",
+  flybyEquator: "Vorzeichenbehafteter Abstand zur Erdäquatorebene",
+  flybySpeedSlow: "0,5×",
+  flybyZoomNear: "Nahansicht",
+  flybyExplore: "Interaktiver 3D-Vorbeiflug",
+});

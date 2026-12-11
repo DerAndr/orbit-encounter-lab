@@ -1,7 +1,7 @@
 reference,geocentric_distance_km,basis
 Earth reference surface,6378.1363,Equatorial radius used in the published flyby projection
 Low Earth orbit example,6878.1363,Illustrative 500 km altitude
-GPS orbit,26578.1363,Approximate GPS altitude plus reference radius
+GPS orbit,26559.8,GPS SPS nominal circular semimajor axis
 Apophis closest approach,38011.45352200101,JPL solution 220 reference SPK
 Geostationary orbit,42164.1363,Nominal geostationary altitude plus reference radius
 Moon,384400,Mean Earth-Moon distance

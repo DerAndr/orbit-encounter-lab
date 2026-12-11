@@ -76,7 +76,11 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 .flyby-slider-row output { min-width: 5.5ch; text-align: end; font-variant-numeric: tabular-nums; }
 .flyby-control-row button, .flyby-control-row select { font: inherit; padding: .25rem .55rem; border: 1px solid var(--control-line); border-radius: .2rem; background: var(--paper); color: var(--ink); }
 .flyby-interactive canvas { display: block; width: 100%; aspect-ratio: 1.15; height: auto; margin-block: .65rem; background: var(--surface); border: 1px solid var(--line); }
-.flyby-interactive canvas[data-view="moon"] { aspect-ratio: 1.65; }
+.flyby-interactive canvas { cursor: grab; touch-action: none; }
+.flyby-interactive canvas:active { cursor: grabbing; }
+.flyby-controls .flyby-control-row + .flyby-control-row { margin-top: .5rem; }
+.flyby-control-row .flyby-play { background: var(--blue); color: var(--paper); min-width: 7rem; }
+.flyby-camera { font-size: .87rem; color: var(--muted); }
 .flyby-legend { display: flex; flex-wrap: wrap; gap: .2rem .8rem; list-style: none; padding: 0; margin: .55rem 0 .85rem; }
 .flyby-legend li::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-inline-end: .3rem; background: var(--guide); }
 .guide-earth { --guide: #2f5c80; }

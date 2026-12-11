@@ -23,6 +23,41 @@ def check_kernel(path, expected):
         raise ValueError(f"{path.name} SHA-256 mismatch: {actual}")
 
 
+def reference_orbits(axes, closest):
+    """Express nominal circular-orbit bases in the flyby coordinate frame."""
+    import erfa
+
+    # TT and TDB differ by less than 2 ms for this frame transformation.
+    equator = axes @ erfa.pmat06(MIDNIGHT_JD_TDB, closest).T
+    fk5 = axes @ erfa.fk5hip()[0]
+
+    def circular(family, radius, inclination, node, rotation):
+        inc, asc = np.radians([inclination, node])
+        along_node = [np.cos(asc), np.sin(asc), 0.0]
+        quarter_turn = [-np.sin(asc) * np.cos(inc),
+                        np.cos(asc) * np.cos(inc), np.sin(inc)]
+        return {
+            "family": family,
+            "radius_km": radius,
+            "inclination_deg": inclination,
+            "ascending_node_deg": round(node, 8),
+            "u": (rotation @ along_node).round(12).tolist(),
+            "v": (rotation @ quarter_turn).round(12).tolist(),
+        }
+
+    # GPS SPS Performance Standard, fifth edition, tables 3.2-1 and 3.2-3
+    # and appendix A.2. The nominal rates are on the day scale of that model.
+    gps_epoch_utc = 2457754.5
+    days = MIDNIGHT_JD_TDB - gps_epoch_utc + closest - 69.184 / 86400
+    gps_nodes = [288.85, 348.85, 48.85, 108.85, 168.85, 228.85]
+    return [
+        circular("leo", EARTH_RADIUS_KM + 500, 51.6, 0.0, equator),
+        circular("geo", EARTH_RADIUS_KM + 35786, 0.0, 0.0, equator),
+        *[circular("gps", 26559.8, 55.0, (node - 0.0402 * days) % 360, fk5)
+          for node in gps_nodes],
+    ]
+
+
 def sample_flyby(apophis_path, planets_path, *, include_spatial=False):
     check_kernel(apophis_path, APOPHIS_SHA256)
     check_kernel(planets_path, DE441_SHA256)
@@ -88,11 +123,14 @@ def sample_flyby(apophis_path, planets_path, *, include_spatial=False):
         }
         if include_spatial:
             axes = np.stack((x_axis, y_axis, np.cross(x_axis, y_axis)))
-            offsets = closest + elapsed / 1440
-            moon = (
-                planets[3, 301].compute(MIDNIGHT_JD_TDB, offsets)
-                - planets[3, 399].compute(MIDNIGHT_JD_TDB, offsets)
-            ).T
+            def lunar_position(offsets):
+                return (
+                    planets[3, 301].compute(MIDNIGHT_JD_TDB, offsets)
+                    - planets[3, 399].compute(MIDNIGHT_JD_TDB, offsets)
+                ).T
+
+            moon = lunar_position(closest + elapsed / 1440)
+            lunar_arc = lunar_position(closest + np.arange(-14, 14.01, 0.25))
             trajectory["spatial"] = {
                 "closest_jd_tdb": trajectory["closest_jd_tdb"],
                 "source_apophis_spk_sha256": APOPHIS_SHA256,
@@ -103,6 +141,12 @@ def sample_flyby(apophis_path, planets_path, *, include_spatial=False):
                     "apophis_x_km", "apophis_y_km", "apophis_z_km",
                     "moon_x_km", "moon_y_km", "moon_z_km",
                 ],
+                "reference_orbits": reference_orbits(axes, closest),
+                "lunar_arc": {
+                    "first_day_from_closest_tdb": -14,
+                    "step_days": 0.25,
+                    "xyz_km": (lunar_arc @ axes.T).round(6).tolist(),
+                },
                 "samples": np.column_stack((elapsed, positions @ axes.T, moon @ axes.T))
                 .round(6)
                 .tolist(),

@@ -67,7 +67,7 @@ python -m orbit_encounter_lab.apophis_flyby_plot `
   --data docs/data/apophis-flyby-2029.json --plot docs/apophis-flyby-2029.png
 ~~~
 
-Add `--spatial-data docs/data/apophis-orbit-scales/ephemeris.json` to regenerate the interactive samples of Apophis and the Moon. Omit `--plot` for JSON-only regeneration.
+With PyERFA 2.0.1.5 installed, add `--spatial-data docs/data/apophis-orbit-scales/ephemeris.json` to regenerate the interactive samples of Apophis and the Moon. Omit `--plot` for JSON-only regeneration.
 
 The generator checks both kernel digests before sampling the trajectory. The minimum geocentric distance is 38,011.453522 km, consistent with the previously [archived JPL reference event](src/orbit_encounter_lab/data/apophis_mission_events.json).
 
