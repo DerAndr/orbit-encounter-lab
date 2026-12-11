@@ -416,7 +416,13 @@ class SiteTest(unittest.TestCase):
                 response = page.goto(f"{self.base_url}{path}")
                 self.assertEqual(response.status, 200)
                 expect(page.get_by_role("heading", level=1)).to_have_text(name)
-                expect(page.locator("main table tbody tr").first).to_be_visible()
+                sections = page.locator(".object-study > section")
+                self.assertEqual([section.get_attribute("id") for section in sections.all()],
+                                 ["overview", "figures", "results", "sources"])
+                expect(page.locator(".object-contents a")).to_have_text(
+                    ["Overview", "Figures", "Results", "Data and sources"]
+                )
+                expect(page.locator("#results table tbody tr").first).to_be_visible()
                 expect(page.locator('#sources a[href$="' + source + '"]')).to_be_visible()
                 img = page.locator("main figure img").first
                 expect(img).to_have_js_property("complete", True)
@@ -424,6 +430,30 @@ class SiteTest(unittest.TestCase):
                 fig_data = page.locator(f'main figure a[href$="{dataset}"]')
                 expect(fig_data).to_be_visible()
                 self.assertEqual(page.request.get(self.base_url + fig_data.get_attribute("href")).status, 200)
+
+    def test_home_release_and_flyby_scales(self):
+        page = self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        for lang, lunar_distance in (("en", "384,400"), ("ru", "384 400"), ("de", "384.400")):
+            self.visit(page, lang, "latest")
+            update = page.locator("#latest")
+            expect(update.locator("time")).to_have_attribute("datetime", "2026-12-11")
+            self.assertTrue(update.evaluate(
+                """element => Boolean(element.compareDocumentPosition(
+                    document.getElementById("asteroid-carousel")
+                ) & Node.DOCUMENT_POSITION_FOLLOWING)"""
+            ))
+            page.locator('.flyby a[href="#orbit-scales"]').click()
+            scales = page.locator("#orbit-scales")
+            expect(scales.locator("tbody tr")).to_have_count(6)
+            measured = scales.locator("tbody tr").last.locator("td").inner_text()
+            self.assertEqual(re.sub(r"\s", " ", measured), lunar_distance)
+            image = scales.locator("img")
+            expect(image).to_have_js_property("complete", True)
+            self.assertGreater(image.evaluate("(img) => img.naturalWidth"), 0)
+            dataset = page.request.get(f"{self.base_url}data/apophis-orbit-scales/distances.csv")
+            self.assertTrue(dataset.ok)
+            self.assertEqual(len(dataset.text().splitlines()), 7)
+            self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
 
     def test_research_figures_and_tables_without_javascript(self):
         page = self.page(java_script_enabled=False)

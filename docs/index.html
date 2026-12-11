@@ -7,9 +7,9 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=17" defer></script>
+  <script src="content.js?v=18" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
@@ -50,6 +50,7 @@
           <div class="hero-actions">
             <a href="calculations.html" class="action" data-wave-text="calculationsNav">Calculations</a>
             <a href="asteroids.html" class="action action-secondary" data-wave-text="catalogTitle">Asteroid catalog</a>
+            <a href="#latest" class="action action-secondary" data-wave-text="latestTitle">Recent results</a>
           </div>
         </div>
         <figure class="flyby">
@@ -66,8 +67,50 @@
           <img src="apophis-flyby-2029.png" width="1404" height="585" data-alt="flybyAlt" alt="Projected path of Apophis past Earth, with the predicted closest approach marked.">
           <figcaption><span lang="en" data-lab-log-lang>Geocentric trajectory predicted from observations using JPL orbit 220 and DE441. Earth is shown to scale.</span><span lang="ru" data-lab-log-lang hidden>Прогноз геоцентрической траектории по наблюдениям с использованием решения JPL № 220 и эфемериды DE441. Земля изображена в масштабе.</span><span lang="de" data-lab-log-lang hidden>Aus Beobachtungen vorhergesagte geozentrische Bahn nach JPL-Bahnlösung 220 und DE441. Die Erde ist maßstabsgetreu dargestellt.</span>
             <a href="data/apophis-flyby-2029.json"><span lang="en" data-lab-log-lang>Trajectory data</span><span lang="ru" data-lab-log-lang hidden>Данные траектории</span><span lang="de" data-lab-log-lang hidden>Bahndaten</span></a>
+            <a href="#orbit-scales" data-wave-text="orbitScaleTitle">Apophis, satellites, and the Moon</a>
           </figcaption>
         </figure>
+      </div>
+    </section>
+    <section class="shell section" id="latest" aria-labelledby="latest-title">
+      <div class="latest-heading">
+        <h2 id="latest-title" data-wave-text="latestTitle">Recent results</h2>
+        <a href="log.html#calculation-review"><time datetime="2026-12-11" data-wave-text="closeoutDate">11 December 2026</time></a>
+      </div>
+      <ul class="study-index research-index">
+        <li><h3><a href="apophis.html#overview" data-wave-text="yorpReviewTitle">Apophis thermal sensitivity</a></h3><p data-wave-text="objectApophisFinding">The nonlinear radar-shape model gave 5.76% narrowing of the 2036 distance interval at a fixed orbit on the fine grid. The coarse calculation gave 0.50% widening.</p></li>
+        <li><h3><a href="calculations.html#asteroid-review" data-wave-text="asteroidReview">Reviewed asteroid results</a></h3><p data-wave-text="releaseAsteroidShort">The strict 2024 YR4 repeat and the 117-propagation return searches for 2013 GM3 and 2026 OS.</p><p><a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a></p></li>
+        <li><h3><a href="calculations.html#satellites" data-wave-text="satelliteHeading">Satellites</a></h3><p data-wave-text="releaseSatShort">We reproduced the NASA CARA 2D collision probability and checked two modeled repeated-conjunction geometries.</p></li>
+      </ul>
+    </section>
+    <section class="shell section" id="orbit-scales" aria-labelledby="orbit-scales-title">
+      <h2 id="orbit-scales-title" data-wave-text="orbitScaleTitle">Apophis, satellites, and the Moon</h2>
+      <p class="orbit-scale-lead" data-wave-text="orbitScaleLead">At closest approach, Apophis passes about 38,011 km from Earth's center, roughly 4,153 km inside the geostationary radius and one tenth of the mean Earth–Moon distance.</p>
+      <div class="orbit-scale-layout">
+        <figure class="research-figure">
+          <a href="data/apophis-orbit-scales/distance-scales.png"><img src="data/apophis-orbit-scales/distance-scales.png" width="1278" height="1314" loading="lazy"
+            alt="Two scales compare the projected Apophis flyby, reference circles for low Earth orbit, GPS and geostationary orbit, and the much greater mean distance to the Moon." data-wave-alt="orbitScaleAlt"></a>
+          <figcaption><span data-wave-text="orbitScaleCaption">The circles mark distances in the projected flyby plane. The satellite references are nominal orbital radii, and the Moon marker gives its mean distance. A conjunction with any specific satellite would require its position at the time of the flyby.</span></figcaption>
+        </figure>
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col" data-wave-text="orbitScaleReference">Distance reference</th><th scope="col" data-wave-text="rangeKmCol">Geocentric distance (km)</th></tr></thead>
+              <tbody>
+              <tr><th scope="row" data-wave-text="orbitScaleEarth">Earth's reference surface</th><td><span data-number="6378.1363" data-digits="0">6,378</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleLeo">Low orbit, 500 km altitude</th><td><span data-number="6878.1363" data-digits="0">6,878</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleGps">GPS orbit</th><td><span data-number="26578.1363" data-digits="0">26,578</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleApophis">Apophis at closest approach</th><td><span data-number="38011.45352200101" data-digits="0">38,011</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleGeo">Geostationary orbit</th><td><span data-number="42164.1363" data-digits="0">42,164</span></td></tr>
+              <tr><th scope="row" data-wave-text="orbitScaleMoon">Moon, mean distance</th><td><span data-number="384400" data-digits="0">384,400</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="research-links">
+            <li><a href="data/apophis-orbit-scales/distances.csv" data-wave-text="orbitScaleCsv">Distance data (CSV)</a></li>
+            <li><a href="data/apophis-orbit-scales/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
+          </ul>
+        </div>
       </div>
     </section>
     <section class="shell section asteroid-carousel" id="asteroid-carousel" aria-labelledby="asteroid-carousel-title">
@@ -117,16 +160,6 @@
         <img src="data/uncertainty/apophis-encounter-spans.svg" loading="lazy" alt="Nominal and six-variant distance spans from one DE442s model for the 2036, 2044, and 2051 encounters." data-wave-alt="uncertaintyLaterAlt">
         <figcaption><span data-wave-text="uncertaintyLaterCaption">Across 21 tested coefficients, tightening the integration changed any individual minimum by at most 0.07 m.</span> <a href="data/uncertainty/apophis-encounter-spans.csv" data-wave-text="uncertaintyLaterData">Encounter spans (CSV)</a></figcaption>
       </figure>
-    </section>
-    <section class="shell section" id="latest" aria-labelledby="latest-title">
-      <div class="section-head">
-        <h2 id="latest-title" data-wave-text="latestTitle">Recent results</h2>
-      </div>
-      <ul class="study-index research-index">
-        <li><h3><a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a></h3><p data-wave-text="opticalCard">2013 GM3 and 2024 YR4 predictions scored against later MPC observations.</p></li>
-        <li><h3><a href="returns.html" data-wave-text="returnsTitle">Resonant return searches</a></h3><p data-wave-text="returnsCard">Two 117-propagation searches for the archived 2013 GM3 return.</p></li>
-        <li><h3><a href="log.html#calculation-review" data-wave-text="closeoutLogTitle">Asteroid and satellite calculation review</a></h3><p><time datetime="2026-12-11" data-wave-text="closeoutDate">11 December 2026</time></p></li>
-      </ul>
     </section>
     <section class="milestones" id="milestones" aria-labelledby="milestones-title">
       <div class="shell milestone-wrap">
@@ -3885,7 +3918,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.6.0">1.6.0</data>
+          <data value="1.7.0">1.7.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -3915,18 +3948,18 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="8">8</data></td>
-              <td><data value="8">8</data></td>
+              <td><data value="9">9</data></td>
+              <td><data value="9">9</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="8">8</data></td>
-              <td><data value="8">8</data></td>
+              <td><data value="9">9</data></td>
+              <td><data value="9">9</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="8">8</data></td>
-              <td><data value="8">8</data></td>
+              <td><data value="9">9</data></td>
+              <td><data value="9">9</data></td>
             </tr>
           </tbody>
         </table>

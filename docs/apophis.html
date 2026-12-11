@@ -6,8 +6,8 @@
   <meta name="description" content="99942 Apophis. Numerical research at Orbit Encounter Lab.">
   <title>99942 Apophis · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script src="content.js?v=17" defer></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="content.js?v=18" defer></script>
   <script src="site.js?v=5" defer></script>
 </head>
 <body>
@@ -33,19 +33,35 @@
     <header class="shell research-header">
       <h1 data-site-title data-wave-text="apophisName">99942 Apophis</h1>
     </header>
-    <article class="shell research-article">
-<p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p><p><span data-wave-text="apophisObjectLead">Nominal Earth-encounter minima from JPL solution 220 at JD 2459215.5 TDB. The two featured minima are compared with the JPL reference transfer SPK ephemeris.</span></p>
-<figure class="research-figure">
+    <article class="shell research-article object-study">
+      <p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p>
+      <nav class="object-contents" aria-labelledby="object-contents-title">
+        <span id="object-contents-title" class="sr" data-wave-text="objectContents">On this page</span>
+        <ul class="topic-links"><li><a href="#overview" data-wave-text="objectOverview">Overview</a></li><li><a href="#figures" data-wave-text="objectFigures">Figures</a></li><li><a href="#results" data-wave-text="objectResults">Results</a></li><li><a href="#sources" data-wave-text="inputsHeading">Data and sources</a></li></ul>
+      </nav>
+      <section id="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading" data-wave-text="objectOverview">Overview</h2>
+        <p class="object-finding" data-wave-text="objectApophisFinding">The nonlinear radar-shape model gave 5.76% narrowing of the 2036 distance interval at a fixed orbit on the fine grid. The coarse calculation gave 0.50% widening.</p>
+        <p><a href="uncertainty.html#photometry-and-yorp" data-wave-text="yorpReviewTitle">Apophis thermal sensitivity</a></p>
+        <p><span data-wave-text="apophisObjectLead">Nominal Earth-encounter minima from JPL solution 220 at JD 2459215.5 TDB. The two featured minima are compared with the JPL reference transfer SPK ephemeris.</span></p>
+      </section>
+      <section id="figures" aria-labelledby="figures-heading">
+        <h2 id="figures-heading" data-wave-text="objectFigures">Figures</h2>
+        <figure class="research-figure">
+          <a href="uncertainty.html#photometry-and-yorp"><img src="data/asteroid-closeout/apophis-yorp.png" width="1368" height="684" alt="The three finer model comparisons narrow the interval, while the coarse nonlinear model widens it." data-wave-alt="yorpPlotAlt"></a>
+          <figcaption><span data-wave-text="yorpPlotLabel">2036 central 90% distance width with a fixed initial orbit</span> <a href="data/asteroid-closeout/apophis-yorp.csv" data-wave-text="yorpCsv">Thermal comparison (CSV)</a></figcaption>
+        </figure>
+        <figure class="research-figure">
       <img src="data/asteroids/apophis-minima.svg" alt="Seventeen geocentric distance minima for Apophis, with the 2029 and 2036 encounters highlighted." data-wave-alt="apophisMinimaAlt">
       <figcaption><span data-wave-text="apophisMinima">Seventeen minima on the integrated nominal trajectory. The highlighted points are the 2029 flyby and the 2036 encounter.</span> <a href="data/asteroids/apophis-minima.csv"><span data-wave-text="apophisMinimaData">Encounter minima (CSV)</span></a></figcaption>
-    </figure><div class="table-wrap compact-table"><table><caption><span data-wave-text="benchmarkMinima">Benchmark minima</span></caption><thead><tr><th scope="col"><span data-wave-text="tdbEpochCol">Epoch (JD TDB)</span></th><th scope="col"><span data-wave-text="rangeKmCol">Geocentric distance (km)</span></th><th scope="col"><span data-wave-text="referenceDifferenceCol">Integration minus reference (m)</span></th></tr></thead><tbody><tr><th scope="row"><span data-number="2462240.4070919724" data-digits="6" data-grouping="off">2462240.407092</span></th><td><span data-number="38011.453531735184" data-digits="3">38011.454</span></td><td><span data-number="0.009719551599118859" data-digits="3">0.010</span></td></tr>
-<tr><th scope="row"><span data-number="2464779.8550041514" data-digits="6" data-grouping="off">2464779.855004</span></th><td><span data-number="46335958.997600034" data-digits="3">46335958.998</span></td><td><span data-number="373.20803850889206" data-digits="3">373.208</span></td></tr></tbody></table></div><figure class="research-figure">
+    </figure>
+        <figure class="research-figure">
       <img src="apophis-flyby-2029.png" width="1404" height="585" alt="Projected path of Apophis past Earth in 2029" data-wave-alt="apophisProjectionAlt">
       <figcaption><span data-wave-text="apophisProjection">Geocentric projection of the 2029 flyby from the JPL reference ephemeris. Earth is shown to scale.</span>
         <a href="data/apophis-flyby-2029.json"><span data-wave-text="projectedTrajectoryData">Trajectory samples (JSON)</span></a></figcaption>
     </figure>
-    <section id="radar-holdout" aria-labelledby="radar-apophis-title">
-      <h2 id="radar-apophis-title" data-wave-text="radarApophisTitle">Apophis radar holdout</h2>
+        <section id="radar-holdout" aria-labelledby="radar-apophis-title">
+      <h3 id="radar-apophis-title" data-wave-text="radarApophisTitle">Apophis radar holdout</h3>
       <p data-wave-text="radarApophisSplit">We fitted both orbits to 4,650 optical observations through 2020. The second fit also used 46 earlier JPL radar measurements. Both forecasts were scored on the same March 2021 campaign, which supplied three round-trip delays, one Doppler measurement, and 1,888 optical observations.</p>
       <p data-wave-text="radarApophisFinding">In this gravity-only comparison, adding radar reduced the formal one-way range uncertainty from 30.5–35.5 km to 0.46–1.04 km across the three dates. The observed one-way range RMS error rose from 43.62 to 50.52 km. A tighter refit reproduced this result.</p>
       <figure class="research-figure">
@@ -59,7 +75,17 @@
         <li><a href="data/apophis-radar/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li>
       </ul>
     </section>
-    <h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/src/orbit_encounter_lab/data/apophis_sbdb.json"><span data-wave-text="nominalOrbitInput">Frozen JPL orbit solution (JSON)</span></a></li><li><a href="https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/apophis/sb-99942-220.tsp"><span data-wave-text="apophisReferenceInput">JPL solution-220 reference (SPK)</span></a></li><li><a href="data/everhart27_isolation_apophis.json"><span data-wave-text="nominalResult">Archived integration (JSON)</span></a></li><li><a href="data/CPU-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li><li><a href="uncertainty.html#photometry-and-yorp" data-wave-text="yorpReviewTitle">Apophis thermal sensitivity</a></li><li><a href="methods.html#apophis-clock"><span data-wave-text="timePrecisionLink">Numerical time precision</span></a></li></ul></article>
+      </section>
+      <section id="results" aria-labelledby="results-heading">
+        <h2 id="results-heading" data-wave-text="objectResults">Results</h2>
+        <div class="table-wrap compact-table"><table><caption><span data-wave-text="benchmarkMinima">Benchmark minima</span></caption><thead><tr><th scope="col"><span data-wave-text="tdbEpochCol">Epoch (JD TDB)</span></th><th scope="col"><span data-wave-text="rangeKmCol">Geocentric distance (km)</span></th><th scope="col"><span data-wave-text="referenceDifferenceCol">Integration minus reference (m)</span></th></tr></thead><tbody><tr><th scope="row"><span data-number="2462240.4070919724" data-digits="6" data-grouping="off">2462240.407092</span></th><td><span data-number="38011.453531735184" data-digits="3">38011.454</span></td><td><span data-number="0.009719551599118859" data-digits="3">0.010</span></td></tr>
+<tr><th scope="row"><span data-number="2464779.8550041514" data-digits="6" data-grouping="off">2464779.855004</span></th><td><span data-number="46335958.997600034" data-digits="3">46335958.998</span></td><td><span data-number="373.20803850889206" data-digits="3">373.208</span></td></tr></tbody></table></div>
+      </section>
+      <section id="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading" data-wave-text="inputsHeading">Data and sources</h2>
+        <ul class="research-links"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/src/orbit_encounter_lab/data/apophis_sbdb.json"><span data-wave-text="nominalOrbitInput">Frozen JPL orbit solution (JSON)</span></a></li><li><a href="https://ssd.jpl.nasa.gov/ftp/eph/small_bodies/apophis/sb-99942-220.tsp"><span data-wave-text="apophisReferenceInput">JPL solution-220 reference (SPK)</span></a></li><li><a href="data/everhart27_isolation_apophis.json"><span data-wave-text="nominalResult">Archived integration (JSON)</span></a></li><li><a href="data/CPU-PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li><li><a href="uncertainty.html#photometry-and-yorp" data-wave-text="yorpReviewTitle">Apophis thermal sensitivity</a></li><li><a href="methods.html#apophis-clock"><span data-wave-text="timePrecisionLink">Numerical time precision</span></a></li><li><a href="data/asteroid-closeout/PROVENANCE.md" data-wave-text="provenance">Data and method provenance</a></li></ul>
+      </section>
+    </article>
   </main>
   <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
 </body>

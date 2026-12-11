@@ -54,7 +54,22 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 .research-footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; }
 #library-content > .section:first-child { padding-top: 1rem; }
 [data-library="log"] #lab-log-title { display: none; }
-#latest { padding-bottom: 2.4rem; }
+#latest { padding-block: 2.2rem; }
+.latest-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; margin-bottom: 1.25rem; }
+#latest .study-index p + p { margin-top: .55rem; }
+.object-contents { padding-block: .8rem; border-block: 1px solid var(--line); }
+.object-finding { font-weight: 650; }
+.object-study section p + p { margin-top: .7rem; }
+.object-study #figures h3 { margin-top: 1.5rem; }
+#orbit-scales { padding-block: 2.2rem; }
+.orbit-scale-lead { max-width: 76ch; margin-top: .75rem; }
+.orbit-scale-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem; align-items: start; margin-top: 1.4rem; }
+.orbit-scale-layout .research-figure { margin: 0; }
+.orbit-scale-layout .table-wrap { margin-top: 0; }
+.orbit-scale-layout td { font-variant-numeric: tabular-nums; }
+@media (max-width: 46rem) {
+  .orbit-scale-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
 .topic-list, .catalog-list, .topic-links {
   list-style: none;
   padding: 0;

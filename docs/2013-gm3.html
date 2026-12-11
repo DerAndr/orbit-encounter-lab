@@ -6,8 +6,8 @@
   <meta name="description" content="2013 GM3. Numerical research at Orbit Encounter Lab.">
   <title>2013 GM3 · Orbit Encounter Lab</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script src="content.js?v=16" defer></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="content.js?v=18" defer></script>
   <script src="site.js?v=5" defer></script>
 </head>
 <body>
@@ -33,17 +33,40 @@
     <header class="shell research-header">
       <h1 data-site-title>2013 GM3</h1>
     </header>
-    <article class="shell research-article">
-<p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p><p><span data-wave-text="gm3ObjectLead">The 4 and 8 April 2013 UTC fits used 22 and 38 optical observations. Both forecasts were scored against the same 25 later MPC observations. The cutoffs use reception time, since historical availability is unknown.</span></p>
-<figure class="research-figure">
+    <article class="shell research-article object-study">
+      <p class="catalog-back"><a href="asteroids.html"><span data-wave-text="catalogTitle">Asteroid catalog</span></a></p>
+      <nav class="object-contents" aria-labelledby="object-contents-title">
+        <span id="object-contents-title" class="sr" data-wave-text="objectContents">On this page</span>
+        <ul class="topic-links"><li><a href="#overview" data-wave-text="objectOverview">Overview</a></li><li><a href="#figures" data-wave-text="objectFigures">Figures</a></li><li><a href="#results" data-wave-text="objectResults">Results</a></li><li><a href="#sources" data-wave-text="inputsHeading">Data and sources</a></li></ul>
+      </nav>
+      <section id="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading" data-wave-text="objectOverview">Overview</h2>
+        <p class="object-finding" data-wave-text="objectGM3Finding">The later Newtonian fit had a smaller angular RMS error on the 25 held-out observations. Two searches for the archived 9:8 return found zero entries in 117 propagations each.</p>
+        <p><span data-wave-text="gm3ObjectLead">The 4 and 8 April 2013 UTC fits used 22 and 38 optical observations. Both forecasts were scored against the same 25 later MPC observations. The cutoffs use reception time, since historical availability is unknown.</span></p>
+      </section>
+      <section id="figures" aria-labelledby="figures-heading">
+        <h2 id="figures-heading" data-wave-text="objectFigures">Figures</h2>
+        <figure class="research-figure">
       <img src="data/asteroids/gm3-optical-errors.svg" alt="Great-circle forecast errors for two Newtonian WLS fits of 2013 GM3." data-wave-alt="gm3ObjectErrorsAlt">
       <figcaption><span data-wave-text="gm3ObjectErrors">Newtonian weighted least squares. The two fits are scored on the same 25 observations. The error axis is logarithmic.</span> <a href="data/asteroids/gm3-optical-exposures.csv"><span data-wave-text="gm3ObjectErrorsData">Per-observation CSV</span></a></figcaption>
-    </figure><div class="table-wrap"><table><caption><span data-wave-text="opticalTable">Newtonian weighted least squares</span></caption><thead><tr><th scope="col"><span data-wave-text="cutoffCol">Cutoff</span></th><th scope="col"><span data-wave-text="trainingCol">Fit N</span></th><th scope="col"><span data-wave-text="testCol">Test N</span></th><th scope="col"><span data-wave-text="rmsCol">RMS (arcsec)</span></th><th scope="col"><span data-wave-text="logCol">Mean log density (nat)</span></th></tr></thead><tbody><tr><th scope="row"><span data-wave-text="earlyCut">Early</span></th><td>22</td><td>25</td><td><span data-number="40.930358941282435" data-digits="3">40.930</span></td><td><span data-number="-9.066141288617706" data-digits="3">−9.066</span></td></tr>
-<tr><th scope="row"><span data-wave-text="lateCut">Late</span></th><td>38</td><td>25</td><td><span data-number="1.1079429608132254" data-digits="3">1.108</span></td><td><span data-number="-3.679948187437795" data-digits="3">−3.680</span></td></tr></tbody></table></div><h2 data-wave-text="gm3ReturnHeading">Archived 9:8 return</h2><figure class="research-figure">
+    </figure>
+        <h3 data-wave-text="gm3ReturnHeading">Archived 9:8 return</h3>
+        <figure class="research-figure">
       <img src="data/wave3/gm3-return.svg" alt="Geocentric distances for the two 2013 GM3 searches and the Earth-centered classification radius." data-wave-alt="returnFigureAlt">
       <figcaption><span data-wave-text="returnFigure">The point pairs show coarse-sample and refined-candidate distances for the two separate searches. Both coarse values occur at the first time in the window. The horizontal line is the classification radius.</span> <a href="data/wave3/gm3-return-search.csv"><span data-wave-text="returnFigureData">Search CSV</span></a></figcaption>
-    </figure><p><span data-wave-text="gm3ObjectReturn">Both searches used 117 propagations and missed the archived event. The strict replay of the archived reference matched the sphere-entry time within 0.006 s.</span></p>
-<h2 data-wave-text="inputsHeading">Data and sources</h2><ul class="research-links" id="sources"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/studies/wave2/od/data/2013_GM3_ades.json"><span data-wave-text="mpcArchivedInput">Frozen MPC optical observations (ADES JSON)</span></a></li><li><a href="returns.html#gm3-return"><span data-wave-text="returnsTitle">Resonant return searches</span></a></li><li><a href="data/wave3/gm3-affine-scores.csv"><span data-wave-text="affineFigureData">Quadrature CSV</span></a></li><li><a href="optical.html"><span data-wave-text="opticalTitle">Optical orbit prediction</span></a></li><li><a href="data/wave3/PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li></ul></article>
+    </figure>
+      </section>
+      <section id="results" aria-labelledby="results-heading">
+        <h2 id="results-heading" data-wave-text="objectResults">Results</h2>
+        <div class="table-wrap"><table><caption><span data-wave-text="opticalTable">Newtonian weighted least squares</span></caption><thead><tr><th scope="col"><span data-wave-text="cutoffCol">Cutoff</span></th><th scope="col"><span data-wave-text="trainingCol">Fit N</span></th><th scope="col"><span data-wave-text="testCol">Test N</span></th><th scope="col"><span data-wave-text="rmsCol">RMS (arcsec)</span></th><th scope="col"><span data-wave-text="logCol">Mean log density (nat)</span></th></tr></thead><tbody><tr><th scope="row"><span data-wave-text="earlyCut">Early</span></th><td>22</td><td>25</td><td><span data-number="40.930358941282435" data-digits="3">40.930</span></td><td><span data-number="-9.066141288617706" data-digits="3">−9.066</span></td></tr>
+<tr><th scope="row"><span data-wave-text="lateCut">Late</span></th><td>38</td><td>25</td><td><span data-number="1.1079429608132254" data-digits="3">1.108</span></td><td><span data-number="-3.679948187437795" data-digits="3">−3.680</span></td></tr></tbody></table></div>
+        <p><span data-wave-text="gm3ObjectReturn">Both searches used 117 propagations and missed the archived event. The strict replay of the archived reference matched the sphere-entry time within 0.006 s.</span></p>
+      </section>
+      <section id="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading" data-wave-text="inputsHeading">Data and sources</h2>
+        <ul class="research-links"><li><a href="https://github.com/DerAndr/orbit-encounter-lab/blob/a63eb3360be51ddf863299acc71c4881e470c3cf/studies/wave2/od/data/2013_GM3_ades.json"><span data-wave-text="mpcArchivedInput">Frozen MPC optical observations (ADES JSON)</span></a></li><li><a href="returns.html#gm3-return"><span data-wave-text="returnsTitle">Resonant return searches</span></a></li><li><a href="data/wave3/gm3-affine-scores.csv"><span data-wave-text="affineFigureData">Quadrature CSV</span></a></li><li><a href="optical.html"><span data-wave-text="opticalTitle">Optical orbit prediction</span></a></li><li><a href="data/wave3/PROVENANCE.md"><span data-wave-text="provenance">Data and method provenance</span></a></li></ul>
+      </section>
+    </article>
   </main>
   <footer class="shell research-footer"><a href="data.html"><span data-wave-text="dataNav">Data</span></a> · <a href="index.html#site-release"><span data-wave-text="releaseNav">Site version</span></a> · <a href="https://github.com/DerAndr/orbit-encounter-lab">GitHub</a></footer>
 </body>
