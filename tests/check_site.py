@@ -1,8 +1,11 @@
 """Exercise the published research site using an isolated headless browser."""
 
 import math
+import hashlib
+import json
 import os
 import re
+import time
 import unittest
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -33,12 +36,21 @@ class QuietHandler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, format, *args):
-        pass
+        events = getattr(self.server, "access_events", None)
+        if events is not None:
+            events.append({
+                "monotonic": time.perf_counter(),
+                "message": format % args,
+            })
 
 
 class QuietServer(ThreadingHTTPServer):
     request_queue_size = 128
     daemon_threads = True
+
+    def __init__(self, server_address, RequestHandlerClass, bind_and_activate=True):
+        self.access_events = []
+        super().__init__(server_address, RequestHandlerClass, bind_and_activate)
 
     def handle_error(self, request, client_address):
         import sys
@@ -51,11 +63,13 @@ class SiteTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.base_url = os.environ.get("ORBIT_TEST_SITE_URL")
+        cls.http_server = None
         if not cls.base_url:
             docs = Path(__file__).resolve().parents[1] / "docs"
             server = QuietServer(
                 ("127.0.0.1", 0), partial(QuietHandler, directory=docs)
             )
+            cls.http_server = server
             cls.addClassCleanup(server.server_close)
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
@@ -72,9 +86,162 @@ class SiteTest(unittest.TestCase):
         self.addCleanup(context.close)
         return context.new_page()
 
-    def visit(self, page, lang, fragment):
-        response = page.goto(f"{self.base_url}?lang={lang}#{fragment}")
+    def begin_clock_diagnostics(self, page, scenario):
+        if not hasattr(self, "_clock_diagnostics"):
+            self._clock_diagnostics = {}
+        key = id(page)
+        if key in self._clock_diagnostics:
+            return self._clock_diagnostics[key]
+        diag = {
+            "scenario": scenario,
+            "started_monotonic": time.perf_counter(),
+            "trace_requests": [],
+            "document_requests": [],
+            "page_events": [],
+            "server_access_start_index": (
+                len(self.http_server.access_events) if self.http_server else None
+            ),
+            "console_errors": [],
+            "page_errors": [],
+            "render_states": [],
+        }
+        self._clock_diagnostics[key] = diag
+
+        def trace_item(request):
+            return "apophis-clock-trace.json" in request.url
+
+        def on_request(request):
+            if request.is_navigation_request():
+                diag["document_requests"].append({
+                    "event": "request",
+                    "elapsed_ms": round(1000 * (time.perf_counter() - diag["started_monotonic"]), 3),
+                    "url_path": request.url.split("?", 1)[0].rsplit("/", 1)[-1],
+                    "resource_type": request.resource_type,
+                    "status": None,
+                    "failure": None,
+                })
+            if trace_item(request):
+                diag["trace_requests"].append({
+                    "event": "request",
+                    "elapsed_ms": round(1000 * (time.perf_counter() - diag["started_monotonic"]), 3),
+                    "url_path": request.url.split("?", 1)[0].rsplit("/", 1)[-1],
+                    "status": None,
+                    "failure": None,
+                })
+
+        def on_response(response):
+            if response.request.is_navigation_request():
+                item = next((entry for entry in reversed(diag["document_requests"])
+                             if entry["status"] is None and entry["failure"] is None), None)
+                if item is not None:
+                    item["status"] = response.status
+                    item["response_elapsed_ms"] = round(
+                        1000 * (time.perf_counter() - diag["started_monotonic"]), 3
+                    )
+            if trace_item(response.request):
+                item = next((entry for entry in reversed(diag["trace_requests"])
+                             if entry["status"] is None and entry["failure"] is None), None)
+                if item is not None:
+                    item["status"] = response.status
+                    item["response_elapsed_ms"] = round(
+                        1000 * (time.perf_counter() - diag["started_monotonic"]), 3
+                    )
+
+        def on_request_failed(request):
+            if request.is_navigation_request():
+                item = next((entry for entry in reversed(diag["document_requests"])
+                             if entry["status"] is None and entry["failure"] is None), None)
+                if item is not None:
+                    item["failure"] = request.failure
+                    item["response_elapsed_ms"] = round(
+                        1000 * (time.perf_counter() - diag["started_monotonic"]), 3
+                    )
+            if trace_item(request):
+                item = next((entry for entry in reversed(diag["trace_requests"])
+                             if entry["status"] is None and entry["failure"] is None), None)
+                if item is None:
+                    item = {"event": "request", "url_path": request.url.split("?", 1)[0].rsplit("/", 1)[-1]}
+                    diag["trace_requests"].append(item)
+                item["failure"] = request.failure
+                item["response_elapsed_ms"] = round(
+                    1000 * (time.perf_counter() - diag["started_monotonic"]), 3
+                )
+
+        page.on("request", on_request)
+        page.on("response", on_response)
+        page.on("requestfailed", on_request_failed)
+        page.on("domcontentloaded", lambda: diag["page_events"].append({
+            "event": "domcontentloaded",
+            "elapsed_ms": round(1000 * (time.perf_counter() - diag["started_monotonic"]), 3),
+        }))
+        page.on("load", lambda: diag["page_events"].append({
+            "event": "load",
+            "elapsed_ms": round(1000 * (time.perf_counter() - diag["started_monotonic"]), 3),
+        }))
+        page.on("console", lambda message: diag["console_errors"].append(message.text)
+                if message.type == "error" else None)
+        page.on("pageerror", lambda error: diag["page_errors"].append(str(error)))
+        self.addCleanup(self.emit_clock_diagnostics, diag)
+        return diag
+
+    def record_clock_render_state(self, page, diag, label):
+        def visible(selector):
+            try:
+                return page.locator(selector).is_visible()
+            except Exception as exc:
+                return f"{type(exc).__name__}: {exc}"
+
+        def enabled(selector):
+            try:
+                return page.locator(selector).is_enabled()
+            except Exception as exc:
+                return f"{type(exc).__name__}: {exc}"
+
+        dynamic_visible = visible("#apophis-plot")
+        if dynamic_visible is True:
+            try:
+                points = page.locator("#apophis-plot .clock-path").get_attribute("points", timeout=500) or ""
+                point_count = len(points.split())
+            except Exception as exc:
+                points, point_count = "", f"{type(exc).__name__}: {exc}"
+        else:
+            points, point_count = "", 0
+        try:
+            zoom_aria_pressed = page.locator("#apophis-zoom").get_attribute("aria-pressed", timeout=500)
+        except Exception as exc:
+            zoom_aria_pressed = f"{type(exc).__name__}: {exc}"
+        diag["render_states"].append({
+            "label": label,
+            "elapsed_ms": round(1000 * (time.perf_counter() - diag["started_monotonic"]), 3),
+            "zoom_enabled": enabled("#apophis-zoom"),
+            "zoom_aria_pressed": zoom_aria_pressed,
+            "dynamic_plot_visible": dynamic_visible,
+            "static_fallback_visible": visible("#apophis-static-plot"),
+            "plot_point_count": point_count,
+            "plot_points_sha256": hashlib.sha256(points.encode("utf-8")).hexdigest(),
+        })
+
+    def emit_clock_diagnostics(self, diag):
+        diag["elapsed_ms"] = round(1000 * (time.perf_counter() - diag["started_monotonic"]), 3)
+        if self.http_server and diag["server_access_start_index"] is not None:
+            diag["server_access"] = [
+                {
+                    "elapsed_ms": round(
+                        1000 * (event["monotonic"] - diag["started_monotonic"]), 3
+                    ),
+                    "message": event["message"],
+                }
+                for event in self.http_server.access_events[diag["server_access_start_index"]:]
+            ]
+        diag.pop("server_access_start_index", None)
+        diag.pop("started_monotonic", None)
+        if os.environ.get("ORBIT_CLOCK_DIAGNOSTICS") == "1":
+            print("CLOCK_DIAGNOSTIC " + json.dumps(diag, sort_keys=True, ensure_ascii=True))
+
+    def visit(self, page, lang, fragment, *, wait_until="load"):
+        response = page.goto(f"{self.base_url}?lang={lang}#{fragment}", wait_until=wait_until)
         self.assertEqual(response.status, 200)
+        return response
 
     def check_log(self, page, lang):
         title_span = page.locator(f"#lab-log-title span[lang='{lang}']")
@@ -94,7 +261,7 @@ class SiteTest(unittest.TestCase):
         expect(lead).to_have_text({
             "en": "Asteroid and satellite calculation review",
             "ru": re.compile(r"[\u0400-\u052f]"),
-            "de": "Prüfung der Asteroiden- und Satellitenrechnungen",
+            "de": "Pr\u00fcfung der Asteroiden- und Satellitenrechnungen",
         }[lang])
         if lang == "en":
             title, nav, first = LOG_COPY_EN
@@ -118,7 +285,24 @@ class SiteTest(unittest.TestCase):
             if lang == "en":
                 expect(page.get_by_role("heading", name=en_title, exact=True, level=2)).to_be_visible()
         expect(page.locator("#turnover table:visible")).to_have_count(7)
+        expect(page.locator("#wave2 table")).to_have_count(11)
         expect(page.locator("#wave2 table:visible")).to_have_count(10)
+        historical = page.locator("#wave2 details.historical-d1-table")
+        expect(historical.locator("summary")).to_be_visible()
+        expect(historical.locator("table")).to_be_hidden()
+        historical.locator("summary").click()
+        expect(historical.locator("tbody tr:visible")).to_have_count(10)
+        historical.locator("summary").click()
+        expect(historical.locator("table")).to_be_hidden()
+        update = page.locator("#wave2 #two-way-radar-update")
+        expect(update).to_be_visible()
+        rows = update.locator("tbody tr:visible")
+        expect(rows).to_have_count(10)
+        for index, value in enumerate(("+0.936", "-2.511", "-0.402"), start=7):
+            cell = rows.nth(index).locator("td").nth(6)
+            expect(cell.locator(f"[lang='{lang}']")).to_be_visible()
+            self.assertEqual(cell.inner_text().strip().replace(",", ".").replace("−", "-"), value)
+        expect(update.locator("a[href='data/wave2-studies-two-way.json']:visible")).to_have_count(1)
         expect(page.locator("#math .formula-row:visible")).to_have_count(12)
         expect(page.locator("#math math")).not_to_have_count(0)
         expect(page.locator("#flow .flow-diagram svg:visible")).to_have_count(1)
@@ -181,6 +365,7 @@ class SiteTest(unittest.TestCase):
         self.visit(page, "en", "site-release")
         release = page.locator("#site-release")
         expect(release.locator("summary data")).to_have_attribute("value", re.compile(r"^\d+\.\d+\.\d+$"))
+        expect(release.locator("summary data")).to_have_text("1.11.0")
         release.locator("summary").click()
         rows = release.locator("tbody tr")
         expect(rows).to_have_count(3)
@@ -193,11 +378,8 @@ class SiteTest(unittest.TestCase):
             for value, number in zip(values.all(), numbers):
                 expect(value).to_have_attribute("value", number)
             revision, source = map(int, numbers)
-            self.assertGreaterEqual(revision, 1)
-            self.assertGreaterEqual(source, 1)
-            self.assertLessEqual(source, english)
-            if locale == "en":
-                self.assertEqual(source, revision)
+            self.assertEqual((revision, source), (14, 14))
+            self.assertEqual(source, english)
 
     def test_german_terminology_and_version_label(self):
         page = self.page()
@@ -233,6 +415,12 @@ class SiteTest(unittest.TestCase):
             response = page.request.get(f"{self.base_url}data/{fname}")
             self.assertEqual(response.status, 200)
             self.assertEqual(response.json()["schema_version"], 1)
+        response = page.request.get(f"{self.base_url}data/wave2-studies-two-way.json")
+        self.assertEqual(response.status, 200)
+        archive = response.json()
+        self.assertEqual(archive["schema_version"], 2)
+        self.assertEqual(archive["radar_identity"]["model"], "two-way-geometric")
+        self.assertEqual(archive["radar_identity"]["review_status"], "review_required")
 
     def test_log_direct_links_and_language_switch(self):
         page = self.page()
@@ -264,7 +452,9 @@ class SiteTest(unittest.TestCase):
         self.check_clock_interaction(page)
 
     def check_clock_interaction(self, page):
-        self.visit(page, "ru", "apophis-clock")
+        diag = self.begin_clock_diagnostics(page, "interactive")
+        self.visit(page, "ru", "apophis-clock", wait_until="domcontentloaded")
+        self.record_clock_render_state(page, diag, "after-navigation")
         zoom = page.locator("#apophis-zoom")
         expect(zoom).to_be_enabled()
         path = page.locator("#apophis-plot .clock-path")
@@ -275,27 +465,71 @@ class SiteTest(unittest.TestCase):
         zoom.click()
         expect(zoom).to_have_attribute("aria-pressed", "true")
         self.assertNotEqual(path.get_attribute("points"), points)
+        self.record_clock_render_state(page, diag, "after-zoom")
 
     def check_clock_fallback(self, page):
+        diag = self.begin_clock_diagnostics(page, "fallback")
         image = page.locator("#apophis-static-plot")
         expect(image).to_be_visible()
         expect(image).to_have_js_property("complete", True)
         self.assertGreater(image.evaluate("(image) => image.naturalWidth"), 0)
         expect(page.locator("#apophis-plot")).to_be_hidden()
         expect(page.locator("#apophis-zoom")).to_be_disabled()
+        self.record_clock_render_state(page, diag, "fallback-asserted")
 
     def test_clock_without_javascript(self):
         page = self.page(java_script_enabled=False)
+        self.begin_clock_diagnostics(page, "javascript-disabled")
         self.visit(page, "ru", "apophis-clock")
         self.check_clock_fallback(page)
 
     def test_clock_with_failed_trace(self):
         page = self.page()
+        diag = self.begin_clock_diagnostics(page, "trace-failure")
         page.route(TRACE, lambda route: route.abort())
         with page.expect_event("requestfailed", predicate=lambda request: "apophis-clock-trace.json" in request.url):
             self.visit(page, "ru", "apophis-clock")
         self.check_clock_fallback(page)
+        self.assertTrue(diag["trace_requests"])
+        self.assertTrue(diag["trace_requests"][-1]["failure"])
         self.check_log(page, "ru")
+
+    def test_clock_renders_after_a_controlled_delayed_trace(self):
+        page = self.page()
+        diag = self.begin_clock_diagnostics(page, "controlled-delay")
+
+        def delay_trace(route):
+            response = route.fetch()
+            page.wait_for_timeout(300)
+            route.fulfill(response=response)
+
+        page.route(TRACE, delay_trace)
+        self.check_clock_interaction(page)
+        trace = next(item for item in diag["trace_requests"] if item["status"] == 200)
+        self.assertGreaterEqual(
+            trace["response_elapsed_ms"] - trace["elapsed_ms"], 250.0
+        )
+
+    def test_clock_interaction_before_a_controlled_delayed_static_asset_load(self):
+        page = self.page()
+        diag = self.begin_clock_diagnostics(page, "delayed-static-asset")
+
+        # Keep the unrelated image pending until zoom succeeds, regardless of CPU load.
+        held_images = []
+        page.route("**/apophis-flyby-2029.png", lambda route: held_images.append(route))
+        try:
+            self.check_clock_interaction(page)
+            self.assertEqual(len(held_images), 1)
+            self.assertFalse(any(event["event"] == "load" for event in diag["page_events"]))
+            self.assertTrue(any(
+                item["status"] == 200 and item["url_path"] == "apophis-clock-trace.json"
+                for item in diag["trace_requests"]
+            ))
+        finally:
+            for image_request in held_images:
+                image_request.continue_()
+        page.wait_for_load_state("load", timeout=5000)
+        self.assertTrue(any(event["event"] == "load" for event in diag["page_events"]))
 
     def test_clock_without_main_app_or_mode_results(self):
         page = self.page()
@@ -306,21 +540,38 @@ class SiteTest(unittest.TestCase):
     def test_clock_trace_arrives_before_main_app(self):
         page = self.page()
         completed = []
+        pending_app = []
+        trace_finished_at = []
+        app_responded_at = []
+
+        def release_app_on_trace(request):
+            if "apophis-clock-trace.json" not in request.url:
+                return
+            response = request.response()
+            completed.append(response.status if response else None)
+            trace_finished_at.append(time.perf_counter())
+            if pending_app:
+                pending_app.pop().continue_()
 
         def release_app_after_trace(route):
-            try:
-                trace = page.wait_for_event(
-                    "requestfinished",
-                    predicate=lambda request: "apophis-clock-trace.json" in request.url,
-                    timeout=5000,
-                )
-                completed.append(trace.response().status)
-            finally:
+            if completed:
                 route.continue_()
+            else:
+                pending_app.append(route)
 
+        diag = self.begin_clock_diagnostics(page, "trace-before-main-app")
+        page.set_default_navigation_timeout(7000)
+        page.on("requestfinished", release_app_on_trace)
+        page.on(
+            "response",
+            lambda response: app_responded_at.append(time.perf_counter())
+            if "app.js" in response.url else None,
+        )
         page.route("**/app.js*", release_app_after_trace)
         self.check_clock_interaction(page)
         self.assertEqual(completed, [200])
+        self.assertEqual(len(app_responded_at), 1)
+        self.assertLessEqual(trace_finished_at[0], app_responded_at[0])
 
     def test_clock_and_log_with_incompatible_main_app(self):
         page = self.page()
@@ -354,6 +605,54 @@ class SiteTest(unittest.TestCase):
         for chart in ("#step-chart", "#clock-chart", ".gpu-chart"):
             with self.subTest(chart=chart):
                 expect(page.locator(f"{chart} .bar-fill:visible").first).to_be_visible()
+
+    def test_english_comparison_captions_and_no_javascript_fallbacks(self):
+        page = self.page()
+        self.visit(page, "en", "method")
+        step_caption = page.locator('#method [data-text="stepCaption"]')
+        expect(step_caption).to_contain_text("loose minus tight was \u221228.144 m")
+        expect(step_caption).to_contain_text("Tight minus the fixed 45-minute run was \u22121.618 m")
+        expect(step_caption).to_contain_text("10\u207b\u2075 m and 10\u207b\u2076 mm/s")
+        clock_text = page.locator('#method [data-text="clockText"]')
+        expect(clock_text).to_contain_text("J2000 origin minus 2029-encounter origin")
+        expect(clock_text).to_contain_text("With one FP64 number")
+        expect(clock_text).to_contain_text("two-part FP64 time")
+        clock_caption = page.locator('#method [data-text="clockCaption"]')
+        expect(clock_caption).to_contain_text("JD 2459215.5 TDB")
+        expect(clock_caption).to_contain_text("0.000 m and 0.000 s")
+        expect(clock_caption).to_contain_text("+373.2 m")
+        expect(page.locator('#method [data-text="rootTest"]')).to_contain_text(
+            "The completeness check here covers this synthetic case"
+        )
+        expect(page.locator('#method [data-text="locCaption"]')).to_contain_text(
+            "5 Eros minima over 332 accepted steps and 17 Apophis minima over 86,443 steps"
+        )
+
+        no_js = self.page(java_script_enabled=False)
+        self.visit(no_js, "en", "method")
+        expect(no_js.locator('#method [data-text="stepCaption"]')).to_contain_text("\u221228.144 m")
+        expect(no_js.locator('#method [data-text="clockCaption"]')).to_contain_text("0.000 m and 0.000 s")
+        expect(no_js.locator('#method [data-text="rootTest"]')).to_contain_text("covers this synthetic case")
+
+        self.visit(page, "ru", "method")
+        expect(page.locator('#method [data-text="stepCaption"]')).to_contain_text("\u221228,144 \u043c")
+        expect(page.locator('#method [data-text="stepCaption"]')).to_contain_text("\u22121,618 \u043c")
+        expect(page.locator('#method [data-text="clockCaption"]')).to_contain_text("0,000")
+        expect(page.locator('#method [data-text="clockCaption"]')).to_contain_text("+373,2")
+        expect(page.locator('#method [data-text="locCaption"]')).to_contain_text("86 443")
+        expect(page.locator('#method [data-text="rootTest"]')).to_contain_text("0,5201")
+
+        self.visit(page, "de", "method")
+        expect(page.locator('#method [data-text="stepCaption"]')).to_contain_text("\u221228,144 m")
+        expect(page.locator('#method [data-text="stepCaption"]')).to_contain_text("\u22121,618 m")
+        expect(page.locator('#method [data-text="clockText"]')).to_contain_text(
+            "Zeitursprung J2000 minus Zeitursprung nahe der Begegnung"
+        )
+        expect(page.locator('#method [data-text="clockCaption"]')).to_contain_text("0,000 m und 0,000 s")
+        expect(page.locator('#method [data-text="clockCaption"]')).to_contain_text("+373,2 m")
+        expect(page.locator('#method [data-text="locCaption"]')).to_contain_text("17 Apophis-Minima")
+        expect(page.locator('#method [data-text="locCaption"]')).to_contain_text("443 Schritten")
+        expect(page.locator('#method [data-text="rootTest"]')).to_contain_text("gilt f\u00fcr diesen synthetischen Fall")
 
     def test_paginated_research_navigation_and_language(self):
         page = self.page(viewport={"width": 360, "height": 780})

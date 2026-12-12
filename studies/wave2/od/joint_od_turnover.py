@@ -15,10 +15,12 @@ against the frozen MPC ADES observations for 2026 OS and 2013 GM3.
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import json
 import math
 from pathlib import Path
+import subprocess
 from tempfile import NamedTemporaryFile
 from time import perf_counter
 
@@ -36,6 +38,7 @@ from ..cpu.encounter import classify_state
 from ..cpu.reference import archival_initial
 from ..cpu.statistics import transition_report
 from .inputs import DATA, read_calibration, verify_fixtures
+from .two_way_radar import RadarSolution, solve_two_way_radar
 
 OBSCODES_PATH = DATA / "ObsCodes.txt"
 RE = 6378.1363
@@ -44,6 +47,320 @@ A1_220 = 5.0e-13
 A2_220 = -2.901766637153165e-14
 
 _WORKER_CACHE = {}
+REPLAY_SCHEMA = "w2d1-replay-v1"
+RADAR_PROXY_VERSION = "linear-one-way-proxy-v1"
+RADAR_TWO_WAY_VERSION = "two-way-geometric-v1"
+
+
+def _array_digest(name: str, values, dtype: str) -> str:
+    array = np.asarray(values, dtype=np.dtype(dtype), order="C")
+    digest_value = hashlib.sha256()
+    for token in (name.encode("utf-8"), dtype.encode("ascii")):
+        digest_value.update(len(token).to_bytes(4, "little"))
+        digest_value.update(token)
+    digest_value.update(len(array.shape).to_bytes(4, "little"))
+    for dim in array.shape:
+        digest_value.update(int(dim).to_bytes(8, "little", signed=False))
+    digest_value.update(array.tobytes(order="C"))
+    return digest_value.hexdigest()
+
+
+def _array_record(name: str, values, dtype: str) -> dict:
+    array = np.asarray(values, dtype=np.dtype(dtype), order="C")
+    if array.dtype.kind == "S":
+        serialized = [value.decode("ascii") for value in array.reshape(-1)]
+        if array.ndim > 1:
+            serialized = np.asarray(serialized, dtype=object).reshape(array.shape).tolist()
+    else:
+        serialized = array.tolist()
+    return {"dtype":dtype,"shape":list(array.shape),"values":serialized,
+            "sha256":_array_digest(name, array, dtype)}
+
+
+def _read_array_record(name: str, record: dict, expected_dtype: str = None) -> np.ndarray:
+    if not isinstance(record, dict) or set(record) != {"dtype", "shape", "values", "sha256"}:
+        raise ValueError(f"Invalid array record for {name}")
+    dtype = record["dtype"]
+    if expected_dtype is not None and dtype != expected_dtype:
+        raise ValueError(f"Unexpected dtype for {name}: {dtype}")
+    if dtype not in ("<f8", "<i4", "|b1", "|S4", "|S8"):
+        raise ValueError(f"Unsupported array dtype for {name}: {dtype}")
+    array = np.asarray(record["values"], dtype=np.dtype(dtype), order="C")
+    if list(array.shape) != record["shape"]:
+        raise ValueError(f"Shape mismatch for {name}")
+    if array.dtype.kind == "f" and not np.isfinite(array).all():
+        raise ValueError(f"Non-finite values in {name}")
+    if _array_digest(name, array, dtype) != record["sha256"]:
+        raise ValueError(f"Array digest mismatch for {name}")
+    return array
+
+
+def _record_set_digest(records: dict) -> str:
+    digest_value = hashlib.sha256()
+    for name in sorted(records):
+        name_bytes = name.encode("utf-8")
+        item_digest = records[name]["sha256"].encode("ascii")
+        digest_value.update(len(name_bytes).to_bytes(4, "little"))
+        digest_value.update(name_bytes)
+        digest_value.update(item_digest)
+    return digest_value.hexdigest()
+
+
+def _schedule_records(obs_specs: list, prefix: str = "schedule") -> dict:
+    return {
+        "jd_tdb":_array_record(f"{prefix}.schedule.jd_tdb", [o["jd_tdb"] for o in obs_specs], "<f8"),
+        "uncertainties":_array_record(f"{prefix}.schedule.uncertainties",
+                                       [[o["sig1"], o["sig2"]] for o in obs_specs], "<f8"),
+        "station":_array_record(f"{prefix}.schedule.station", [o.get("stn", "") for o in obs_specs], "|S4"),
+        "kind":_array_record(f"{prefix}.schedule.kind", [o["kind"] for o in obs_specs], "|S8"),
+    }
+
+
+def resolve_radar_generation_model(prediction_model: str, generation_model: str | None,
+                                    replay_data: dict | None) -> tuple[str, str | None]:
+    """Resolve model identities and require explicit intent for replay mixing.
+
+    Replay noise, proposal, and draw arrays are model-independent. A caller may
+    regenerate observations under another model, but must name that generation
+    model explicitly when it differs from the authenticated replay source.
+    """
+    allowed = {"proxy", "two-way"}
+    if prediction_model not in allowed or (generation_model is not None and generation_model not in allowed):
+        raise ValueError("Radar model choices must be 'proxy' or 'two-way'")
+    if replay_data is None:
+        return generation_model or prediction_model, None
+    regimes = replay_data.get("regimes")
+    if not isinstance(regimes, dict) or not regimes:
+        raise ValueError("Replay has no regime model metadata")
+    source_models = set()
+    for regime in regimes.values():
+        inputs = regime.get("replay_inputs") or {}
+        identity = regime.get("model_identity") or {}
+        source = identity.get("radar_generation_model", inputs.get("radar_generation_model", "proxy"))
+        if source not in allowed:
+            raise ValueError(f"Unsupported replay radar generation model: {source!r}")
+        source_models.add(source)
+    if len(source_models) != 1:
+        raise ValueError("Replay regimes have mixed radar generation models")
+    source_model = next(iter(source_models))
+    if generation_model is None and source_model != prediction_model:
+        raise ValueError(
+            "Replay generation and prediction models differ; explicitly set "
+            "--radar-generation-model to authorize regeneration or a mixed-model check")
+    return generation_model or source_model, source_model
+
+
+def _absorption_ratio(refit_delta: float, frozen_delta: float, quantity: str) -> tuple[float | None, str | None]:
+    """Return the absorption ratio, or an explicit reason when its denominator is undefined."""
+    if not math.isfinite(frozen_delta) or frozen_delta == 0.0:
+        return None, f"frozen {quantity} shift is zero or non-finite"
+    value = 1.0 - abs(refit_delta) / abs(frozen_delta)
+    if not math.isfinite(value):
+        return None, "absorption ratio is non-finite"
+    return value, None
+
+
+def _format_absorption_ratio(value: float | None) -> str:
+    return "undefined" if value is None else f"{value:+.4f}"
+
+
+def _absorption_ratio_json_fields(name: str, value: float | None, reason: str | None) -> dict:
+    """Build stable JSON keys while retaining the historical unavailable-reason alias."""
+    if value is not None and not math.isfinite(value):
+        value = None
+        reason = reason or "absorption ratio is non-finite"
+    fields = {name: None if value is None else float(value)}
+    if reason is not None:
+        fields[f"{name}_reason"] = reason
+        fields[f"{name}_unavailable_reason"] = reason
+    return fields
+
+
+def load_replay(path: Path, expected_sha256: str) -> tuple[dict, str]:
+    raw = path.read_bytes()
+    actual = hashlib.sha256(raw).hexdigest()
+    if actual.lower() != expected_sha256.lower():
+        raise ValueError("Replay file SHA-256 does not match --replay-sha256")
+    replay = json.loads(raw)
+    if not isinstance(replay, dict) or replay.get("schema") != REPLAY_SCHEMA:
+        raise ValueError(f"Replay schema must be {REPLAY_SCHEMA}")
+    return replay, actual
+
+
+def _validate_replay_root(replay: dict, source_revision: str, regime_order: list) -> None:
+    if replay.get("source_revision") != source_revision:
+        raise ValueError("Replay source revision does not match --source-revision")
+    if replay.get("array_encoding") != "named-fields-little-endian-c-order-v1":
+        raise ValueError("Unsupported replay array encoding")
+    if replay.get("regime_order") != regime_order:
+        raise ValueError("Replay regime order does not match the selected regimes")
+    if list(replay.get("regimes", {})) != regime_order:
+        raise ValueError("Replay regime records are incomplete or out of order")
+
+
+def _proposal_sheets_from_keyholes(keyholes: list, prefix: str) -> list:
+    sheets = []
+    for index, keyhole in enumerate(keyholes):
+        name = f"{prefix}.sheet{index}"
+        sheets.append({
+            "center_z0":_array_record(f"{name}.center_z0", keyhole["center_z0"], "<f8"),
+            "width_z0":_array_record(f"{name}.width_z0", keyhole["width_z0"], "<f8"),
+            "tangent_g_perp":_array_record(f"{name}.tangent_g_perp", keyhole["tangent_g_perp"], "<f8"),
+            "quad_c_perp":_array_record(f"{name}.quad_c_perp", keyhole["quad_c_perp"], "<f8"),
+        })
+    return sheets
+
+
+def _read_replay_transition(record: dict, prefix: str, n_draws: int,
+                            expected_order: int, expected_key: str,
+                            expected_profiles: list, expected_seed: int) -> dict:
+    if (record.get("order") != expected_order or record.get("transition_key") != expected_key
+            or record.get("profiles") != expected_profiles or record.get("draw_seed") != expected_seed):
+        raise ValueError(f"Replay transition metadata mismatch for {expected_key}")
+    proposal = record.get("proposal", {})
+    if len(proposal.get("sheets", [])) != 3:
+        raise ValueError(f"Replay proposal must contain three ordered sheets for {expected_key}")
+    sheets = []
+    proposal_records = {}
+    for index, sheet in enumerate(proposal["sheets"]):
+        name = f"{prefix}.sheet{index}"
+        parsed = {}
+        for field in ("center_z0", "width_z0", "tangent_g_perp", "quad_c_perp"):
+            item = sheet.get(field)
+            value = _read_array_record(f"{name}.{field}", item, "<f8")
+            if field in ("center_z0", "width_z0") and value.shape != ():
+                raise ValueError(f"Replay sheet scalar shape mismatch for {expected_key}")
+            if field in ("tangent_g_perp", "quad_c_perp") and value.shape != (5,):
+                raise ValueError(f"Replay sheet vector shape mismatch for {expected_key}")
+            parsed[field] = float(value) if value.shape == () else value.tolist()
+            proposal_records[f"sheet{index}.{field}"] = item
+        if parsed["width_z0"] <= 0.0:
+            raise ValueError(f"Replay sheet width must be positive for {expected_key}")
+        sheets.append(parsed)
+    sig_record = proposal.get("sig_perp")
+    sig_perp = float(_read_array_record(f"{prefix}.sig_perp", sig_record, "<f8"))
+    weights_record = proposal.get("component_weights")
+    component_weights = _read_array_record(f"{prefix}.component_weights", weights_record, "<f8")
+    if sig_perp != 0.40 or component_weights.shape != (4,):
+        raise ValueError(f"Replay mixture metadata mismatch for {expected_key}")
+    if not np.array_equal(component_weights, np.asarray([0.10, 0.30, 0.30, 0.30], dtype=np.float64)):
+        raise ValueError(f"Replay mixture weights do not match the four-component proposal for {expected_key}")
+    proposal_records["sig_perp"] = sig_record
+    proposal_records["component_weights"] = weights_record
+    if record.get("proposal_sha256") != _record_set_digest(proposal_records):
+        raise ValueError(f"Replay proposal digest mismatch for {expected_key}")
+
+    z_record = record.get("z_draws")
+    weight_record = record.get("weights")
+    z_draws = _read_array_record(f"{prefix}.z_draws", z_record, "<f8")
+    weights = _read_array_record(f"{prefix}.weights", weight_record, "<f8")
+    if z_draws.shape != (n_draws, 6) or weights.shape != (n_draws,):
+        raise ValueError(f"Replay draw count or dimensions mismatch for {expected_key}")
+    if np.any(weights <= 0.0) or np.any(weights > 10.0 + 1e-12):
+        raise ValueError(f"Replay weights must be positive and no greater than 10 within rounding slack for {expected_key}")
+    if record.get("z_draws_sha256") != z_record["sha256"] or record.get("weights_sha256") != weight_record["sha256"]:
+        raise ValueError(f"Replay draw or weight digest mismatch for {expected_key}")
+    computed_weights = defensive_mixture_weights(sheets, z_draws, sig_perp, component_weights.tolist())
+    relative_error = np.max(np.abs(computed_weights - weights) / np.maximum(np.abs(weights), np.finfo(float).tiny))
+    if not np.isfinite(relative_error) or relative_error > 1e-10:
+        raise ValueError(f"Replay weights fail independent density verification for {expected_key}: {relative_error}")
+    return {"proposal_sheets":sheets,"sig_perp":sig_perp,
+            "component_weights":component_weights.tolist(),"z_draws":z_draws,
+            "weights":weights,"relative_weight_error":float(relative_error)}
+
+
+def _validate_replay_regime(record: dict, regime_id: str, epoch_jd: float,
+                            truth_state: np.ndarray, obs_specs_clean: list,
+                            noise_seed: int, draw_seed: int, n_draws: int,
+                            transitions: list) -> tuple[np.ndarray, dict]:
+    prefix = f"regime.{regime_id}"
+    if (record.get("regime_id") != regime_id or record.get("epoch_jd_tdb") != float(epoch_jd)
+            or record.get("noise_seed") != noise_seed or record.get("draw_seed") != draw_seed
+            or record.get("n_draws") != n_draws):
+        raise ValueError(f"Replay regime metadata mismatch for {regime_id}")
+    truth = _read_array_record(f"{prefix}.truth_state", record.get("truth_state"), "<f8")
+    if truth.shape != (6,) or not np.array_equal(truth, np.asarray(truth_state, dtype=np.float64)):
+        raise ValueError(f"Replay truth state mismatch for {regime_id}")
+    schedule_records = record.get("schedule", {})
+    expected_schedule = _schedule_records(obs_specs_clean, prefix)
+    for name in ("jd_tdb", "uncertainties", "station", "kind"):
+        _read_array_record(f"{prefix}.schedule.{name}", schedule_records.get(name),
+                           expected_schedule[name]["dtype"])
+    if (record.get("truth_state_sha256") != record["truth_state"]["sha256"]
+            or record.get("schedule_sha256") != _record_set_digest(schedule_records)
+            or _record_set_digest(schedule_records) != _record_set_digest(expected_schedule)):
+        raise ValueError(f"Replay truth state or ordered TDB schedule digest mismatch for {regime_id}")
+    noise = _read_array_record(f"{prefix}.noise_innovations", record.get("noise_innovations"), "<f8")
+    if noise.shape != (len(obs_specs_clean), 2) or record.get("noise_sha256") != record["noise_innovations"]["sha256"]:
+        raise ValueError(f"Replay noise input shape or digest mismatch for {regime_id}")
+
+    expected_keys = [f"{a}_to_{b}" for a, b in transitions]
+    if record.get("transition_order") != expected_keys or list(record.get("transitions", {})) != expected_keys:
+        raise ValueError(f"Replay transition order mismatch for {regime_id}")
+    parsed_transitions = {}
+    for index, ((prof_a, prof_b), key) in enumerate(zip(transitions, expected_keys, strict=True)):
+        parsed_transitions[key] = _read_replay_transition(
+            record["transitions"][key], f"{prefix}.transition.{key}", n_draws,
+            index, key, [prof_a, prof_b], draw_seed + 100 * index)
+    return noise, parsed_transitions
+
+
+def _transition_replay_record(regime_id: str, order: int, transition_key: str,
+                              profiles: list, draw_seed: int, keyholes: list,
+                              z_draws: np.ndarray, weights: np.ndarray,
+                              mix_meta: dict) -> dict:
+    prefix = f"regime.{regime_id}.transition.{transition_key}"
+    sheets = _proposal_sheets_from_keyholes(keyholes, prefix)
+    proposal_fields = {}
+    for index, sheet in enumerate(sheets):
+        for field, value in sheet.items():
+            proposal_fields[f"sheet{index}.{field}"] = value
+    sig_record = _array_record(f"{prefix}.sig_perp", mix_meta["sig_perp"], "<f8")
+    comp_record = _array_record(f"{prefix}.component_weights", mix_meta["comp_weights"], "<f8")
+    proposal_fields["sig_perp"] = sig_record
+    proposal_fields["component_weights"] = comp_record
+    z_record = _array_record(f"{prefix}.z_draws", z_draws, "<f8")
+    weights_record = _array_record(f"{prefix}.weights", weights, "<f8")
+    return {
+        "order":order,"transition_key":transition_key,"profiles":profiles,
+        "draw_seed":draw_seed,
+        "proposal":{"sig_perp":sig_record,"component_weights":comp_record,"sheets":sheets},
+        "proposal_sha256":_record_set_digest(proposal_fields),
+        "z_draws":z_record,"weights":weights_record,
+        "z_draws_sha256":z_record["sha256"],"weights_sha256":weights_record["sha256"],
+    }
+
+
+def _regime_replay_input(regime_id: str, epoch_jd: float, truth_state: np.ndarray,
+                         obs_specs_clean: list, noise_seed: int, draw_seed: int,
+                         n_draws: int, noise_innovations: np.ndarray,
+                         radar_generation_model: str = "proxy") -> dict:
+    prefix = f"regime.{regime_id}"
+    truth_record = _array_record(f"{prefix}.truth_state", truth_state, "<f8")
+    schedule = _schedule_records(obs_specs_clean, prefix)
+    noise_record = _array_record(f"{prefix}.noise_innovations", noise_innovations, "<f8")
+    return {
+        "regime_id":regime_id,"epoch_jd_tdb":float(epoch_jd),"noise_seed":int(noise_seed),
+        "radar_generation_model":radar_generation_model,
+        "draw_seed":int(draw_seed),"n_draws":int(n_draws),"truth_state":truth_record,
+        "truth_state_sha256":truth_record["sha256"],"schedule":schedule,
+        "schedule_sha256":_record_set_digest(schedule),"noise_innovations":noise_record,
+        "noise_sha256":noise_record["sha256"],"transition_order":[],"transitions":{},
+    }
+
+
+def _native_observable_residuals(predictions: list, observations: list) -> tuple[np.ndarray, list]:
+    residuals = []
+    units = []
+    for prediction, observation in zip(predictions, observations, strict=True):
+        if observation["kind"] == "optical":
+            dra = ((observation["val1"] - prediction[0] + math.pi) % (2.0 * math.pi) - math.pi)
+            residuals.append([dra * math.cos(observation["val2"]), observation["val2"] - prediction[1]])
+            units.append(["rad_tangent_plane", "rad"])
+        else:
+            residuals.append([observation["val1"] - prediction[0], observation["val2"] - prediction[1]])
+            units.append(["km", "km/s"])
+    return np.asarray(residuals, dtype=np.float64), units
 
 
 # ---------------------------------------------------------------------------
@@ -55,27 +372,83 @@ def parse_iso_utc_to_jd_utc(iso_str: str) -> float:
     return 2440587.5 + dt.timestamp() / 86400.0
 
 
+_LEAP_SECOND_TRANSITIONS = (
+    (2453736.5, 32.0, 33.0),
+    (2454832.5, 33.0, 34.0),
+    (2456109.5, 34.0, 35.0),
+    (2457204.5, 35.0, 36.0),
+    (2457754.5, 36.0, 37.0),
+)
+
+
 def leap_seconds_tai_minus_utc(jd_utc: float) -> float:
-    if jd_utc >= 2457754.5:  # 2017-01-01
-        return 37.0
-    if jd_utc >= 2457204.5:  # 2015-07-01
-        return 36.0
-    if jd_utc >= 2456109.5:  # 2012-07-01
-        return 35.0
-    if jd_utc >= 2454832.5:  # 2009-01-01
-        return 34.0
-    if jd_utc >= 2453736.5:  # 2006-01-01
-        return 33.0
-    return 32.0
+    for boundary_jd, _, offset_after in reversed(_LEAP_SECOND_TRANSITIONS):
+        if jd_utc >= boundary_jd:
+            return offset_after
+    return _LEAP_SECOND_TRANSITIONS[0][1]
+
+
+def _tdb_minus_tt_seconds(tt_jd: float) -> float:
+    g = math.radians(357.5277233 + 0.9856002831 * (tt_jd - 2451545.0))
+    return 0.001657 * math.sin(g) + 0.000014 * math.sin(2.0 * g)
+
+
+def _utc_to_tdb_jd_with_offset(jd_utc: float, tai_minus_utc: float) -> float:
+    tt_jd = jd_utc + (tai_minus_utc + 32.184) / 86400.0
+    return tt_jd + _tdb_minus_tt_seconds(tt_jd) / 86400.0
 
 
 def utc_to_tdb_jd(jd_utc: float) -> float:
-    tt_jd = jd_utc + (leap_seconds_tai_minus_utc(jd_utc) + 32.184) / 86400.0
-    g = math.radians(357.5277233 + 0.9856002831 * (tt_jd - 2451545.0))
-    tdb_minus_tt = 0.001657 * math.sin(g) + 0.000014 * math.sin(2.0 * g)
-    return tt_jd + tdb_minus_tt / 86400.0
+    return _utc_to_tdb_jd_with_offset(jd_utc, leap_seconds_tai_minus_utc(jd_utc))
 
 
+class UnrepresentableUtcLeapSecondError(ValueError):
+    """Raised when a TDB instant falls in a UTC leap-second label gap."""
+
+
+def tdb_to_utc_jd(jd_tdb: float) -> float:
+    """Invert the project UTC-to-TDB approximation for representable UTC labels."""
+    jd_tdb = float(jd_tdb)
+    if not math.isfinite(jd_tdb):
+        raise ValueError("TDB Julian date must be finite")
+
+    for boundary_jd, offset_before, offset_after in _LEAP_SECOND_TRANSITIONS:
+        gap_start = _utc_to_tdb_jd_with_offset(boundary_jd, offset_before)
+        gap_end = _utc_to_tdb_jd_with_offset(boundary_jd, offset_after)
+        if gap_start <= jd_tdb < gap_end:
+            raise UnrepresentableUtcLeapSecondError(
+                "TDB instant maps to a UTC leap-second label that a single UTC Julian date cannot represent"
+            )
+
+    solutions = []
+    offsets = {before for _, before, _ in _LEAP_SECOND_TRANSITIONS}
+    offsets.add(_LEAP_SECOND_TRANSITIONS[-1][2])
+    for tai_minus_utc in sorted(offsets, reverse=True):
+        trial_jd_utc = jd_tdb - (tai_minus_utc + 32.184) / 86400.0
+        for _ in range(12):
+            forward_trial = _utc_to_tdb_jd_with_offset(trial_jd_utc, tai_minus_utc)
+            correction_days = math.fsum((jd_tdb, -forward_trial))
+            next_jd_utc = trial_jd_utc + correction_days
+            if next_jd_utc == trial_jd_utc:
+                break
+            trial_jd_utc = next_jd_utc
+        candidates = (trial_jd_utc, math.nextafter(trial_jd_utc, -math.inf),
+                      math.nextafter(trial_jd_utc, math.inf))
+        for jd_utc in candidates:
+            if leap_seconds_tai_minus_utc(jd_utc) != tai_minus_utc:
+                continue
+            residual_seconds = math.fsum((utc_to_tdb_jd(jd_utc), -jd_tdb)) * 86400.0
+            if abs(residual_seconds) <= math.ulp(jd_tdb) * 86400.0:
+                solutions.append((abs(residual_seconds), jd_utc))
+
+    if solutions:
+        solutions.sort()
+        return solutions[0][1]
+
+    raise ValueError("Could not invert the project UTC-to-TDB approximation within one Julian-date ULP")
+
+
+@lru_cache(maxsize=2)
 def load_obscodes(path: Path = OBSCODES_PATH) -> dict:
     obs = {}
     with open(path, "r", encoding="utf-8") as f:
@@ -93,11 +466,18 @@ def load_obscodes(path: Path = OBSCODES_PATH) -> dict:
     return obs
 
 
-def itrs_to_gcrs_matrix(jd_ut1: float, jd_tt: float) -> np.ndarray:
+def itrs_to_gcrs_matrix(jd_ut1: float, jd_tt: float, offset_days: float = 0.0) -> np.ndarray:
     """IAU 2006/2000A CIO-based ITRS -> GCRS rotation matrix."""
     du = jd_ut1 - 2451545.0
-    era = 2.0 * math.pi * ((0.7790572732640 + 1.00273781191135448 * du) % 1.0)
-    t = (jd_tt - 2451545.0) / 36525.0
+    if offset_days == 0.0:
+        # Preserve the historical reception-epoch arithmetic exactly.
+        era = 2.0 * math.pi * ((0.7790572732640 + 1.00273781191135448 * du) % 1.0)
+        t = (jd_tt - 2451545.0) / 36525.0
+    else:
+        # Add local receive-relative phase only after reducing the large base epoch.
+        era_at_base = 2.0 * math.pi * ((0.7790572732640 + 1.00273781191135448 * du) % 1.0)
+        era = (era_at_base + 2.0 * math.pi * 1.00273781191135448 * offset_days) % (2.0 * math.pi)
+        t = (jd_tt - 2451545.0) / 36525.0 + offset_days / 36525.0
     om = math.radians(125.04455501 - 1934.1361849 * t)
     ls = math.radians(280.4665 + 36000.7698 * t)
     lm = math.radians(218.3165 + 481267.8813 * t)
@@ -119,17 +499,143 @@ def itrs_to_gcrs_matrix(jd_ut1: float, jd_tt: float) -> np.ndarray:
     ]) @ np.array([[math.cos(s_r), math.sin(s_r), 0.0], [-math.sin(s_r), math.cos(s_r), 0.0], [0.0, 0.0, 1.0]])
     return bpn @ w_rot
 
-
-def station_gcrs_state(lon_deg: float, cosphi: float, sinphi: float, jd_utc: float, jd_tdb: float):
+def station_gcrs_state(lon_deg: float, cosphi: float, sinphi: float, jd_utc: float, jd_tdb: float, offset_days: float = 0.0):
     re_au = RE / AU
     lon = math.radians(lon_deg)
     r_itrs = re_au * np.array([cosphi * math.cos(lon), cosphi * math.sin(lon), sinphi])
-    rot = itrs_to_gcrs_matrix(jd_utc, jd_tdb)
+    rot = itrs_to_gcrs_matrix(jd_utc, jd_tdb, offset_days)
     r_gcrs = rot @ r_itrs
     omega_earth = 2.0 * math.pi * 1.00273781191135448  # rad/day
     # Sidereal spin axis ~ GCRS Z (arcsec polar tilt contributes <1e-5 of v_site)
     v_gcrs = np.array([-omega_earth * r_gcrs[1], omega_earth * r_gcrs[0], 0.0])
     return r_gcrs, v_gcrs
+
+
+def _compensated_event_time(anchor_rel_days: float, offset_days: float) -> tuple[float, float]:
+    """Split an event epoch into a representable query and its sub-ULP remainder."""
+    sample_rel_days = anchor_rel_days + offset_days
+    remainder_days = math.fsum((anchor_rel_days, -sample_rel_days, offset_days))
+    return sample_rel_days, remainder_days
+
+
+def _correct_state_position(state_au_au_day: np.ndarray, remainder_days: float) -> np.ndarray:
+    """Advance a queried state across only the sub-ULP time remainder."""
+    corrected = np.asarray(state_au_au_day, dtype=np.float64).copy()
+    corrected[:3] += corrected[3:] * remainder_days
+    return corrected
+
+
+def _state_au_day_to_km_s(y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    values = np.asarray(y, dtype=np.float64)
+    return values[:3] * AU, values[3:] * AU / 86400.0
+
+
+def radar_solution_record(solution: RadarSolution) -> dict:
+    """Return JSON-ready endpoint and convergence evidence for one solved row."""
+    def endpoint(value: tuple[np.ndarray, np.ndarray]) -> dict:
+        return {"position_km": np.asarray(value[0], dtype=float).tolist(),
+                "velocity_km_s": np.asarray(value[1], dtype=float).tolist()}
+
+    return {
+        "receive_s": solution.receive_s,
+        "reflection_s": solution.reflection_s,
+        "emission_s": solution.emission_s,
+        "range_km": solution.range_km,
+        "range_rate_km_s": solution.range_rate_km_s,
+        "downlink_residual_s": solution.downlink_residual_s,
+        "uplink_residual_s": solution.uplink_residual_s,
+        "downlink_iterations": solution.downlink_iterations,
+        "uplink_iterations": solution.uplink_iterations,
+        "converged": solution.converged,
+        "target_at_reflection": endpoint(solution.target_at_reflection),
+        "station_at_emission": endpoint(solution.station_at_emission),
+        "station_at_reception": endpoint(solution.station_at_reception),
+    }
+
+
+def _solve_observation_radar(ref: Reference, receive_jd: float,
+                             target_receive_state: np.ndarray, observation: dict, *,
+                             trajectory_epoch_jd: float | None = None,
+                             trajectory_initial_state: np.ndarray | None = None) -> RadarSolution:
+    """Solve one radar row using event states on the trial-epoch trajectory."""
+    station_code = observation.get("stn")
+    obscodes = load_obscodes(OBSCODES_PATH)
+    if not station_code or station_code not in obscodes:
+        raise ValueError(f"Unknown radar station code: {station_code!r}")
+    lon_deg, cosphi, sinphi = obscodes[station_code]
+    mapped_receive_utc_jd = tdb_to_utc_jd(receive_jd)
+    receive_utc_jd = observation.get("jd_utc")
+    if receive_utc_jd is None:
+        receive_utc_jd = mapped_receive_utc_jd
+    utc_tolerance_days = 2.0 * max(math.ulp(mapped_receive_utc_jd), math.ulp(float(receive_utc_jd)))
+    if abs(math.fsum((float(receive_utc_jd), -mapped_receive_utc_jd))) > utc_tolerance_days:
+        raise ValueError(f"Radar receive UTC label disagrees with the corrected TDB mapping for {station_code}")
+    receive_rel = receive_jd - ref.ephem.jd_ref
+
+    def validated_utc_offset(offset_s: float) -> float:
+        offset_days = offset_s / 86400.0
+        event_tdb_jd = math.fsum((receive_jd, offset_days))
+        event_utc_jd = tdb_to_utc_jd(event_tdb_jd)
+        utc_offset_s = math.fsum((event_utc_jd, -float(receive_utc_jd))) * 86400.0
+        if abs(utc_offset_s - offset_s) > 1.0e-3:
+            raise ValueError("Radar trial crosses an unsupported UTC leap-second mapping")
+        return event_utc_jd
+    if trajectory_epoch_jd is None or trajectory_initial_state is None:
+        # Compatibility path for callers that supply a state already integrated
+        # to reception. Production predictions pass the original trial state.
+        initial_rel = receive_rel
+        initial_state = np.asarray(target_receive_state, dtype=np.float64).copy()
+    else:
+        initial_rel = float(trajectory_epoch_jd) - ref.ephem.jd_ref
+        initial_state = np.asarray(trajectory_initial_state, dtype=np.float64).copy()
+    trajectories = {}
+
+    def target_state_at(offset_s: float) -> tuple[np.ndarray, np.ndarray]:
+        offset_days = offset_s / 86400.0
+        sample_rel_days, remainder_days = _compensated_event_time(receive_rel, offset_days)
+        if sample_rel_days == initial_rel:
+            propagated = initial_state
+        else:
+            direction = 1 if sample_rel_days > initial_rel else -1
+            if direction not in trajectories:
+                trajectories[direction] = ref.setup(initial_rel, initial_state.copy())
+            sim, extra = trajectories[direction]
+            extra.integrate_or_interpolate(sample_rel_days)
+            propagated = state(sim.particles[0])
+        corrected = _correct_state_position(propagated, remainder_days)
+        return _state_au_day_to_km_s(corrected)
+
+    def site_position_at(offset_s: float) -> np.ndarray:
+        offset_days = offset_s / 86400.0
+        # Validate the actual UTC branch, then retain the smooth receive-relative
+        # offset in the frozen station rotation to avoid Julian-date quantization.
+        validated_utc_offset(offset_s)
+        return station_gcrs_state(
+            lon_deg, cosphi, sinphi, float(receive_utc_jd), receive_jd,
+            offset_days=offset_days,
+        )[0]
+
+    def station_state_at(offset_s: float) -> tuple[np.ndarray, np.ndarray]:
+        offset_days = offset_s / 86400.0
+        site_position = site_position_at(offset_s)
+        derivative_half_step_s = 16.0
+        site_plus = site_position_at(offset_s + derivative_half_step_s)
+        site_minus = site_position_at(offset_s - derivative_half_step_s)
+        site_plus_2 = site_position_at(offset_s + 2.0 * derivative_half_step_s)
+        site_minus_2 = site_position_at(offset_s - 2.0 * derivative_half_step_s)
+        derivative_au_s = (8.0 * (site_plus - site_minus) - (site_plus_2 - site_minus_2)) / (12.0 * derivative_half_step_s)
+        site_velocity_au_day = derivative_au_s * 86400.0
+        earth_time, remainder_days = _compensated_event_time(receive_rel, offset_days)
+        earth_state = state(ref.ephem.get_particle("Earth", earth_time))
+        earth_state = _correct_state_position(earth_state, remainder_days)
+        position_km = (earth_state[:3] + site_position) * AU
+        velocity_km_s = (earth_state[3:] + site_velocity_au_day) * AU / 86400.0
+        return position_km, velocity_km_s
+
+    return solve_two_way_radar(
+        0.0, target_state_at, station_state_at, ref.ephem.CLIGHT,
+        tolerance_s=1.0e-10, max_iterations=20,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -214,16 +720,42 @@ def grad_helio_a(y_bary: np.ndarray, sun_state: np.ndarray, mu_sun: float) -> np
 # Topocentric light-time corrected optical + delay-Doppler radar observables
 # ---------------------------------------------------------------------------
 
-def predict_observations(ref: Reference, epoch_jd: float, y0: np.ndarray, obs_specs: list) -> list:
+def predict_observations(
+    ref: Reference,
+    epoch_jd: float,
+    y0: np.ndarray,
+    obs_specs: list,
+    radar_model: str = "proxy",
+    radar_solutions: dict | None = None,
+) -> list:
+    """Predict optical and radar observations with explicit radar-model selection.
+
+    ``radar_model`` is ``proxy`` for the historical receive-state approximation
+    or ``two-way`` for a solved moving-endpoint geometric radar observable.
+    Optional ``radar_solutions`` receives ``RadarSolution`` objects keyed by
+    observation index for independent endpoint and convergence checks.
+    """
+    if radar_model not in ("proxy", "two-way"):
+        raise ValueError(f"Unknown radar model: {radar_model}")
     c_au_d = ref.ephem.CLIGHT * 86400.0 / AU
     jds = [o["jd_tdb"] for o in obs_specs]
     sts = integrate_bidir(ref, epoch_jd, y0, jds)
     preds = []
-    for st, o in zip(sts, obs_specs):
+    for index, (st, o) in enumerate(zip(sts, obs_specs, strict=True)):
         ea = state(ref.ephem.get_particle("Earth", o["jd_tdb"] - ref.ephem.jd_ref))
         r_obs = ea[:3] + np.asarray(o["r_site"], dtype=float)
         v_obs = ea[3:] + np.asarray(o["v_site"], dtype=float)
         r0, v0 = st[:3], st[3:]
+        if o["kind"] == "radar" and radar_model == "two-way":
+            solution = _solve_observation_radar(
+                ref, o["jd_tdb"], st, o,
+                trajectory_epoch_jd=epoch_jd,
+                trajectory_initial_state=y0,
+            )
+            if radar_solutions is not None:
+                radar_solutions[index] = solution
+            preds.append((solution.range_km, solution.range_rate_km_s))
+            continue
         tau = float(np.linalg.norm(r0 - r_obs)) / c_au_d
         for _ in range(3):
             tau = float(np.linalg.norm(r0 - tau * v0 - r_obs)) / c_au_d
@@ -234,7 +766,7 @@ def predict_observations(ref: Reference, epoch_jd: float, y0: np.ndarray, obs_sp
             dec = math.asin(max(-1.0, min(1.0, rho_vec[2] / rho)))
             preds.append((ra, dec))
         else:
-            # Delay-Doppler: round-trip light-time converted to one-way km, and range-rate km/s
+            # Preserve the historical one-way receive-state proxy exactly.
             v_rel = v0 - v_obs
             rr_kms = float(np.dot(rho_vec, v_rel) / rho) * AU / 86400.0
             preds.append((rho * AU, rr_kms))
@@ -255,7 +787,8 @@ def compute_residuals(pred: list, obs_specs: list) -> np.ndarray:
     return np.asarray(res, dtype=float)
 
 
-def compute_jacobian(ref: Reference, epoch_jd: float, y: np.ndarray, obs_specs: list) -> np.ndarray:
+def compute_jacobian(ref: Reference, epoch_jd: float, y: np.ndarray, obs_specs: list,
+                     radar_model: str = "proxy") -> np.ndarray:
     h = np.array([1e-8, 1e-8, 1e-8, 1e-10, 1e-10, 1e-10], dtype=float)
     n_res = 2 * len(obs_specs)
     jac = np.empty((n_res, 6), dtype=float)
@@ -264,8 +797,8 @@ def compute_jacobian(ref: Reference, epoch_jd: float, y: np.ndarray, obs_specs: 
         ym = y.copy()
         yp[j] += h[j]
         ym[j] -= h[j]
-        pp = predict_observations(ref, epoch_jd, yp, obs_specs)
-        pm = predict_observations(ref, epoch_jd, ym, obs_specs)
+        pp = predict_observations(ref, epoch_jd, yp, obs_specs, radar_model=radar_model)
+        pm = predict_observations(ref, epoch_jd, ym, obs_specs, radar_model=radar_model)
         col = []
         for ap, am, o in zip(pp, pm, obs_specs):
             if o["kind"] == "optical":
@@ -337,6 +870,95 @@ def _as_fixed_step_if_short(ref: Reference, obs_specs: list) -> Reference:
     return ref
 
 
+def _fit_stationarity_diagnostics(ref: Reference, epoch_jd: float, y: np.ndarray,
+                                  obs_specs: list, residual: np.ndarray,
+                                  jacobian: np.ndarray, factor: np.ndarray,
+                                  radar_model: str, short_arc: bool) -> dict:
+    """Measure final residual-space stationarity at Cartesian and covariance scales."""
+    finite_inputs = (np.isfinite(y).all() and np.isfinite(residual).all()
+                     and np.isfinite(jacobian).all() and np.isfinite(factor).all())
+    if not finite_inputs:
+        return {"finite": False, "rank": 0, "cartesian_projection": None,
+                "scaled_gradient_norm": None, "singular_values": [], "probes": [],
+                "passed": False}
+
+    column_norms = np.linalg.norm(jacobian, axis=0)
+    if not np.isfinite(column_norms).all() or np.any(column_norms <= 0.0):
+        return {"finite": False, "rank": 0, "cartesian_projection": None,
+                "scaled_gradient_norm": None, "singular_values": [], "probes": [],
+                "passed": False}
+    scaled = jacobian / column_norms
+    u_cart, s_cart, _ = np.linalg.svd(scaled, full_matrices=False)
+    rank_cutoff = s_cart[0] * max(scaled.shape) * np.finfo(float).eps
+    cart_rank = int(np.count_nonzero(s_cart > rank_cutoff))
+    cart_projection = float(np.linalg.norm(u_cart[:, :cart_rank].T @ residual))
+    scaled_gradient = float(np.linalg.norm(scaled.T @ residual))
+
+    probes = []
+    probe_jacobians = []
+    probe_pass = True
+    for h_q in (0.02, 0.01):
+        columns = []
+        finite_probe = True
+        for direction in factor.T:
+            trial_residuals = []
+            for sign in (-1.0, 1.0):
+                trial_y = y + sign * h_q * direction
+                prediction = predict_observations(ref, epoch_jd, trial_y, obs_specs,
+                                                  radar_model=radar_model)
+                trial_residual = compute_residuals(prediction, obs_specs)
+                trial_residuals.append(trial_residual)
+            if not all(np.isfinite(value).all() for value in trial_residuals):
+                finite_probe = False
+                break
+            columns.append((trial_residuals[1] - trial_residuals[0]) / (2.0 * h_q))
+        if not finite_probe:
+            probes.append({"h_q": h_q, "finite": False, "rank": 0,
+                           "singular_values": [], "undamped_step_norm": None,
+                           "projected_residual_norm": None})
+            probe_pass = False
+            continue
+
+        jac_q = np.asarray(columns, dtype=float).T
+        probe_jacobians.append(jac_q.tolist())
+        u_q, s_q, _ = np.linalg.svd(jac_q, full_matrices=False)
+        cutoff_q = s_q[0] * max(jac_q.shape) * np.finfo(float).eps
+        rank_q = int(np.count_nonzero(s_q > cutoff_q))
+        update, _, least_squares_rank, _ = np.linalg.lstsq(jac_q, -residual, rcond=None)
+        step_norm = float(np.linalg.norm(update))
+        projected_norm = float(np.linalg.norm(jac_q @ update))
+        probe_pass &= (rank_q == 6 and least_squares_rank == 6
+                       and projected_norm <= 1e-4
+                       and (not short_arc or step_norm <= 1e-7))
+        probes.append({"h_q": h_q, "finite": True, "rank": rank_q,
+                       "singular_values": s_q.tolist(),
+                       "undamped_step_norm": step_norm,
+                       "projected_residual_norm": projected_norm})
+
+    finite = (np.isfinite(cart_projection) and np.isfinite(scaled_gradient)
+              and all(item["finite"] for item in probes))
+    passed = bool(finite and cart_rank == 6 and cart_projection <= 1e-4 and probe_pass)
+    return {"finite": bool(finite), "rank": cart_rank,
+            "cartesian_projection": cart_projection,
+            "scaled_gradient_norm": scaled_gradient,
+            "singular_values": s_cart.tolist(), "cartesian_jacobian": jacobian.tolist(),
+            "normalized_residual": residual.tolist(), "probe_jacobians": probe_jacobians,
+            "probes": probes,
+            "passed": passed}
+
+
+def _guarded_objective_accept(start_chi2: float, trial_chi2: float,
+                              start_state: np.ndarray, trial_state: np.ndarray) -> tuple[bool, str | None]:
+    """Accept only a moved state with a finite, strict decrease in actual chi-square."""
+    if not math.isfinite(trial_chi2):
+        return False, "nonfinite_objective"
+    if np.array_equal(start_state, trial_state):
+        return False, "unchanged_state"
+    if not trial_chi2 < start_chi2:
+        return False, "no_strict_objective_decrease"
+    return True, None
+
+
 def fit_wls(
     ref: Reference,
     epoch_jd: float,
@@ -348,19 +970,24 @@ def fit_wls(
     max_iter: int = 8,
     base_fit: dict = None,
     base_ref: Reference = None,
+    radar_model: str = "proxy",
+    optimizer_mode: str = "legacy",
 ) -> dict:
     """Weighted nonlinear least squares via SVD Gauss-Newton + whitened principal-axis polish."""
+    if optimizer_mode not in ("legacy", "guarded"):
+        raise ValueError("optimizer_mode must be 'legacy' or 'guarded'")
     ref_od = _as_fixed_step_if_short(ref, obs_specs)
 
     # Check if we can warm-start from base_fit and take a whitened differential step first (short arcs only)
     jds = [o["jd_tdb"] for o in obs_specs]
     is_short = (max(jds) - min(jds)) <= 30.0
-    if is_short and base_fit is not None and base_ref is not None:
+    if (optimizer_mode == "legacy" and is_short
+            and base_fit is not None and base_ref is not None):
         base_od = _as_fixed_step_if_short(base_ref, obs_specs)
         y_start = base_fit["y_hat"].copy()
         L_pol = base_fit["factor"]
-        pred_a = predict_observations(base_od, epoch_jd, y_start, obs_specs)
-        pred_b = predict_observations(ref_od, epoch_jd, y_start, obs_specs)
+        pred_a = predict_observations(base_od, epoch_jd, y_start, obs_specs, radar_model=radar_model)
+        pred_b = predict_observations(ref_od, epoch_jd, y_start, obs_specs, radar_model=radar_model)
         # Model difference d_mod = (pred_a - pred_b) / sigma avoids obs subtraction cancellation
         d_mod = []
         for pa, pb, o in zip(pred_a, pred_b, obs_specs):
@@ -376,8 +1003,8 @@ def fit_wls(
         for k in range(6):
             qp = np.zeros(6); qp[k] = h_q
             qm = np.zeros(6); qm[k] = -h_q
-            pp = predict_observations(ref_od, epoch_jd, y_start + L_pol @ qp, obs_specs)
-            pm = predict_observations(ref_od, epoch_jd, y_start + L_pol @ qm, obs_specs)
+            pp = predict_observations(ref_od, epoch_jd, y_start + L_pol @ qp, obs_specs, radar_model=radar_model)
+            pm = predict_observations(ref_od, epoch_jd, y_start + L_pol @ qm, obs_specs, radar_model=radar_model)
             col = []
             for ap, am, o in zip(pp, pm, obs_specs):
                 if o["kind"] == "optical":
@@ -391,12 +1018,12 @@ def fit_wls(
         y = y_start + L_pol @ dq0
         if float(np.linalg.norm(dq0)) < 1e-3:
             # Linearized step is exact to < 1e-6 sigma; compute final covariance & diagnostics directly
-            r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs), obs_specs)
+            r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model), obs_specs)
             chi2 = float(np.dot(r0, r0))
             cov_q = vt_q.T @ np.diag(1.0 / (s_q * s_q)) @ vt_q
             cov = L_pol @ cov_q @ L_pol.T
             cov = 0.5 * (cov + cov.T)
-            jac_cart = compute_jacobian(ref_od, epoch_jd, y, obs_specs)
+            jac_cart = compute_jacobian(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model)
             col_scales = np.maximum(np.linalg.norm(jac_cart, axis=0), 1e-12)
             _, s_vals, _ = np.linalg.svd(jac_cart / col_scales, full_matrices=False)
             eigs = np.linalg.eigvalsh(cov)
@@ -430,18 +1057,30 @@ def fit_wls(
                 "min_eig_cov": float(eigs[0]),
                 "max_asym_cov": float(np.max(np.abs(cov - cov.T))),
                 "iterations": 1,
+                "accepted_steps": 1,
+                "rejected_iterations": 0,
+                "accepted_step_scales": [1.0],
+                "termination_reason": "short_arc_linearized_step",
+                "converged": True,
+                "final_gradient_norm": float(np.linalg.norm(jac_cart.T @ r0)),
             }
         y_init = y
 
     y = np.asarray(y_init, dtype=float).copy()
     lam = 0.0
-    r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs), obs_specs)
+    r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model), obs_specs)
     chi2 = float(np.dot(r0, r0))
 
     iters = 0
+    accepted_step_scales = []
+    rejected_iterations = 0
+    termination_reason = "iteration_cap"
+    objective_trace = []
+    if optimizer_mode == "guarded":
+        objective_trace.append({"phase": "initial", "chi2": chi2, "state": y.tolist()})
     for it in range(max_iter):
         iters = it + 1
-        jac = compute_jacobian(ref_od, epoch_jd, y, obs_specs)
+        jac = compute_jacobian(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model)
         col_scales = np.maximum(np.linalg.norm(jac, axis=0), 1e-12)
         jac_sc = jac / col_scales
         u_mat, s_vals, vt_mat = np.linalg.svd(jac_sc, full_matrices=False)
@@ -451,36 +1090,128 @@ def fit_wls(
         accepted = False
         for alpha in (1.0, 0.5, 0.25, 0.1):
             y_try = y + alpha * dy
-            r_try = compute_residuals(predict_observations(ref_od, epoch_jd, y_try, obs_specs), obs_specs)
-            chi2_try = float(np.dot(r_try, r_try))
-            if chi2_try <= chi2 + 1e-10:
+            trial_finite = np.isfinite(y_try).all()
+            if trial_finite:
+                r_try = compute_residuals(predict_observations(ref_od, epoch_jd, y_try, obs_specs,
+                                                               radar_model=radar_model), obs_specs)
+                chi2_try = float(np.dot(r_try, r_try))
+            else:
+                r_try = None
+                chi2_try = math.nan
+            improves_objective = (chi2_try <= chi2 + 1e-10 if optimizer_mode == "legacy"
+                                  else chi2_try < chi2)
+            guarded_accept, guarded_reason = _guarded_objective_accept(chi2, chi2_try, y, y_try)
+            if ((optimizer_mode == "legacy" and improves_objective)
+                    or (optimizer_mode == "guarded" and guarded_accept)):
+                if optimizer_mode == "guarded":
+                    objective_trace.append({"phase": "cartesian", "iteration": int(it + 1),
+                                            "alpha": float(alpha), "start_chi2": chi2,
+                                            "trial_chi2": chi2_try, "start_state": y.tolist(),
+                                            "trial_state": y_try.tolist(), "accepted": True})
                 y, r0, chi2 = y_try, r_try, chi2_try
                 lam = max(0.0, lam * 0.3)
                 accepted = True
                 break
+            elif optimizer_mode == "guarded":
+                objective_trace.append({"phase": "cartesian", "iteration": int(it + 1),
+                                        "alpha": float(alpha), "start_chi2": chi2,
+                                        "trial_chi2": chi2_try if np.isfinite(chi2_try) else None,
+                                        "start_state": y.tolist(),
+                                        "trial_state": y_try.tolist() if trial_finite else None,
+                                        "accepted": False,
+                                        "reason": ("nonfinite_state" if not trial_finite else guarded_reason)})
         if not accepted:
+            rejected_iterations += 1
             lam = 1e-4 if lam == 0.0 else lam * 10.0
             continue
-        if float(np.linalg.norm(jac @ (alpha * dy))) < 1e-4 and it >= 1:
+        accepted_step_scales.append(float(alpha))
+        if (optimizer_mode == "legacy"
+                and float(np.linalg.norm(jac @ (alpha * dy))) < 1e-4 and it >= 1):
+            termination_reason = "step_tolerance"
             break
 
     # Whitened principal-axis polish (short arcs only; on long arcs Cartesian FD is well-conditioned)
-    jac = compute_jacobian(ref_od, epoch_jd, y, obs_specs)
+    jac = compute_jacobian(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model)
     col_scales = np.maximum(np.linalg.norm(jac, axis=0), 1e-12)
     _, s_vals, vt_mat = np.linalg.svd(jac / col_scales, full_matrices=False)
     cov = (vt_mat.T @ np.diag(1.0 / (s_vals * s_vals)) @ vt_mat) / np.outer(col_scales, col_scales)
     cov = 0.5 * (cov + cov.T)
-    if is_short:
+    if is_short and optimizer_mode == "guarded":
         L_pol = align_factor_along_a0(cov, grad_helio_a(y, sun_state, mu_sun), ref_factor=ref_factor)
         h_q = 0.02
-        for _ in range(3):
-            r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs), obs_specs)
+        for polish_index in range(12):
+            r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs,
+                                                       radar_model=radar_model), obs_specs)
             jac_q = np.empty((len(r0), 6), dtype=float)
             for k in range(6):
                 qp = np.zeros(6); qp[k] = h_q
                 qm = np.zeros(6); qm[k] = -h_q
-                pp = predict_observations(ref_od, epoch_jd, y + L_pol @ qp, obs_specs)
-                pm = predict_observations(ref_od, epoch_jd, y + L_pol @ qm, obs_specs)
+                pp = predict_observations(ref_od, epoch_jd, y + L_pol @ qp, obs_specs,
+                                          radar_model=radar_model)
+                pm = predict_observations(ref_od, epoch_jd, y + L_pol @ qm, obs_specs,
+                                          radar_model=radar_model)
+                col = []
+                for ap, am, o in zip(pp, pm, obs_specs):
+                    if o["kind"] == "optical":
+                        dra = ((ap[0] - am[0] + math.pi) % (2.0 * math.pi) - math.pi) * math.cos(o["val2"])
+                        col.extend([-dra / o["sig1"], -(ap[1] - am[1]) / o["sig2"]])
+                    else:
+                        col.extend([-(ap[0] - am[0]) / o["sig1"], -(ap[1] - am[1]) / o["sig2"]])
+                jac_q[:, k] = np.asarray(col, dtype=float) / (2.0 * h_q)
+            update, _, probe_rank, _ = np.linalg.lstsq(jac_q, -r0, rcond=None)
+            if probe_rank != 6 or not np.isfinite(update).all():
+                break
+            if float(np.linalg.norm(update)) <= 1e-7:
+                break
+
+            chi2_start = float(np.dot(r0, r0))
+            accepted = False
+            for alpha in (1.0, 0.5, 0.25, 0.125, 0.0625, 0.03125):
+                y_try = y + alpha * (L_pol @ update)
+                trial_finite = np.isfinite(y_try).all()
+                if trial_finite:
+                    trial_prediction = predict_observations(ref_od, epoch_jd, y_try, obs_specs,
+                                                            radar_model=radar_model)
+                    trial_residual = compute_residuals(trial_prediction, obs_specs)
+                    chi2_try = float(np.dot(trial_residual, trial_residual))
+                else:
+                    chi2_try = math.nan
+                guarded_accept, guarded_reason = _guarded_objective_accept(
+                    chi2_start, chi2_try, y, y_try)
+                if guarded_accept:
+                    objective_trace.append({"phase": "covariance_polish", "iteration": int(polish_index + 1),
+                                            "alpha": float(alpha), "start_chi2": chi2_start,
+                                            "trial_chi2": chi2_try, "start_state": y.tolist(),
+                                            "trial_state": y_try.tolist(), "accepted": True})
+                    y = y_try
+                    accepted_step_scales.append(float(alpha))
+                    accepted = True
+                    break
+                objective_trace.append({"phase": "covariance_polish", "iteration": int(polish_index + 1),
+                                        "alpha": float(alpha), "start_chi2": chi2_start,
+                                        "trial_chi2": chi2_try if np.isfinite(chi2_try) else None,
+                                        "start_state": y.tolist(),
+                                        "trial_state": y_try.tolist() if trial_finite else None,
+                                        "accepted": False,
+                                        "reason": ("nonfinite_state" if not trial_finite else guarded_reason)})
+            if not accepted:
+                break
+            r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs,
+                                                       radar_model=radar_model), obs_specs)
+            if float(np.dot(r0, r0)) >= chi2_start:
+                break
+            L_pol = align_factor_along_a0(cov, grad_helio_a(y, sun_state, mu_sun), ref_factor=ref_factor)
+    elif is_short:
+        L_pol = align_factor_along_a0(cov, grad_helio_a(y, sun_state, mu_sun), ref_factor=ref_factor)
+        h_q = 0.02
+        for _ in range(3):
+            r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model), obs_specs)
+            jac_q = np.empty((len(r0), 6), dtype=float)
+            for k in range(6):
+                qp = np.zeros(6); qp[k] = h_q
+                qm = np.zeros(6); qm[k] = -h_q
+                pp = predict_observations(ref_od, epoch_jd, y + L_pol @ qp, obs_specs, radar_model=radar_model)
+                pm = predict_observations(ref_od, epoch_jd, y + L_pol @ qm, obs_specs, radar_model=radar_model)
                 col = []
                 for ap, am, o in zip(pp, pm, obs_specs):
                     if o["kind"] == "optical":
@@ -494,16 +1225,20 @@ def fit_wls(
             y = y + L_pol @ dq
             if float(np.linalg.norm(dq)) < 1e-7:
                 break
-        cov_q = vt_q.T @ np.diag(1.0 / (s_q * s_q)) @ vt_q
-        cov = L_pol @ cov_q @ L_pol.T
-        cov = 0.5 * (cov + cov.T)
+        if optimizer_mode == "legacy":
+            cov_q = vt_q.T @ np.diag(1.0 / (s_q * s_q)) @ vt_q
+            cov = L_pol @ cov_q @ L_pol.T
+            cov = 0.5 * (cov + cov.T)
 
-    r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs), obs_specs)
+    r0 = compute_residuals(predict_observations(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model), obs_specs)
     chi2 = float(np.dot(r0, r0))
 
-    jac_cart = compute_jacobian(ref_od, epoch_jd, y, obs_specs)
+    jac_cart = compute_jacobian(ref_od, epoch_jd, y, obs_specs, radar_model=radar_model)
     col_scales = np.maximum(np.linalg.norm(jac_cart, axis=0), 1e-12)
-    _, s_vals, _ = np.linalg.svd(jac_cart / col_scales, full_matrices=False)
+    u_cart, s_vals, vt_cart = np.linalg.svd(jac_cart / col_scales, full_matrices=False)
+    if optimizer_mode == "guarded":
+        cov = (vt_cart.T @ np.diag(1.0 / (s_vals * s_vals)) @ vt_cart) / np.outer(col_scales, col_scales)
+        cov = 0.5 * (cov + cov.T)
 
     eigs = np.linalg.eigvalsh(cov)
     if not np.all(eigs > 0.0) or not np.isfinite(cov).all():
@@ -514,6 +1249,15 @@ def fit_wls(
     ga = grad_helio_a(y, sun_state, mu_sun)
     factor = align_factor_along_a0(cov, ga, ref_factor=ref_factor)
     sig_a_m = float(math.sqrt(max(0.0, float(ga @ cov @ ga))) * AU * 1000.0)
+
+    stationarity = None
+    if optimizer_mode == "guarded":
+        stationarity = _fit_stationarity_diagnostics(ref_od, epoch_jd, y, obs_specs,
+                                                     r0, jac_cart, factor, radar_model, is_short)
+        if stationarity["passed"]:
+            termination_reason = "stationary"
+        else:
+            termination_reason = "stationarity_unresolved"
 
     dof = max(1, len(r0) - 6)
     opt_res, rad_km_res, rad_kms_res = [], [], []
@@ -527,7 +1271,7 @@ def fit_wls(
             rad_kms_res.append(r0[idx + 1] * o["sig2"])
         idx += 2
 
-    return {
+    result = {
         "y_hat": y,
         "cov": cov,
         "factor": factor,
@@ -544,7 +1288,21 @@ def fit_wls(
         "min_eig_cov": float(eigs[0]),
         "max_asym_cov": float(np.max(np.abs(cov - cov.T))),
         "iterations": iters,
+        "accepted_steps": len(accepted_step_scales),
+        "rejected_iterations": int(rejected_iterations),
+        "accepted_step_scales": accepted_step_scales,
+        "termination_reason": termination_reason,
+        "converged": termination_reason != "iteration_cap",
+        "final_gradient_norm": float(np.linalg.norm(jac_cart.T @ r0)),
     }
+    if optimizer_mode == "guarded":
+        result["stationarity"] = stationarity
+        result["objective_trace"] = objective_trace
+        result["optimizer_mode"] = "guarded"
+        result["iteration_budget"] = int(max_iter)
+        result["iteration_budget_exhausted"] = bool(iters >= max_iter)
+        result["converged"] = bool(stationarity["passed"])
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -729,7 +1487,8 @@ def _worker_eval_draws(args):
     for z in z_draws:
         y = y_hat + factor @ z
         res = classify_state(ref, epoch_jd, y, *window, scan_days=0.5)
-        out.append((bool(res["hit"]), bool(res["preimpact"]), res["score_km"]))
+        out.append((bool(res["hit"]), bool(res["preimpact"]), res["score_km"],
+                    res.get("first_entry_jd"), res.get("minimum_jd")))
     return out
 
 
@@ -740,9 +1499,12 @@ def evaluate_draws_parallel(pool, profile, epoch_jd, y_hat, factor, window, jd_o
     for part in pool.map(_worker_eval_draws, tasks):
         rows.extend(part)
     hits = np.array([r[0] for r in rows], dtype=bool)
-    preimpacts = int(sum(1 for r in rows if r[1]))
+    preimpact_flags = np.array([r[1] for r in rows], dtype=bool)
+    preimpacts = int(np.count_nonzero(preimpact_flags))
     scores = [r[2] for r in rows]
-    return hits, preimpacts, scores
+    first_entries = [r[3] for r in rows]
+    minimum_epochs = [r[4] for r in rows]
+    return hits, preimpacts, scores, preimpact_flags, first_entries, minimum_epochs
 
 
 def build_defensive_mixture_draws(strips: list, n_draws: int, seed: int):
@@ -767,6 +1529,17 @@ def build_defensive_mixture_draws(strips: list, n_draws: int, seed: int):
             z0 = float(mean_z0 + rng.normal(0.0, sig_0))
             z_draws[i] = np.r_[z0, z_perp]
 
+    weights = defensive_mixture_weights(strips, z_draws, sig_perp, comp_weights)
+    return z_draws, weights, {"sig_perp": sig_perp, "comp_weights": comp_weights}
+
+
+def defensive_mixture_weights(strips: list, z_draws: np.ndarray, sig_perp: float = 0.40,
+                              comp_weights: list = None) -> np.ndarray:
+    """Evaluate the standard-normal target over the configured defensive mixture."""
+    if comp_weights is None:
+        comp_weights = [0.10] + [0.90 / len(strips)] * len(strips)
+    if len(comp_weights) != 1 + len(strips) or not np.isclose(sum(comp_weights), 1.0):
+        raise ValueError("Defensive mixture component weights do not match its sheets")
     log_p = -0.5 * np.sum(z_draws * z_draws, axis=1) - 3.0 * math.log(2.0 * math.pi)
     log_comps = [math.log(comp_weights[0]) + log_p]
     for k, st in enumerate(strips):
@@ -783,7 +1556,7 @@ def build_defensive_mixture_draws(strips: list, n_draws: int, seed: int):
 
     log_q = logsumexp(np.vstack(log_comps), axis=0)
     weights = np.exp(log_p - log_q)
-    return z_draws, weights, {"sig_perp": sig_perp, "comp_weights": comp_weights}
+    return weights
 
 
 # ---------------------------------------------------------------------------
@@ -822,22 +1595,43 @@ def build_real_ades_obs(ades_path: Path, obscodes: dict, default_sig_arcsec: flo
     return obs
 
 
-def inject_synthetic_noise(ref_true: Reference, epoch_jd: float, y_true: np.ndarray, obs_specs: list, seed: int) -> list:
-    clean = predict_observations(ref_true, epoch_jd, y_true, obs_specs)
-    rng = np.random.default_rng(seed)
+def inject_synthetic_noise(ref_true: Reference, epoch_jd: float, y_true: np.ndarray, obs_specs: list,
+                           seed: int, noise_values: np.ndarray = None, capture: dict = None,
+                           radar_model: str = "proxy", radar_solutions: dict | None = None) -> list:
+    clean = predict_observations(ref_true, epoch_jd, y_true, obs_specs,
+                                   radar_model=radar_model, radar_solutions=radar_solutions)
+    if noise_values is not None:
+        noise_values = np.asarray(noise_values, dtype=np.float64)
+        if noise_values.shape != (len(obs_specs), 2) or not np.isfinite(noise_values).all():
+            raise ValueError("Replay noise array must be finite with shape [observations, 2]")
+    rng = np.random.default_rng(seed) if noise_values is None else None
     noisy_specs = []
-    for o, (v1, v2) in zip(obs_specs, clean):
+    used_noise = []
+    for index, (o, (v1, v2)) in enumerate(zip(obs_specs, clean, strict=True)):
         item = dict(o)
+        if noise_values is None:
+            first_noise = float(rng.normal(0.0, o["sig2"] if o["kind"] == "optical" else o["sig1"]))
+            second_noise = float(rng.normal(0.0, o["sig1"] if o["kind"] == "optical" else o["sig2"]))
+        else:
+            first_noise, second_noise = map(float, noise_values[index])
+        used_noise.append([first_noise, second_noise])
         if o["kind"] == "optical":
             # dRA = noise_ra / cos(dec)
-            dec_noisy = v2 + rng.normal(0.0, o["sig2"])
-            ra_noisy = (v1 + rng.normal(0.0, o["sig1"]) / max(0.05, math.cos(v2))) % (2.0 * math.pi)
+            dec_noisy = v2 + first_noise
+            ra_noisy = (v1 + second_noise / max(0.05, math.cos(v2))) % (2.0 * math.pi)
             item["val1"] = float(ra_noisy)
             item["val2"] = float(dec_noisy)
         else:
-            item["val1"] = float(v1 + rng.normal(0.0, o["sig1"]))
-            item["val2"] = float(v2 + rng.normal(0.0, o["sig2"]))
+            item["val1"] = float(v1 + first_noise)
+            item["val2"] = float(v2 + second_noise)
         noisy_specs.append(item)
+    if capture is not None:
+        capture["radar_model"] = radar_model
+        if radar_solutions is not None:
+            capture["radar_solutions"] = {str(i): radar_solution_record(s) for i, s in radar_solutions.items()}
+        capture["noise_innovations"] = np.asarray(used_noise, dtype=np.float64).tolist()
+        capture["noiseless_predictions"] = np.asarray(clean, dtype=np.float64).tolist()
+        capture["noisy_values"] = [[o["val1"], o["val2"]] for o in noisy_specs]
     return noisy_specs
 
 
@@ -859,9 +1653,9 @@ def make_synthetic_apophis_obs(
         stn = ground_stns[k % len(ground_stns)]
         lon_deg, cphi, sphi = obscodes[stn]
         for m in range(obs_per_night):
-            # Space exposures 15 minutes apart; UTC ~ TDB - 65.184 s
+            # Space exposures 15 minutes apart on the fixed TDB schedule.
             jd_tdb = float(epoch_jd + dt_day + (m - 1) * (15.0 / 1440.0))
-            jd_utc = jd_tdb - (33.0 + 32.184) / 86400.0
+            jd_utc = tdb_to_utc_jd(jd_tdb)
             r_site, v_site = station_gcrs_state(lon_deg, cphi, sphi, jd_utc, jd_tdb)
             sig_rad = math.radians(sig_arcsec / 3600.0)
             obs.append({
@@ -877,9 +1671,11 @@ def make_synthetic_apophis_obs(
     radar_stns = ["251", "253"]
     for j, dt_rad in enumerate(radar_offsets_days):
         stn = radar_stns[j % len(radar_stns)]
-        lon_deg, cphi, sphi = obscodes.get(stn, (293.247, 0.9495, 0.3132))
+        if stn not in obscodes:
+            raise ValueError(f"Missing required radar station {stn} in ObsCodes.txt")
+        lon_deg, cphi, sphi = obscodes[stn]
         jd_tdb = float(epoch_jd + dt_rad)
-        jd_utc = jd_tdb - (33.0 + 32.184) / 86400.0
+        jd_utc = tdb_to_utc_jd(jd_tdb)
         r_site, v_site = station_gcrs_state(lon_deg, cphi, sphi, jd_utc, jd_tdb)
         obs.append({
             "kind": "radar",
@@ -915,6 +1711,10 @@ def run_regime(
     n_draws: int,
     draw_seed: int,
     workers: int,
+    capture_record: dict = None,
+    replay_regime: dict = None,
+    radar_generation_model: str = "proxy",
+    radar_model: str = "proxy",
 ) -> dict:
     print(f"\n=== {regime_id}: {title} ===", flush=True)
     m_true = build_model(truth_profile, jd_origin=jd_origin, strict=False)
@@ -922,20 +1722,76 @@ def run_regime(
     mu_sun = m_true.ephem.get_particle("Sun", epoch_jd - m_true.ephem.jd_ref).m
     a_true_au = helio_a_from_bary(y_true, sun, mu_sun)
 
-    obs_specs = inject_synthetic_noise(m_true, epoch_jd, y_true, obs_specs_clean, noise_seed)
+    replay_input = replay_regime.get("replay_inputs") if replay_regime is not None else None
+    if replay_regime is not None and not isinstance(replay_input, dict):
+        raise ValueError(f"Replay regime is missing replay_inputs for {regime_id}")
+    replay_noise = None
+    replay_transitions = None
+    if replay_input is not None:
+        replay_noise, replay_transitions = _validate_replay_regime(
+            replay_input, regime_id, epoch_jd, y_true, obs_specs_clean, noise_seed,
+            draw_seed, n_draws, transitions)
+    observation_capture = {}
+    generation_radar_solutions = {} if capture_record is not None else None
+    obs_specs = inject_synthetic_noise(
+        m_true, epoch_jd, y_true, obs_specs_clean, noise_seed,
+        noise_values=replay_noise, capture=observation_capture if capture_record is not None else None,
+        radar_model=radar_generation_model, radar_solutions=generation_radar_solutions)
+
+    replay_prefix = f"regime.{regime_id}"
+    current_schedule = _schedule_records(obs_specs_clean, replay_prefix)
+    if replay_input is None and capture_record is not None:
+        replay_input = _regime_replay_input(
+            regime_id, epoch_jd, y_true, obs_specs_clean, noise_seed, draw_seed,
+            n_draws, observation_capture["noise_innovations"],
+            radar_generation_model=radar_generation_model)
+    if capture_record is not None:
+        capture_record["model_identity"] = {
+            "radar_generation_model":radar_generation_model,
+            "radar_prediction_model":radar_model,
+            "proxy_version":RADAR_PROXY_VERSION,
+            "two_way_version":RADAR_TWO_WAY_VERSION if radar_model == "two-way" or radar_generation_model == "two-way" else None,
+        }
+        capture_record["replay_inputs"] = replay_input
+        capture_record["outcomes"] = {
+            "target_window_jd_tdb":[float(window[0]), float(window[1])],
+            "target_aim_jd_tdb":float(t_aim),
+            "radar_generation_solutions":observation_capture.get("radar_solutions", {}),
+            "truth_state":_array_record(f"{replay_prefix}.outcomes.truth_state", y_true, "<f8"),
+            "truth_state_sha256":_array_record(f"{replay_prefix}.outcomes.truth_state", y_true, "<f8")["sha256"],
+            "schedule_sha256":_record_set_digest(current_schedule),
+            "station_jd_utc":_array_record(f"{replay_prefix}.outcomes.station_jd_utc",
+                                            [o.get("jd_utc", math.nan) for o in obs_specs_clean], "<f8"),
+            "station_r_site_au":_array_record(f"{replay_prefix}.outcomes.station_r_site_au",
+                                               [o["r_site"] for o in obs_specs_clean], "<f8"),
+            "station_v_site_au_day":_array_record(f"{replay_prefix}.outcomes.station_v_site_au_day",
+                                                   [o["v_site"] for o in obs_specs_clean], "<f8"),
+            "noiseless_predictions":_array_record(f"{replay_prefix}.outcomes.noiseless_predictions",
+                                                  observation_capture["noiseless_predictions"], "<f8"),
+            "noisy_observations":_array_record(f"{replay_prefix}.outcomes.noisy_observations",
+                                                observation_capture["noisy_values"], "<f8"),
+            "observation_units":[["rad", "rad"] if o["kind"] == "optical" else ["km", "km/s"]
+                                 for o in obs_specs],
+            "kind_order":current_schedule["kind"],
+            "fits":{},"transitions":{},
+        }
 
     # Fit truth profile first to obtain reference transverse basis for consistent alignment
     fits = {}
+    fit_models = {truth_profile:m_true}
     t_fit0 = perf_counter()
-    fits[truth_profile] = fit_wls(m_true, epoch_jd, y_true, obs_specs, sun, mu_sun, ref_factor=None)
+    fits[truth_profile] = fit_wls(m_true, epoch_jd, y_true, obs_specs, sun, mu_sun,
+                                      ref_factor=None, radar_model=radar_model)
     ref_factor = fits[truth_profile]["factor"]
     for prof in profiles_needed:
         if prof == truth_profile:
             continue
         mod = build_model(prof, jd_origin=jd_origin, strict=False)
+        fit_models[prof] = mod
         fits[prof] = fit_wls(
             mod, epoch_jd, y_true, obs_specs, sun, mu_sun,
             ref_factor=ref_factor, base_fit=fits[truth_profile], base_ref=m_true,
+            radar_model=radar_model,
         )
     fit_elapsed = perf_counter() - t_fit0
 
@@ -963,12 +1819,22 @@ def run_regime(
             "min_eig_cov": f["min_eig_cov"],
             "max_asym_cov": f["max_asym_cov"],
             "iterations": f["iterations"],
+            "force_model": {"profile":prof, "forces":list(fit_models[prof].forces),
+                            "epsilon":float(fit_models[prof].epsilon)},
+            "accepted_steps": f["accepted_steps"],
+            "rejected_iterations": f["rejected_iterations"],
+            "accepted_step_scales": f["accepted_step_scales"],
+            "termination_reason": f["termination_reason"],
+            "converged": f["converged"],
+            "final_gradient_norm": f["final_gradient_norm"],
         }
 
     # Evaluate transitions with keyhole bracket caching
     kh_cache = {}
     transition_results = {}
     for idx_t, (prof_a, prof_b) in enumerate(transitions):
+        tkey = f"{prof_a}_to_{prof_b}"
+        effective_draw_seed = draw_seed + 100 * idx_t
         fa = fits[prof_a]
         fb = fits[prof_b]
         mod_a = build_model(prof_a, jd_origin=jd_origin, strict=False)
@@ -1006,27 +1872,46 @@ def run_regime(
         off_b_refit_m = (kh_b_refit["center_a0_au"] - fb["a_hat_au"]) * AU * 1000.0
         da_refit_net_m = off_b_refit_m - off_a_m
         da_od_shift_m = (fb["a_hat_au"] - fa["a_hat_au"]) * AU * 1000.0
-        kappa_od = 1.0 - abs(da_refit_net_m) / abs(da_frozen_m)
 
         dz_frozen = kh_b_frozen["center_z0"] - kh_a["center_z0"]
         dz_refit = kh_b_refit["center_z0"] - kh_a["center_z0"]
-        kappa_od_z0 = 1.0 - abs(dz_refit) / abs(dz_frozen)
+
+        kappa_od, kappa_od_reason = _absorption_ratio(
+            da_refit_net_m, da_frozen_m, "semimajor-axis")
+        kappa_od_z0, kappa_od_z0_reason = _absorption_ratio(
+            dz_refit, dz_frozen, "keyhole-center")
 
         # Latent-coupled N=256 draws z ~ q(z) comparing frozen vs refitted posteriors
-        z_draws, weights, mix_meta = build_defensive_mixture_draws(
-            [kh_a, kh_b_frozen, kh_b_refit], n_draws=n_draws, seed=draw_seed + 100 * idx_t
-        )
-        hits_a, pre_a, _ = evaluate_draws_parallel(pool, prof_a, epoch_jd, fa["y_hat"], fa["factor"], window, jd_origin, z_draws, workers)
-        hits_b_frozen, pre_bf, _ = evaluate_draws_parallel(pool, prof_b, epoch_jd, fa["y_hat"], fa["factor"], window, jd_origin, z_draws, workers)
-        hits_b_refit, pre_br, _ = evaluate_draws_parallel(pool, prof_b, epoch_jd, fb["y_hat"], fb["factor"], window, jd_origin, z_draws, workers)
+        if replay_transitions is None:
+            keyholes = [kh_a, kh_b_frozen, kh_b_refit]
+            z_draws, weights, mix_meta = build_defensive_mixture_draws(
+                keyholes, n_draws=n_draws, seed=effective_draw_seed)
+            if capture_record is not None:
+                replay_input["transition_order"].append(tkey)
+                replay_input["transitions"][tkey] = _transition_replay_record(
+                    regime_id, idx_t, tkey, [prof_a, prof_b], effective_draw_seed,
+                    keyholes, z_draws, weights, mix_meta)
+        else:
+            replay_transition = replay_transitions[tkey]
+            z_draws = replay_transition["z_draws"]
+            weights = replay_transition["weights"]
+            mix_meta = {"sig_perp":replay_transition["sig_perp"],
+                        "comp_weights":replay_transition["component_weights"]}
+        hits_a, pre_a, scores_a, pre_flags_a, first_a, min_a = evaluate_draws_parallel(
+            pool, prof_a, epoch_jd, fa["y_hat"], fa["factor"], window, jd_origin, z_draws, workers)
+        hits_b_frozen, pre_bf, scores_bf, pre_flags_bf, first_bf, min_bf = evaluate_draws_parallel(
+            pool, prof_b, epoch_jd, fa["y_hat"], fa["factor"], window, jd_origin, z_draws, workers)
+        hits_b_refit, pre_br, scores_br, pre_flags_br, first_br, min_br = evaluate_draws_parallel(
+            pool, prof_b, epoch_jd, fb["y_hat"], fb["factor"], window, jd_origin, z_draws, workers)
 
         rep_frozen = transition_report(hits_a, hits_b_frozen, weights, max_weight=10.5)
         rep_refit = transition_report(hits_a, hits_b_refit, weights, max_weight=10.5)
 
-        tkey = f"{prof_a}_to_{prof_b}"
+        kappa_od_text = _format_absorption_ratio(kappa_od)
+        kappa_od_z0_text = _format_absorption_ratio(kappa_od_z0)
         print(
             f"  [{tkey}] dA_frozen={da_frozen_m:+9.2f} m, dA_OD={da_od_shift_m:+9.2f} m, "
-            f"dA_net={da_refit_net_m:+9.2f} m -> kappa_OD={kappa_od:+.4f} (z0: {kappa_od_z0:+.4f}) | "
+            f"dA_net={da_refit_net_m:+9.2f} m -> kappa_OD={kappa_od_text} (z0: {kappa_od_z0_text}) | "
             f"F_frozen={rep_frozen['turnover']['value']:.3e} vs F_refit={rep_refit['turnover']['value']:.3e}",
             flush=True,
         )
@@ -1041,15 +1926,82 @@ def run_regime(
             "delta_a0_refit_residual_m": float(da_refit_net_m),
             "offset_a_m": float(off_a_m),
             "offset_b_refit_m": float(off_b_refit_m),
-            "kappa_od": float(kappa_od),
             "delta_z0_frozen": float(dz_frozen),
             "delta_z0_refit": float(dz_refit),
-            "kappa_od_z0": float(kappa_od_z0),
             "mixture_meta": mix_meta,
             "preimpacts": {"a": pre_a, "b_frozen": pre_bf, "b_refitted": pre_br},
             "paired_frozen": rep_frozen,
             "paired_refitted": rep_refit,
         }
+        transition_results[tkey].update(
+            _absorption_ratio_json_fields("kappa_od", kappa_od, kappa_od_reason))
+        transition_results[tkey].update(
+            _absorption_ratio_json_fields("kappa_od_z0", kappa_od_z0, kappa_od_z0_reason))
+        if capture_record is not None:
+            transition_prefix = f"{replay_prefix}.outcomes.transition.{tkey}"
+
+            def draw_diagnostic(name, hits, pre_flags, scores, first_entries, minimum_epochs):
+                score_mask = [score is not None for score in scores]
+                score_values = [0.0 if score is None else float(score) for score in scores]
+                first_available = [value is not None for value in first_entries]
+                first_values = [0.0 if value is None else float(value) for value in first_entries]
+                minimum_available = [value is not None for value in minimum_epochs]
+                minimum_values = [0.0 if value is None else float(value) for value in minimum_epochs]
+                return {
+                    "hit":_array_record(f"{transition_prefix}.{name}.hit", hits, "|b1"),
+                    "preimpact":_array_record(f"{transition_prefix}.{name}.preimpact", pre_flags, "|b1"),
+                    "minimum_distance_score_km":_array_record(
+                        f"{transition_prefix}.{name}.minimum_distance_score_km", score_values, "<f8"),
+                    "score_available":_array_record(f"{transition_prefix}.{name}.score_available", score_mask, "|b1"),
+                    "first_entry_jd_tdb":_array_record(f"{transition_prefix}.{name}.first_entry_jd_tdb", first_values, "<f8"),
+                    "first_entry_available":_array_record(f"{transition_prefix}.{name}.first_entry_available", first_available, "|b1"),
+                    "minimum_jd_tdb":_array_record(f"{transition_prefix}.{name}.minimum_jd_tdb", minimum_values, "<f8"),
+                    "minimum_available":_array_record(f"{transition_prefix}.{name}.minimum_available", minimum_available, "|b1"),
+                }
+
+            candidate_sheets = _proposal_sheets_from_keyholes(
+                [kh_a, kh_b_frozen, kh_b_refit], f"{transition_prefix}.candidate_keyholes")
+            capture_record["outcomes"]["transitions"][tkey] = {
+                "draw_seed":effective_draw_seed,
+                "input_draws_sha256":_array_digest(f"regime.{regime_id}.transition.{tkey}.z_draws",
+                                                    z_draws, "<f8"),
+                "input_weights_sha256":_array_digest(f"regime.{regime_id}.transition.{tkey}.weights",
+                                                      weights, "<f8"),
+                "candidate_keyholes":candidate_sheets,
+                "target_window_jd_tdb":[float(window[0]), float(window[1])],
+                "target_aim_jd_tdb":float(t_aim),
+                "alternatives":{
+                    "before":draw_diagnostic("before", hits_a, pre_flags_a, scores_a, first_a, min_a),
+                    "after_frozen":draw_diagnostic("after_frozen", hits_b_frozen, pre_flags_bf, scores_bf, first_bf, min_bf),
+                    "after_refit":draw_diagnostic("after_refit", hits_b_refit, pre_flags_br, scores_br, first_br, min_br),
+                },
+            }
+
+    if capture_record is not None:
+        capture_record["outcomes"]["state_coordinate_order"] = ["x", "y", "z", "vx", "vy", "vz"]
+        capture_record["outcomes"]["covariance_block_units"] = {
+            "position_position":"au^2","position_velocity":"au^2/day",
+            "velocity_velocity":"au^2/day^2"}
+        for prof in profiles_needed:
+            f = fits[prof]
+            fit_radar_solutions = {}
+            fit_predictions = predict_observations(fit_models[prof], epoch_jd, f["y_hat"], obs_specs,
+                                                  radar_model=radar_model,
+                                                  radar_solutions=fit_radar_solutions)
+            normalized_residuals = compute_residuals(fit_predictions, obs_specs)
+            native_residuals, residual_units = _native_observable_residuals(fit_predictions, obs_specs)
+            fit_prefix = f"{replay_prefix}.outcomes.fit.{prof}"
+            capture_record["outcomes"]["fits"][prof] = {
+                "fit_mean_au_au_day":_array_record(f"{fit_prefix}.mean", f["y_hat"], "<f8"),
+                "covariance_au_blocks":_array_record(f"{fit_prefix}.covariance", f["cov"], "<f8"),
+                "aligned_factor":_array_record(f"{fit_prefix}.factor", f["factor"], "<f8"),
+                "predictions":_array_record(f"{fit_prefix}.predictions", fit_predictions, "<f8"),
+                "normalized_residuals":_array_record(f"{fit_prefix}.normalized_residuals", normalized_residuals, "<f8"),
+                "native_residuals":_array_record(f"{fit_prefix}.native_residuals", native_residuals, "<f8"),
+                "residual_units":residual_units,
+                "fit_diagnostics":fit_summaries[prof],
+                "radar_solutions":{str(i):radar_solution_record(s) for i, s in fit_radar_solutions.items()},
+            }
 
     return {
         "regime_id": regime_id,
@@ -1067,7 +2019,7 @@ def run_regime(
     }
 
 
-def validate_real_ades(obscodes: dict) -> dict:
+def validate_real_ades(obscodes: dict, *, guarded: bool = False) -> dict:
     """Fit real MPC ADES optical astrometry for 2026 OS and 2013 GM3 against JPL SBDB."""
     out = {}
     cases = [
@@ -1081,7 +2033,8 @@ def validate_real_ades(obscodes: dict) -> dict:
         mu_sun = mod.ephem.get_particle("Sun", sol.epoch - mod.ephem.jd_ref).m
         y_sbdb = sol.heliocentric(sol.mean, mu_sun) + sun
         obs_specs = build_real_ades_obs(ades_p, obscodes, default_sig)
-        fit = fit_wls(mod, sol.epoch, y_sbdb, obs_specs, sun, mu_sun)
+        options = {"optimizer_mode": "guarded", "max_iter": 24} if guarded else {}
+        fit = fit_wls(mod, sol.epoch, y_sbdb, obs_specs, sun, mu_sun, **options)
         a_sbdb = helio_a_from_bary(y_sbdb, sun, mu_sun)
         da_m = (fit["a_hat_au"] - a_sbdb) * AU * 1000.0
         out[name] = {
@@ -1096,6 +2049,13 @@ def validate_real_ades(obscodes: dict) -> dict:
             "cond_fisher_scaled": fit["cond_fisher_scaled"],
             "min_eig_cov": fit["min_eig_cov"],
         }
+        if guarded:
+            out[name]["optimizer"] = {key: fit[key] for key in (
+                "optimizer_mode", "converged", "termination_reason", "iterations", "iteration_budget",
+                "iteration_budget_exhausted", "stationarity", "objective_trace", "chi2")}
+            out[name]["optimizer"].update(
+                state_au_au_day=fit["y_hat"].tolist(), covariance_au_blocks=fit["cov"].tolist(),
+                aligned_factor=fit["factor"].tolist())
         print(
             f"[REAL ADES] {name}: n={len(obs_specs)}, chi2_red={fit['chi2_red']:.3f}, "
             f"rms={fit['rms_optical_arcsec']:.3f}\", |a_fit-a_sbdb|={out[name]['z_diff_a0_sigma']:.3f} sigma",
@@ -1130,7 +2090,70 @@ def main():
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--validation-only", action="store_true", help="Run only the two MPC astrometry fits")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--capture", type=Path, help="Write a replay sidecar and arm diagnostics")
+    parser.add_argument("--replay", type=Path, help="Load an authenticated replay sidecar")
+    parser.add_argument("--replay-sha256", help="Expected SHA-256 digest of the complete replay file")
+    parser.add_argument("--source-revision", help="40-character source revision recorded in a replay sidecar")
+    parser.add_argument("--apophis-only", action="store_true", help="Run only the Apophis C and D regimes")
+    parser.add_argument("--radar-model", choices=("proxy", "two-way"), default="two-way",
+                        help="Radar prediction model for fit and replay outcomes")
+    parser.add_argument("--radar-generation-model", choices=("proxy", "two-way"), default=None,
+                        help="Model used to generate synthetic radar observations; defaults to --radar-model for fresh runs and to the replay metadata for replays")
+    parser.add_argument("--guarded-fit", action="store_true",
+                        help="Check final stationarity for the two optical fits with --validation-only")
     args = parser.parse_args()
+    if args.guarded_fit and not args.validation_only:
+        parser.error("--guarded-fit requires --validation-only")
+
+    if not args.validation_only and (args.n < 2 or args.workers < 1):
+        parser.error("Numerical runs require --n at least 2 and --workers at least 1")
+    instrumented = args.capture is not None or args.replay is not None
+    if args.replay is not None and args.capture is None:
+        parser.error("--replay requires --capture to preserve the paired arm outputs")
+    if args.replay is None and args.replay_sha256 is not None:
+        parser.error("--replay-sha256 requires --replay")
+    if args.replay is not None and args.replay_sha256 is None:
+        parser.error("--replay requires --replay-sha256")
+    if instrumented:
+        revision = (args.source_revision or "").lower()
+        if len(revision) != 40 or any(char not in "0123456789abcdef" for char in revision):
+            parser.error("Instrumented runs require --source-revision with 40 hexadecimal characters")
+        args.source_revision = revision
+    if args.apophis_only and args.validation_only:
+        parser.error("--apophis-only cannot be combined with --validation-only")
+    if instrumented and args.validation_only:
+        parser.error("Replay instrumentation requires the full regime runner")
+    if args.capture is not None and args.capture.resolve() == args.output.resolve():
+        parser.error("--capture and --output must use different paths")
+    if args.replay is not None and args.replay.resolve() in {
+            args.output.resolve(), args.capture.resolve() if args.capture is not None else None}:
+        parser.error("--replay must be an immutable input distinct from --output and --capture")
+    if args.replay is not None:
+        digest_text = args.replay_sha256.lower()
+        if len(digest_text) != 64 or any(char not in "0123456789abcdef" for char in digest_text):
+            parser.error("--replay-sha256 must contain 64 hexadecimal characters")
+        try:
+            replay_data, replay_sha256 = load_replay(args.replay, digest_text)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            parser.error(f"Could not authenticate replay input: {exc}")
+    else:
+        replay_data, replay_sha256 = None, None
+    try:
+        radar_generation_model, replay_source_generation_model = resolve_radar_generation_model(
+            args.radar_model, args.radar_generation_model, replay_data)
+    except ValueError as exc:
+        parser.error(str(exc))
+    regime_order = (["C_180d_Apophis", "D_1500d_radar_Apophis"] if args.apophis_only else
+                    ["A_1d_2026_OS", "B_12d_2013_GM3", "C_180d_Apophis", "D_1500d_radar_Apophis"])
+    if replay_data is not None:
+        try:
+            _validate_replay_root(replay_data, args.source_revision, regime_order)
+            if replay_data.get("n_draws") != args.n:
+                raise ValueError("Replay draw count does not match --n")
+        except ValueError as exc:
+            parser.error(str(exc))
+    capture_records = {regime_id:{} for regime_id in regime_order} if args.capture is not None else {}
+    source_file_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest() if instrumented else None
 
     t_start = perf_counter()
     verify_fixtures()
@@ -1138,52 +2161,53 @@ def main():
     obscodes = load_obscodes(OBSCODES_PATH)
 
     # 1. Real MPC ADES astrometry validation
-    real_ades_check = validate_real_ades(obscodes)
+    real_ades_check = {} if args.apophis_only else validate_real_ades(obscodes, guarded=args.guarded_fit)
     if args.validation_only:
         save_json(args.output, {"real_ades_validation": real_ades_check})
         return
     calibration = read_calibration()
 
     # 2. Construct exact ground-truth keyhole orbits for all 4 regimes
-    # Regime A: 2026 OS (1 d, 12 obs, 0.15")
-    os_sol = Solution.from_file(DATA / "2026_OS_sbdb.json")
-    os_u1 = np.asarray(calibration["os_principal_lov_u1"], dtype=float)
-    os_s = float(calibration["os_gravity_center_s"])
-    m_os = build_model("gravity_mission", jd_origin=jd(2026, 8, 2))
-    sun_os = state(m_os.ephem.get_particle("Sun", os_sol.epoch - m_os.ephem.jd_ref))
-    mu_os = m_os.ephem.get_particle("Sun", os_sol.epoch - m_os.ephem.jd_ref).m
-    os_target = jd(2036, 8, 3) + 0.5
-    os_win = (os_target - 35.0, os_target + 35.0)
-    off_os = os_sol.factor @ (os_s * os_u1)
-    y_os_guess = os_sol.heliocentric(os_sol.mean + off_os, mu_os, tp_offset_days=float(off_os[os_sol.index["tp"]])) + sun_os
-    f_os_init = align_factor_along_a0(os_sol.cov_cart if hasattr(os_sol, "cov_cart") else np.eye(6) * 1e-10, grad_helio_a(y_os_guess, sun_os, mu_os))
-    kh_os_init = bracket_keyhole_z0(
-        m_os, "gravity_mission", os_sol.epoch, y_os_guess, f_os_init,
-        sun_os, mu_os, os_win, os_target - 2.0, 0.0, compute_sheet=False
-    )
-    y_os_true = y_os_guess + kh_os_init["center_z0"] * f_os_init[:, 0]
+    if not args.apophis_only:
+        # Regime A: 2026 OS (1 d, 12 obs, 0.15")
+        os_sol = Solution.from_file(DATA / "2026_OS_sbdb.json")
+        os_u1 = np.asarray(calibration["os_principal_lov_u1"], dtype=float)
+        os_s = float(calibration["os_gravity_center_s"])
+        m_os = build_model("gravity_mission", jd_origin=jd(2026, 8, 2))
+        sun_os = state(m_os.ephem.get_particle("Sun", os_sol.epoch - m_os.ephem.jd_ref))
+        mu_os = m_os.ephem.get_particle("Sun", os_sol.epoch - m_os.ephem.jd_ref).m
+        os_target = jd(2036, 8, 3) + 0.5
+        os_win = (os_target - 35.0, os_target + 35.0)
+        off_os = os_sol.factor @ (os_s * os_u1)
+        y_os_guess = os_sol.heliocentric(os_sol.mean + off_os, mu_os, tp_offset_days=float(off_os[os_sol.index["tp"]])) + sun_os
+        f_os_init = align_factor_along_a0(os_sol.cov_cart if hasattr(os_sol, "cov_cart") else np.eye(6) * 1e-10, grad_helio_a(y_os_guess, sun_os, mu_os))
+        kh_os_init = bracket_keyhole_z0(
+            m_os, "gravity_mission", os_sol.epoch, y_os_guess, f_os_init,
+            sun_os, mu_os, os_win, os_target - 2.0, 0.0, compute_sheet=False
+        )
+        y_os_true = y_os_guess + kh_os_init["center_z0"] * f_os_init[:, 0]
 
-    os_ades_raw = build_real_ades_obs(DATA / "2026_OS_ades.json", obscodes, 0.15)
-    os_obs_clean = [
-        {**o, "sig1": math.radians(0.15 / 3600.0), "sig2": math.radians(0.15 / 3600.0)}
-        for o in os_ades_raw
-    ]
+        os_ades_raw = build_real_ades_obs(DATA / "2026_OS_ades.json", obscodes, 0.15)
+        os_obs_clean = [
+            {**o, "sig1": math.radians(0.15 / 3600.0), "sig2": math.radians(0.15 / 3600.0)}
+            for o in os_ades_raw
+        ]
 
-    # Regime B: 2013 GM3 (12 d, 63 obs, 0.20")
-    gm3_sol = Solution.from_file(DATA / "2013_GM3_sbdb.json")
-    z_gm3_true = np.asarray(calibration["gm3_anchor_z"], dtype=float)
-    m_gm3 = build_model("gravity_mission", jd_origin=jd(2026, 4, 14))
-    sun_gm3 = state(m_gm3.ephem.get_particle("Sun", gm3_sol.epoch - m_gm3.ephem.jd_ref))
-    mu_gm3 = m_gm3.ephem.get_particle("Sun", gm3_sol.epoch - m_gm3.ephem.jd_ref).m
-    off_gm3 = gm3_sol.factor @ z_gm3_true
-    y_gm3_true = gm3_sol.heliocentric(gm3_sol.mean + off_gm3, mu_gm3, tp_offset_days=float(off_gm3[gm3_sol.index["tp"]])) + sun_gm3
-    gm3_target = jd(2034, 4, 14) + 0.69
-    gm3_win = (gm3_target - 35.0, gm3_target + 35.0)
-    gm3_ades_raw = build_real_ades_obs(DATA / "2013_GM3_ades.json", obscodes, 0.20)
-    gm3_obs_clean = [
-        {**o, "sig1": math.radians(0.20 / 3600.0), "sig2": math.radians(0.20 / 3600.0)}
-        for o in gm3_ades_raw
-    ]
+        # Regime B: 2013 GM3 (12 d, 63 obs, 0.20")
+        gm3_sol = Solution.from_file(DATA / "2013_GM3_sbdb.json")
+        z_gm3_true = np.asarray(calibration["gm3_anchor_z"], dtype=float)
+        m_gm3 = build_model("gravity_mission", jd_origin=jd(2026, 4, 14))
+        sun_gm3 = state(m_gm3.ephem.get_particle("Sun", gm3_sol.epoch - m_gm3.ephem.jd_ref))
+        mu_gm3 = m_gm3.ephem.get_particle("Sun", gm3_sol.epoch - m_gm3.ephem.jd_ref).m
+        off_gm3 = gm3_sol.factor @ z_gm3_true
+        y_gm3_true = gm3_sol.heliocentric(gm3_sol.mean + off_gm3, mu_gm3, tp_offset_days=float(off_gm3[gm3_sol.index["tp"]])) + sun_gm3
+        gm3_target = jd(2034, 4, 14) + 0.69
+        gm3_win = (gm3_target - 35.0, gm3_target + 35.0)
+        gm3_ades_raw = build_real_ades_obs(DATA / "2013_GM3_ades.json", obscodes, 0.20)
+        gm3_obs_clean = [
+            {**o, "sig1": math.radians(0.20 / 3600.0), "sig2": math.radians(0.20 / 3600.0)}
+            for o in gm3_ades_raw
+        ]
 
     # Regimes C & D: Apophis pre-2029 keyhole orbit (CASE2009 slice0 active_mission center)
     z_ap_true = np.r_[calibration["apophis_slice0_center_z0"], calibration["apophis_slice0_y"]]
@@ -1203,42 +2227,51 @@ def main():
     )
 
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        reg_a = run_regime(
-            pool,
-            regime_id="A_1d_2026_OS",
-            title="1 d optical arc (12 obs, 0.15\" noise, 2026 OS cadence -> 2026->2036 keyhole)",
-            truth_profile="gravity_mission",
-            epoch_jd=os_sol.epoch,
-            y_true=y_os_true,
-            obs_specs_clean=os_obs_clean,
-            noise_seed=20261201,
-            window=os_win,
-            jd_origin=jd(2026, 8, 2),
-            t_aim=os_target - 2.0,
-            profiles_needed=("newtonian", "solar", "gravity_mission"),
-            transitions=[("newtonian", "solar"), ("solar", "gravity_mission")],
-            n_draws=args.n,
-            draw_seed=30261201,
-            workers=args.workers,
-        )
-        reg_b = run_regime(
-            pool,
-            regime_id="B_12d_2013_GM3",
-            title="12 d optical arc (63 obs, 0.20\" noise, 2013 GM3 cadence -> 2013->2026->2034 keyhole)",
-            truth_profile="gravity_mission",
-            epoch_jd=gm3_sol.epoch,
-            y_true=y_gm3_true,
-            obs_specs_clean=gm3_obs_clean,
-            noise_seed=20261202,
-            window=gm3_win,
-            jd_origin=jd(2026, 4, 14),
-            t_aim=gm3_target - 0.5,
-            profiles_needed=("newtonian", "solar", "gravity_mission"),
-            transitions=[("newtonian", "solar"), ("solar", "gravity_mission")],
-            n_draws=args.n,
-            draw_seed=30261202,
-            workers=args.workers,
-        )
+        reg_a = None
+        reg_b = None
+        if not args.apophis_only:
+            reg_a = run_regime(
+                pool,
+                regime_id="A_1d_2026_OS",
+                title="1 d optical arc (12 obs, 0.15\" noise, 2026 OS cadence -> 2026->2036 keyhole)",
+                truth_profile="gravity_mission",
+                epoch_jd=os_sol.epoch,
+                y_true=y_os_true,
+                obs_specs_clean=os_obs_clean,
+                noise_seed=20261201,
+                window=os_win,
+                jd_origin=jd(2026, 8, 2),
+                t_aim=os_target - 2.0,
+                profiles_needed=("newtonian", "solar", "gravity_mission"),
+                transitions=[("newtonian", "solar"), ("solar", "gravity_mission")],
+                n_draws=args.n,
+                draw_seed=30261201,
+                workers=args.workers,
+                capture_record=capture_records.get("A_1d_2026_OS"),
+                replay_regime=replay_data["regimes"].get("A_1d_2026_OS") if replay_data is not None else None,
+                radar_generation_model=radar_generation_model, radar_model=args.radar_model,
+            )
+            reg_b = run_regime(
+                pool,
+                regime_id="B_12d_2013_GM3",
+                title="12 d optical arc (63 obs, 0.20\" noise, 2013 GM3 cadence -> 2013->2026->2034 keyhole)",
+                truth_profile="gravity_mission",
+                epoch_jd=gm3_sol.epoch,
+                y_true=y_gm3_true,
+                obs_specs_clean=gm3_obs_clean,
+                noise_seed=20261202,
+                window=gm3_win,
+                jd_origin=jd(2026, 4, 14),
+                t_aim=gm3_target - 0.5,
+                profiles_needed=("newtonian", "solar", "gravity_mission"),
+                transitions=[("newtonian", "solar"), ("solar", "gravity_mission")],
+                n_draws=args.n,
+                draw_seed=30261202,
+                workers=args.workers,
+                capture_record=capture_records.get("B_12d_2013_GM3"),
+                replay_regime=replay_data["regimes"].get("B_12d_2013_GM3") if replay_data is not None else None,
+                radar_generation_model=radar_generation_model, radar_model=args.radar_model,
+            )
         reg_c = run_regime(
             pool,
             regime_id="C_180d_Apophis",
@@ -1260,6 +2293,9 @@ def main():
             n_draws=args.n,
             draw_seed=30261203,
             workers=args.workers,
+            capture_record=capture_records.get("C_180d_Apophis"),
+            replay_regime=replay_data["regimes"].get("C_180d_Apophis") if replay_data is not None else None,
+            radar_generation_model=radar_generation_model, radar_model=args.radar_model,
         )
         reg_d = run_regime(
             pool,
@@ -1282,11 +2318,27 @@ def main():
             n_draws=args.n,
             draw_seed=30261204,
             workers=args.workers,
+            capture_record=capture_records.get("D_1500d_radar_Apophis"),
+            replay_regime=replay_data["regimes"].get("D_1500d_radar_Apophis") if replay_data is not None else None,
+            radar_generation_model=radar_generation_model, radar_model=args.radar_model,
         )
 
     total_elapsed = perf_counter() - t_start
+    result_regimes = {"C_180d_Apophis":reg_c,"D_1500d_radar_Apophis":reg_d}
+    if not args.apophis_only:
+        result_regimes = {"A_1d_2026_OS":reg_a,"B_12d_2013_GM3":reg_b,**result_regimes}
     result = {
         "experiment": "Track W2-D1: Joint Orbit Determination & Propagation Turnover (kappa_OD)",
+        "radar_models": {
+            "generation":radar_generation_model,
+            "prediction":args.radar_model,
+            "replay_source_generation":replay_source_generation_model,
+            "proxy_version":RADAR_PROXY_VERSION,
+            "two_way_version":RADAR_TWO_WAY_VERSION if args.radar_model == "two-way" or radar_generation_model == "two-way" else None,
+            "two_way_solver_sha256":hashlib.sha256(Path(solve_two_way_radar.__code__.co_filename).read_bytes()).hexdigest(),
+            "two_way_tolerance_s":1.0e-10,
+            "two_way_max_iterations":20,
+        },
         "n_draws_per_transition": args.n,
         "workers": args.workers,
         "total_elapsed_seconds": float(total_elapsed),
@@ -1297,14 +2349,47 @@ def main():
             "asteroids_sha256": digest(ASTEROIDS),
         },
         "real_ades_validation": real_ades_check,
-        "regimes": {
-            "A_1d_2026_OS": reg_a,
-            "B_12d_2013_GM3": reg_b,
-            "C_180d_Apophis": reg_c,
-            "D_1500d_radar_Apophis": reg_d,
-        },
+        "regimes": result_regimes,
     }
+    if instrumented:
+        result["replay_control"] = {
+            "schema":REPLAY_SCHEMA,"source_revision":args.source_revision,
+            "source_file_sha256":source_file_sha256,"input_replay_sha256":replay_sha256,
+            "regime_order":regime_order,
+            "replay_input_hashes":{
+                regime_id:{
+                    "truth_state_sha256":capture_records.get(regime_id, {}).get("replay_inputs", {}).get("truth_state_sha256")
+                    if args.capture is not None else replay_data["regimes"][regime_id]["replay_inputs"].get("truth_state_sha256"),
+                    "schedule_sha256":capture_records.get(regime_id, {}).get("replay_inputs", {}).get("schedule_sha256")
+                    if args.capture is not None else replay_data["regimes"][regime_id]["replay_inputs"].get("schedule_sha256"),
+                    "noise_sha256":capture_records.get(regime_id, {}).get("replay_inputs", {}).get("noise_sha256")
+                    if args.capture is not None else replay_data["regimes"][regime_id]["replay_inputs"].get("noise_sha256"),
+                    "transition_hashes":{
+                        key:{"proposal_sha256":item.get("proposal_sha256"),
+                             "z_draws_sha256":item.get("z_draws_sha256"),
+                             "weights_sha256":item.get("weights_sha256")}
+                        for key,item in (capture_records.get(regime_id, {}).get("replay_inputs", {}).get("transitions", {})
+                                         if args.capture is not None else
+                                         replay_data["regimes"][regime_id]["replay_inputs"]["transitions"]).items()
+                    },
+                }
+                for regime_id in regime_order
+            },
+        }
     save_json(args.output, result)
+    if args.capture is not None:
+        sidecar = {
+            "schema":REPLAY_SCHEMA,
+            "array_encoding":"named-fields-little-endian-c-order-v1",
+            "source_revision":args.source_revision,
+            "source_file_sha256":source_file_sha256,
+            "n_draws":args.n,
+            "regime_order":regime_order,
+            "input_replay_sha256":replay_sha256,
+            "regimes":capture_records,
+        }
+        save_json(args.capture, sidecar)
+        print(f"Replay sidecar SHA-256: {hashlib.sha256(args.capture.read_bytes()).hexdigest()}", flush=True)
     print(f"\nSaved {args.output} cleanly in {total_elapsed:.1f} s.", flush=True)
 
 

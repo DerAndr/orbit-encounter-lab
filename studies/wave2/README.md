@@ -2,6 +2,8 @@
 
 Run the commands from the repository root. Start with the [archived results and provenance](../../docs/data/WAVE2-PROVENANCE.md) to identify the published quantities for comparison.
 
+The current D1 runner uses two-way geometric radar. Its [provisional comparison data](../../docs/data/wave2-studies-two-way.json) cover 14 synthetic fits and ten transitions. The [5 December archive](../../docs/data/wave2-studies.json) retains the previous D1 model. D2 through D5 have identical data in both files.
+
 | Study | Reproduction instructions | Short check |
 | --- | --- | --- |
 | W2-D1 - Joint orbit determination and propagation | [D1 and D2 on Linux or WSL2](od/README.md) | Fit the frozen 2026 OS and 2013 GM3 optical arcs |

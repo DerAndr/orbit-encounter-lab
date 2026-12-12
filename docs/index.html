@@ -440,32 +440,32 @@
           <article class="plot">
             <h3 data-text="stepTitle"></h3><p data-text="stepText"></p>
             <div id="step-chart"></div>
-            <p class="caption" data-text="stepCaption"></p>
+            <p class="caption" data-text="stepCaption">Both adaptive runs use the same initial state and force model. Position and velocity tolerances were 10⁻⁵ m and 10⁻⁶ mm/s in the loose run, and 2 × 10⁻⁷ m and 5 × 10⁻⁸ mm/s in the tight run. For the March 2036 minimum geocentric distance, loose minus tight was −28.144 m. Tight minus the fixed 45-minute run was −1.618 m. Both adaptive error budgets were met on every accepted step.</p>
             <p class="caption"><a href="data/everhart27_postflyby.json" data-text="sourcePost"></a></p>
           </article>
           <article class="plot">
-            <h3 data-text="clockTitle"></h3><p data-text="clockText"></p>
+            <h3 data-text="clockTitle"></h3><p data-text="clockText">Bars show the signed March 2036 Apophis minimum-distance difference, J2000 origin minus 2029-encounter origin. With one FP64 number, the origin is computational and changes the rounded epochs. With two-part FP64 time, changing the reporting origin preserves the internal epochs at every step and the accepted-step sequence.</p>
             <div class="equation clock-equation">
               <math display="block"><mrow><mi>t</mi><mo>=</mo><msub><mi>T</mi><mi mathvariant="normal">ref</mi></msub><mo>+</mo><mi>δ</mi><mi>t</mi></mrow></math>
             </div>
             <div id="clock-chart"></div>
-            <p class="caption" data-text="clockCaption"></p>
+            <p class="caption" data-text="clockCaption">The two-part 45-minute runs share the solution initial epoch (JD 2459215.5 TDB). At every step, they use the same internal epoch and accept identical sequences of 86,443 steps. Their March 2036 minima agree to recorded precision at 0.000 m and 0.000 s. The one-FP64-number comparison changes the computational origin. In a separate reference comparison, the fixed 45-minute minimum differs from the JPL reference SPK by +373.2 m.</p>
             <p class="caption"><a href="data/everhart27_clock_benchmark.json" data-text="sourceClock"></a></p>
             <p class="caption"><a href="#apophis-clock" data-apophis-text="explore">Inspect the Apophis time-origin experiment</a></p>
           </article>
         </div>
         <article class="formula-row locator">
-          <div><h3 data-text="rootTitle"></h3><p data-text="rootText"></p></div>
+          <div><h3 data-text="rootTitle"></h3><p data-text="rootText">For geocentric position r and relative velocity v, a simple distance minimum has a negative-to-positive sign crossing in g(t) = r · v. Uniform-grid scanning evaluates g at a finite set of sub-step nodes and can miss closely spaced extrema. Bernstein root isolation splits the step polynomial at DE441 Chebyshev segment boundaries and bounds the root count on each subinterval via Bernstein coefficient sign variations.</p></div>
           <div><div class="equation">
             <math display="block"><mrow>
               <mi>g</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi mathvariant="bold">r</mi><mo>·</mo><mi mathvariant="bold">v</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msup><mrow><mo>‖</mo><mi mathvariant="bold">r</mi><mo>‖</mo></mrow><mn>2</mn></msup>
             </mrow></math>
-          </div><p data-text="rootTest"></p></div>
+          </div><p data-text="rootTest">In this synthetic step, two minima at u = 0.5201 and u = 0.5202 are separated by a local maximum. Uniform grid scanning detected one minimum, while Bernstein isolation resolved all three extrema. The completeness check here covers this synthetic case. Physical encounter accuracy remains bounded by integration and ephemeris errors.</p></div>
         </article>
         <div class="plot locator-results">
           <h3 data-text="locTitle"></h3>
           <div id="locator-table" class="table-wrap"></div>
-          <p class="caption" data-text="locCaption"></p>
+          <p class="caption" data-text="locCaption">Runtimes are single-run workstation timings. In the tested nominal runs, grid scanning and Bernstein isolation matched 5 Eros minima over 332 accepted steps and 17 Apophis minima over 86,443 steps. Both runs had zero unresolved intervals. These observations cover these two archived runs only.</p>
         </div>
       </div>
     </section>
@@ -1454,16 +1454,286 @@
   <span lang="ru" data-lab-log-lang hidden>Пять дополнительных исследований (архив от 5 декабря 2026 года) снимают ограничения расчётов с фиксированными начальными элементами: исследуется, какая доля сдвига резонансной полосы компенсируется при совместном улучшении орбиты по наблюдениям (D1), как нелинейность короткой дуги соотносится с уточнением модели сил (D2), как гравитационный момент Земли в 2029 году перестраивает вращение Апофиса и эффект Ярковского (D3), а также предложены два алгоритма сокращения числа полных интегрирований — отбраковка заведомо безопасных подобластей по оценкам многочленов Бернштейна на CPU (D4) и уплотнение потоков с двухкомпонентным временем на GPU (D5). В задачах D1 и D2 использованы модельные наблюдения опорной траектории, если явно не оговорено обратное; реальные астрометрические наблюдения из Центра малых планет (MPC) для 2026 OS и 2013 GM3 привлекались для независимой валидации блока дифференциальной коррекции. Приведённые оценки вероятности относятся к исследуемым математическим моделям и не характеризуют текущий риск столкновения.</span>
   <span lang="de" data-lab-log-lang hidden>Fünf weitere Studien, am 5. Dezember 2026 archiviert, prüfen die Grenzen der obigen Analyse mit eingefrorenen Bahnen: was bleibt, wenn die Bahn an Beobachtungen neu angepasst wird (D1), wenn der Bogen nur Stunden dauert (D2), wenn der Vorbeiflug 2029 die Rotation von Apophis umformt (D3), und zwei Wege, weniger volle Integrationen zu verbrauchen (D4 auf der CPU, D5 auf der GPU). Die Beobachtungen in D1 und D2 sind synthetisch, sofern nicht anders angegeben; öffentliche MPC-Beobachtungen von 2026 OS und 2013 GM3 prüfen nur den Anpassungscode. Alle Wahrscheinlichkeiten beschreiben eingefrorene Modelle und sagen nichts über das heutige Einschlagsrisiko aus.</span>
 </p>
-<h3>
-  <span lang="en" data-lab-log-lang>D1 · Observational absorption of force-model keyhole shifts under differential correction</span>
-  <span lang="ru" data-lab-log-lang hidden>D1 · Какую часть сдвига от модели сил компенсирует улучшение орбиты по наблюдениям?</span>
-  <span lang="de" data-lab-log-lang hidden>D1 · Wie viel einer Kraftmodell-Verschiebung nimmt eine Bahnneuanpassung auf?</span>
-</h3>
-<p>
-  <span lang="en" data-lab-log-lang>At fixed initial elements, changing the force model translates a keyhole by Δa₀,frozen. When the orbit is refitted to the same astrometric dataset under the perturbed model via batch weighted least-squares differential correction, part of that translation is absorbed into the estimated osculating semi-major axis â₀. Letting δ = a₀,kh − â₀ denote the keyhole offset from the best-fit orbit, κ = 1 − |δ_B − δ_A| / |Δa₀,frozen| quantifies observational absorption (κ = 1: complete absorption; κ = 0: none; κ < 0: refitting amplifies the net offset). The orbit-determination code—incorporating planetary aberration (light-time), topocentric station parallax, and IAU 2006 Earth orientation—reproduces the JPL SBDB semi-major axis to 0.30 σ for 2026 OS (12 public MPC observations, reduced χ² = 1.40) and 0.33 σ for 2013 GM3 (63 observations, reduced χ² = 0.65). The four controlled regimes below use synthetic optical and radar observations around a known truth trajectory with 256 paired virtual asteroids per transition.</span>
-  <span lang="ru" data-lab-log-lang hidden>При фиксированных начальных элементах смена модели сил смещает резонансную полосу на Δa₀. Если же заново выполнить улучшение орбиты методом наименьших квадратов по тем же самым наблюдениям уже в новой динамической модели, часть этого смещения поглощается поправкой к оцениваемой большой полуоси â₀. Обозначим через δ = a₀,kh − â₀ отстояние центра резонансной полосы от уточнённой полуоси; тогда коэффициент поглощения κ = 1 − |δ_B − δ_A| / |Δa₀,frozen| показывает долю скомпенсированного сдвига (κ = 1 — полная компенсация, κ = 0 — отсутствие компенсации, κ < 0 — усиление сдвига после пересчёта орбиты). Реализованный алгоритм дифференциальной коррекции (с учётом аберрационного времени, топоцентрического параллакса обсерваторий и параметров вращения Земли IAU 2006) воспроизводит решения JPL в пределах 0,30 σ для 2026 OS (12 наблюдений MPC, приведённый χ² = 1,40) и 0,33 σ для 2013 GM3 (63 наблюдения, приведённый χ² = 0,65). Четыре наблюдательных режима ниже рассчитаны по модельным наблюдениям опорной орбиты с ансамблем из 256 сопряжённых орбит на каждый переход.</span>
-  <span lang="de" data-lab-log-lang hidden>Bei eingefrorener Anfangsbahn verschiebt eine Kraftänderung das Schlüsselloch um Δa₀. Wird die Bahn unter dem neuen Modell an dieselben Beobachtungen neu angepasst, wird ein Teil der Verschiebung aufgenommen. Sei δ der Abstand des Schlüssellochs von der angepassten großen Halbachse; dann misst κ = 1 − |δ_B − δ_A| / |Δa₀,frozen| den aufgenommenen Teil (κ = 1: alles, κ = 0: nichts, κ < 0: die Neuanpassung verschlechtert). Der Anpassungscode (Differentialkorrektur mit Lichtlaufzeit, Stationsparallaxe und Erdorientierung) reproduziert die JPL-Lösung auf 0,30 σ für 2026 OS (12 öffentliche Beobachtungen, χ²/Freiheitsgrad 1,40) und auf 0,33 σ für 2013 GM3 (63 Beobachtungen, χ²/Freiheitsgrad 0,65). Die vier Regime unten verwenden synthetische Beobachtungen einer bekannten Bahn mit je 256 gepaarten Klonen pro Übergang.</span>
+<div class="r7-update" id="two-way-radar-update" aria-labelledby="two-way-radar-title">
+<p class="eyebrow">
+  <span lang="en" data-lab-log-lang>12 December 2026 · provisional results · numerical review required</span>
+  <span lang="ru" data-lab-log-lang hidden>12 декабря 2026 г. · предварительные результаты · численная проверка продолжается</span>
+  <span lang="de" data-lab-log-lang hidden>12. Dezember 2026 · vorläufige Ergebnisse · numerische Prüfung erforderlich</span>
 </p>
+<h3 id="two-way-radar-title"><span lang="en" data-lab-log-lang>D1 · Orbit refitting and keyhole shifts</span>
+<span lang="ru" data-lab-log-lang hidden>D1 · Уточнение орбиты и сдвиги резонансных полос</span>
+<span lang="de" data-lab-log-lang hidden>D1 · Bahnanpassung und Verschiebungen der Resonanzstreifen</span></h3>
+<p>
+  <span lang="en" data-lab-log-lang>We repeated ten synthetic force-model comparisons. The two-way radar model applies to the 1,500-day Apophis arc, which includes 180 optical observations and two synthetic radar epochs. Each synthetic radar epoch tags reception. The solver finds the earlier reflection and transmission times for the same station. Range is half the total path length. Range rate is its derivative with respect to reception time. The calculation uses geometric light-travel times and an approximate Earth-rotation model. Real Goldstone observations have a separate analysis.</span>
+  <span lang="ru" data-lab-log-lang hidden>Мы повторили десять сравнений моделей сил на синтетических данных. Для дуги Апофиса длиной 1 500 суток использовали 180 оптических наблюдений и два радиолокационных наблюдения с учётом времени прохождения сигнала в обе стороны. Каждая радиолокационная эпоха задаёт момент приёма. По нему рассчитываются момент отражения сигнала от астероида и момент отправки с той же станции. Дальность равна половине полного пути сигнала. Скорость изменения дальности — её производная по времени приёма. В расчёте используются геометрическое время распространения сигнала и приближённая модель вращения Земли. Реальные наблюдения станции Голдстоун рассматриваются отдельно.</span>
+  <span lang="de" data-lab-log-lang hidden>Wir haben zehn synthetische Kraftmodellvergleiche wiederholt. Das Zweiweg-Radarmodell gilt für den 1.500-Tage-Bogen von Apophis mit 180 optischen Beobachtungen und zwei synthetischen Radarepochen. Jede Radarepoche bezeichnet den Empfang. Der Solver bestimmt die frühere Reflexions- und Sendezeit an derselben Station. Die Entfernung ist die Hälfte der gesamten Weglänge. Die Entfernungsrate ist ihre Ableitung nach der Empfangszeit. Die Rechnung verwendet geometrische Lichtlaufzeiten und ein Näherungsmodell der Erdrotation. Die realen Goldstone-Beobachtungen werden gesondert analysiert.</span>
+</p>
+<p>
+  <span lang="en" data-lab-log-lang>The coefficient κ = 1 − |δB − δA| / |Δa₀,frozen| measures the fraction of the frozen keyhole shift absorbed by refitting. δA and δB are the keyhole-center semimajor axis minus the fitted semimajor axis before and after refitting. A negative κ means the absolute refitted offset residual exceeds the absolute frozen shift. The four arcs differ in object, observing geometry, and data. Their comparison combines these differences with arc length.</span>
+  <span lang="ru" data-lab-log-lang hidden>Коэффициент κ = 1 − |δB − δA| / |Δa₀,frozen| показывает, какую долю сдвига резонансной полосы компенсирует повторное определение орбиты. В каждой модели из значения большой полуоси в центре полосы вычитают её оценку по наблюдениям. Полученные разности до и после смены модели обозначены δA и δB. При κ < 0 модуль остаточного сдвига превышает модуль сдвига при фиксированной орбите. Четыре дуги различаются объектами, геометрией и составом наблюдений. Выделить влияние одной лишь длины дуги по ним нельзя.</span>
+  <span lang="de" data-lab-log-lang hidden>Der Koeffizient κ = 1 − |δB − δA| / |Δa₀,frozen| gibt den Anteil der eingefrorenen Streifenverschiebung an, der durch die Bahnanpassung aufgenommen wird. δA und δB sind jeweils die große Halbachse des Streifenzentrums minus die angepasste große Halbachse vor und nach der Anpassung. Bei negativem κ ist der Betrag des angepassten Offsetrests größer als der Betrag der eingefrorenen Verschiebung. Die vier Bögen unterscheiden sich in Objekt, Beobachtungsgeometrie und Daten. Ihr Vergleich verbindet diese Unterschiede mit der Bogenlänge.</span>
+</p>
+<h3>
+  <span lang="en" data-lab-log-lang>Provisional results</span>
+  <span lang="ru" data-lab-log-lang hidden>Предварительные результаты</span>
+  <span lang="de" data-lab-log-lang hidden>Vorläufige Ergebnisse</span>
+</h3>
+<div class="table-wrap">
+<table>
+<caption class="caption"><span lang="en" data-lab-log-lang>Synthetic orbit-refit comparisons · 10 force transitions · 256 weighted draws per transition</span>
+<span lang="ru" data-lab-log-lang hidden>Синтетические наблюдения · 10 переходов между моделями сил · по 256 взвешенных реализаций</span>
+<span lang="de" data-lab-log-lang hidden>Synthetische Bahnanpassungsvergleiche · 10 Kraftübergänge · 256 gewichtete Ziehungen je Übergang</span></caption>
+<thead><tr>
+<th scope="col"><span lang="en" data-lab-log-lang>Arc</span>
+<span lang="ru" data-lab-log-lang hidden>Дуга</span>
+<span lang="de" data-lab-log-lang hidden>Bogen</span></th>
+<th scope="col"><span lang="en" data-lab-log-lang>Observations</span>
+<span lang="ru" data-lab-log-lang hidden>Наблюдения</span>
+<span lang="de" data-lab-log-lang hidden>Beobachtungen</span></th>
+<th scope="col"><span lang="en" data-lab-log-lang>Force transition</span>
+<span lang="ru" data-lab-log-lang hidden>Смена модели сил</span>
+<span lang="de" data-lab-log-lang hidden>Kraftübergang</span></th>
+<th scope="col"><span lang="en" data-lab-log-lang>Frozen keyhole shift (m)</span>
+<span lang="ru" data-lab-log-lang hidden>Сдвиг полосы при фиксированной орбите (м)</span>
+<span lang="de" data-lab-log-lang hidden>Eingefrorene Streifenverschiebung (m)</span></th>
+<th scope="col"><span lang="en" data-lab-log-lang>Fitted orbit-center shift (m)</span>
+<span lang="ru" data-lab-log-lang hidden>Изменение оценки большой полуоси (м)</span>
+<span lang="de" data-lab-log-lang hidden>Verschiebung des angepassten Bahnzentrums (m)</span></th>
+<th scope="col"><span lang="en" data-lab-log-lang>Residual shift (m)</span>
+<span lang="ru" data-lab-log-lang hidden>Остаточный сдвиг после уточнения орбиты (м)</span>
+<span lang="de" data-lab-log-lang hidden>Restverschiebung nach der Bahnanpassung (m)</span></th>
+<th scope="col">κ</th>
+<th scope="col"><span lang="en" data-lab-log-lang>Weighted turnover F, frozen orbit</span>
+<span lang="ru" data-lab-log-lang hidden>F при фиксированной орбите</span>
+<span lang="de" data-lab-log-lang hidden>Gewichteter Austausch F, eingefrorene Bahn</span></th>
+<th scope="col"><span lang="en" data-lab-log-lang>Weighted turnover F, refitted orbit</span>
+<span lang="ru" data-lab-log-lang hidden>F после уточнения орбиты</span>
+<span lang="de" data-lab-log-lang hidden>Gewichteter Austausch F, angepasste Bahn</span></th>
+</tr></thead>
+<tbody>
+<tr><td><span lang="en" data-lab-log-lang>2026 OS · 1 d</span>
+<span lang="ru" data-lab-log-lang hidden>2026 OS · 1 сут</span>
+<span lang="de" data-lab-log-lang hidden>2026 OS · 1 Tag</span></td><td><span lang="en" data-lab-log-lang>12 optical</span>
+<span lang="ru" data-lab-log-lang hidden>12 оптических наблюдений</span>
+<span lang="de" data-lab-log-lang hidden>12 optisch</span></td><td><span lang="en" data-lab-log-lang>+ solar 1PN relativity</span>
+<span lang="ru" data-lab-log-lang hidden>+ солнечная поправка 1PN</span>
+<span lang="de" data-lab-log-lang hidden>+ solare 1PN-Relativität</span></td><td><span lang="en" data-lab-log-lang>−11,260.26 m</span>
+<span lang="ru" data-lab-log-lang hidden>−11 260,26 м</span>
+<span lang="de" data-lab-log-lang hidden>−11.260,26 m</span></td><td><span lang="en" data-lab-log-lang>+211.82 m</span>
+<span lang="ru" data-lab-log-lang hidden>+211,82 м</span>
+<span lang="de" data-lab-log-lang hidden>+211,82 m</span></td><td><span lang="en" data-lab-log-lang>−11,462.76 m</span>
+<span lang="ru" data-lab-log-lang hidden>−11 462,76 м</span>
+<span lang="de" data-lab-log-lang hidden>−11.462,76 m</span></td><td><span lang="en" data-lab-log-lang>−0.018</span>
+<span lang="ru" data-lab-log-lang hidden>−0,018</span>
+<span lang="de" data-lab-log-lang hidden>−0,018</span></td><td><span lang="en" data-lab-log-lang>4.03 × 10⁻⁷</span>
+<span lang="ru" data-lab-log-lang hidden>4,03 × 10⁻⁷</span>
+<span lang="de" data-lab-log-lang hidden>4,03 × 10⁻⁷</span></td><td><span lang="en" data-lab-log-lang>4.03 × 10⁻⁷</span>
+<span lang="ru" data-lab-log-lang hidden>4,03 × 10⁻⁷</span>
+<span lang="de" data-lab-log-lang hidden>4,03 × 10⁻⁷</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>2026 OS · 1 d</span>
+<span lang="ru" data-lab-log-lang hidden>2026 OS · 1 сут</span>
+<span lang="de" data-lab-log-lang hidden>2026 OS · 1 Tag</span></td><td><span lang="en" data-lab-log-lang>12 optical</span>
+<span lang="ru" data-lab-log-lang hidden>12 оптических наблюдений</span>
+<span lang="de" data-lab-log-lang hidden>12 optisch</span></td><td><span lang="en" data-lab-log-lang>solar 1PN → full gravity</span>
+<span lang="ru" data-lab-log-lang hidden>упрощённая → полная гравитационная модель</span>
+<span lang="de" data-lab-log-lang hidden>solar → volle Gravitation</span></td><td><span lang="en" data-lab-log-lang>−107.08 m</span>
+<span lang="ru" data-lab-log-lang hidden>−107,08 м</span>
+<span lang="de" data-lab-log-lang hidden>−107,08 m</span></td><td><span lang="en" data-lab-log-lang>−5.79 m</span>
+<span lang="ru" data-lab-log-lang hidden>−5,79 м</span>
+<span lang="de" data-lab-log-lang hidden>−5,79 m</span></td><td><span lang="en" data-lab-log-lang>−101.61 m</span>
+<span lang="ru" data-lab-log-lang hidden>−101,61 м</span>
+<span lang="de" data-lab-log-lang hidden>−101,61 m</span></td><td><span lang="en" data-lab-log-lang>+0.051</span>
+<span lang="ru" data-lab-log-lang hidden>+0,051</span>
+<span lang="de" data-lab-log-lang hidden>+0,051</span></td><td>0</td><td>0</td></tr>
+<tr><td><span lang="en" data-lab-log-lang>2013 GM3 · 12 d</span>
+<span lang="ru" data-lab-log-lang hidden>2013 GM3 · 12 сут</span>
+<span lang="de" data-lab-log-lang hidden>2013 GM3 · 12 Tage</span></td><td><span lang="en" data-lab-log-lang>63 optical</span>
+<span lang="ru" data-lab-log-lang hidden>63 оптических наблюдений</span>
+<span lang="de" data-lab-log-lang hidden>63 optisch</span></td><td><span lang="en" data-lab-log-lang>+ solar 1PN relativity</span>
+<span lang="ru" data-lab-log-lang hidden>+ солнечная поправка 1PN</span>
+<span lang="de" data-lab-log-lang hidden>+ solare 1PN-Relativität</span></td><td><span lang="en" data-lab-log-lang>−15,018.75 m</span>
+<span lang="ru" data-lab-log-lang hidden>−15 018,75 м</span>
+<span lang="de" data-lab-log-lang hidden>−15.018,75 m</span></td><td><span lang="en" data-lab-log-lang>−21.49 m</span>
+<span lang="ru" data-lab-log-lang hidden>−21,49 м</span>
+<span lang="de" data-lab-log-lang hidden>−21,49 m</span></td><td><span lang="en" data-lab-log-lang>−14,629.01 m</span>
+<span lang="ru" data-lab-log-lang hidden>−14 629,01 м</span>
+<span lang="de" data-lab-log-lang hidden>−14.629,01 m</span></td><td><span lang="en" data-lab-log-lang>+0.026</span>
+<span lang="ru" data-lab-log-lang hidden>+0,026</span>
+<span lang="de" data-lab-log-lang hidden>+0,026</span></td><td><span lang="en" data-lab-log-lang>2.25 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>2,25 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>2,25 × 10⁻⁶</span></td><td><span lang="en" data-lab-log-lang>2.59 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>2,59 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>2,59 × 10⁻⁶</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>2013 GM3 · 12 d</span>
+<span lang="ru" data-lab-log-lang hidden>2013 GM3 · 12 сут</span>
+<span lang="de" data-lab-log-lang hidden>2013 GM3 · 12 Tage</span></td><td><span lang="en" data-lab-log-lang>63 optical</span>
+<span lang="ru" data-lab-log-lang hidden>63 оптических наблюдений</span>
+<span lang="de" data-lab-log-lang hidden>63 optisch</span></td><td><span lang="en" data-lab-log-lang>solar 1PN → full gravity</span>
+<span lang="ru" data-lab-log-lang hidden>упрощённая → полная гравитационная модель</span>
+<span lang="de" data-lab-log-lang hidden>solar → volle Gravitation</span></td><td><span lang="en" data-lab-log-lang>−83.87 m</span>
+<span lang="ru" data-lab-log-lang hidden>−83,87 м</span>
+<span lang="de" data-lab-log-lang hidden>−83,87 m</span></td><td><span lang="en" data-lab-log-lang>−2.17 m</span>
+<span lang="ru" data-lab-log-lang hidden>−2,17 м</span>
+<span lang="de" data-lab-log-lang hidden>−2,17 m</span></td><td><span lang="en" data-lab-log-lang>−82.37 m</span>
+<span lang="ru" data-lab-log-lang hidden>−82,37 м</span>
+<span lang="de" data-lab-log-lang hidden>−82,37 m</span></td><td><span lang="en" data-lab-log-lang>+0.018</span>
+<span lang="ru" data-lab-log-lang hidden>+0,018</span>
+<span lang="de" data-lab-log-lang hidden>+0,018</span></td><td><span lang="en" data-lab-log-lang>3.46 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>3,46 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>3,46 × 10⁻⁶</span></td><td><span lang="en" data-lab-log-lang>3.46 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>3,46 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>3,46 × 10⁻⁶</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>Apophis · 180 d</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 180 сут</span>
+<span lang="de" data-lab-log-lang hidden>Apophis · 180 Tage</span></td><td><span lang="en" data-lab-log-lang>90 optical</span>
+<span lang="ru" data-lab-log-lang hidden>90 оптических наблюдений</span>
+<span lang="de" data-lab-log-lang hidden>90 optisch</span></td><td><span lang="en" data-lab-log-lang>+ solar 1PN relativity</span>
+<span lang="ru" data-lab-log-lang hidden>+ солнечная поправка 1PN</span>
+<span lang="de" data-lab-log-lang hidden>+ solare 1PN-Relativität</span></td><td><span lang="en" data-lab-log-lang>−3,333.03 m</span>
+<span lang="ru" data-lab-log-lang hidden>−3 333,03 м</span>
+<span lang="de" data-lab-log-lang hidden>−3.333,03 m</span></td><td><span lang="en" data-lab-log-lang>−1,295.07 m</span>
+<span lang="ru" data-lab-log-lang hidden>−1 295,07 м</span>
+<span lang="de" data-lab-log-lang hidden>−1.295,07 m</span></td><td><span lang="en" data-lab-log-lang>−2,131.68 m</span>
+<span lang="ru" data-lab-log-lang hidden>−2 131,68 м</span>
+<span lang="de" data-lab-log-lang hidden>−2.131,68 m</span></td><td><span lang="en" data-lab-log-lang>+0.360</span>
+<span lang="ru" data-lab-log-lang hidden>+0,360</span>
+<span lang="de" data-lab-log-lang hidden>+0,360</span></td><td><span lang="en" data-lab-log-lang>2.36 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>2,36 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>2,36 × 10⁻⁶</span></td><td><span lang="en" data-lab-log-lang>4.94 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>4,94 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>4,94 × 10⁻⁶</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>Apophis · 180 d</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 180 сут</span>
+<span lang="de" data-lab-log-lang hidden>Apophis · 180 Tage</span></td><td><span lang="en" data-lab-log-lang>90 optical</span>
+<span lang="ru" data-lab-log-lang hidden>90 оптических наблюдений</span>
+<span lang="de" data-lab-log-lang hidden>90 optisch</span></td><td><span lang="en" data-lab-log-lang>solar 1PN → full gravity</span>
+<span lang="ru" data-lab-log-lang hidden>упрощённая → полная гравитационная модель</span>
+<span lang="de" data-lab-log-lang hidden>solar → volle Gravitation</span></td><td><span lang="en" data-lab-log-lang>+3.16 m</span>
+<span lang="ru" data-lab-log-lang hidden>+3,16 м</span>
+<span lang="de" data-lab-log-lang hidden>+3,16 m</span></td><td><span lang="en" data-lab-log-lang>+41.39 m</span>
+<span lang="ru" data-lab-log-lang hidden>+41,39 м</span>
+<span lang="de" data-lab-log-lang hidden>+41,39 m</span></td><td><span lang="en" data-lab-log-lang>−37.72 m</span>
+<span lang="ru" data-lab-log-lang hidden>−37,72 м</span>
+<span lang="de" data-lab-log-lang hidden>−37,72 m</span></td><td><span lang="en" data-lab-log-lang>−10.925</span>
+<span lang="ru" data-lab-log-lang hidden>−10,925</span>
+<span lang="de" data-lab-log-lang hidden>−10,925</span></td><td><span lang="en" data-lab-log-lang>5.06 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>5,06 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>5,06 × 10⁻⁶</span></td><td><span lang="en" data-lab-log-lang>4.28 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>4,28 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>4,28 × 10⁻⁶</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>Apophis · 180 d</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 180 сут</span>
+<span lang="de" data-lab-log-lang hidden>Apophis · 180 Tage</span></td><td><span lang="en" data-lab-log-lang>90 optical</span>
+<span lang="ru" data-lab-log-lang hidden>90 оптических наблюдений</span>
+<span lang="de" data-lab-log-lang hidden>90 optisch</span></td><td><span lang="en" data-lab-log-lang>+ nongravitational A₁ and A₂</span>
+<span lang="ru" data-lab-log-lang hidden>+ негравитационные A₁ и A₂ совместно</span>
+<span lang="de" data-lab-log-lang hidden>+ A₁ und A₂ zusammen</span></td><td><span lang="en" data-lab-log-lang>+1,853.47 m</span>
+<span lang="ru" data-lab-log-lang hidden>+1 853,47 м</span>
+<span lang="de" data-lab-log-lang hidden>+1.853,47 m</span></td><td><span lang="en" data-lab-log-lang>−326.37 m</span>
+<span lang="ru" data-lab-log-lang hidden>−326,37 м</span>
+<span lang="de" data-lab-log-lang hidden>−326,37 m</span></td><td><span lang="en" data-lab-log-lang>+2,171.80 m</span>
+<span lang="ru" data-lab-log-lang hidden>+2 171,80 м</span>
+<span lang="de" data-lab-log-lang hidden>+2.171,80 m</span></td><td><span lang="en" data-lab-log-lang>−0.172</span>
+<span lang="ru" data-lab-log-lang hidden>−0,172</span>
+<span lang="de" data-lab-log-lang hidden>−0,172</span></td><td><span lang="en" data-lab-log-lang>4.49 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>4,49 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>4,49 × 10⁻⁶</span></td><td><span lang="en" data-lab-log-lang>5.70 × 10⁻⁶</span>
+<span lang="ru" data-lab-log-lang hidden>5,70 × 10⁻⁶</span>
+<span lang="de" data-lab-log-lang hidden>5,70 × 10⁻⁶</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>Apophis · 1,500 d</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 1 500 сут</span>
+<span lang="de" data-lab-log-lang hidden>Apophis · 1.500 Tage</span></td><td><span lang="en" data-lab-log-lang>180 optical + 2 synthetic radar epochs</span>
+<span lang="ru" data-lab-log-lang hidden>180 оптических наблюдений + 2 синтетические радиолокационные эпохи</span>
+<span lang="de" data-lab-log-lang hidden>180 optisch + 2 synthetische Radar-Epochen</span></td><td><span lang="en" data-lab-log-lang>+ solar 1PN relativity</span>
+<span lang="ru" data-lab-log-lang hidden>+ солнечная поправка 1PN</span>
+<span lang="de" data-lab-log-lang hidden>+ solare 1PN-Relativität</span></td><td><span lang="en" data-lab-log-lang>−3,063.89 m</span>
+<span lang="ru" data-lab-log-lang hidden>−3 063,89 м</span>
+<span lang="de" data-lab-log-lang hidden>−3.063,89 m</span></td><td><span lang="en" data-lab-log-lang>−3,670.11 m</span>
+<span lang="ru" data-lab-log-lang hidden>−3 670,11 м</span>
+<span lang="de" data-lab-log-lang hidden>−3.670,11 m</span></td><td><span lang="en" data-lab-log-lang>+196.03 m</span>
+<span lang="ru" data-lab-log-lang hidden>+196,03 м</span>
+<span lang="de" data-lab-log-lang hidden>+196,03 m</span></td><td><span lang="en" data-lab-log-lang>+0.936</span>
+<span lang="ru" data-lab-log-lang hidden>+0,936</span>
+<span lang="de" data-lab-log-lang hidden>+0,936</span></td><td><span lang="en" data-lab-log-lang>1.07 × 10⁻⁸</span>
+<span lang="ru" data-lab-log-lang hidden>1,07 × 10⁻⁸</span>
+<span lang="de" data-lab-log-lang hidden>1,07 × 10⁻⁸</span></td><td><span lang="en" data-lab-log-lang>5.76 × 10⁻⁷</span>
+<span lang="ru" data-lab-log-lang hidden>5,76 × 10⁻⁷</span>
+<span lang="de" data-lab-log-lang hidden>5,76 × 10⁻⁷</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>Apophis · 1,500 d</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 1 500 сут</span>
+<span lang="de" data-lab-log-lang hidden>Apophis · 1.500 Tage</span></td><td><span lang="en" data-lab-log-lang>180 optical + 2 synthetic radar epochs</span>
+<span lang="ru" data-lab-log-lang hidden>180 оптических наблюдений + 2 синтетические радиолокационные эпохи</span>
+<span lang="de" data-lab-log-lang hidden>180 optisch + 2 synthetische Radar-Epochen</span></td><td><span lang="en" data-lab-log-lang>solar 1PN → full gravity</span>
+<span lang="ru" data-lab-log-lang hidden>упрощённая → полная гравитационная модель</span>
+<span lang="de" data-lab-log-lang hidden>solar → volle Gravitation</span></td><td><span lang="en" data-lab-log-lang>+2.91 m</span>
+<span lang="ru" data-lab-log-lang hidden>+2,91 м</span>
+<span lang="de" data-lab-log-lang hidden>+2,91 m</span></td><td><span lang="en" data-lab-log-lang>−8.11 m</span>
+<span lang="ru" data-lab-log-lang hidden>−8,11 м</span>
+<span lang="de" data-lab-log-lang hidden>−8,11 m</span></td><td><span lang="en" data-lab-log-lang>+10.21 m</span>
+<span lang="ru" data-lab-log-lang hidden>+10,21 м</span>
+<span lang="de" data-lab-log-lang hidden>+10,21 m</span></td><td><span lang="en" data-lab-log-lang>−2.511</span>
+<span lang="ru" data-lab-log-lang hidden>−2,511</span>
+<span lang="de" data-lab-log-lang hidden>−2,511</span></td><td><span lang="en" data-lab-log-lang>3.80 × 10⁻⁷</span>
+<span lang="ru" data-lab-log-lang hidden>3,80 × 10⁻⁷</span>
+<span lang="de" data-lab-log-lang hidden>3,80 × 10⁻⁷</span></td><td><span lang="en" data-lab-log-lang>1.18 × 10⁻⁷</span>
+<span lang="ru" data-lab-log-lang hidden>1,18 × 10⁻⁷</span>
+<span lang="de" data-lab-log-lang hidden>1,18 × 10⁻⁷</span></td></tr>
+<tr><td><span lang="en" data-lab-log-lang>Apophis · 1,500 d</span>
+<span lang="ru" data-lab-log-lang hidden>Апофис · 1 500 сут</span>
+<span lang="de" data-lab-log-lang hidden>Apophis · 1.500 Tage</span></td><td><span lang="en" data-lab-log-lang>180 optical + 2 synthetic radar epochs</span>
+<span lang="ru" data-lab-log-lang hidden>180 оптических наблюдений + 2 синтетические радиолокационные эпохи</span>
+<span lang="de" data-lab-log-lang hidden>180 optisch + 2 synthetische Radar-Epochen</span></td><td><span lang="en" data-lab-log-lang>+ nongravitational A₁ and A₂</span>
+<span lang="ru" data-lab-log-lang hidden>+ негравитационные A₁ и A₂ совместно</span>
+<span lang="de" data-lab-log-lang hidden>+ A₁ und A₂ zusammen</span></td><td><span lang="en" data-lab-log-lang>+1,703.82 m</span>
+<span lang="ru" data-lab-log-lang hidden>+1 703,82 м</span>
+<span lang="de" data-lab-log-lang hidden>+1.703,82 m</span></td><td><span lang="en" data-lab-log-lang>−751.35 m</span>
+<span lang="ru" data-lab-log-lang hidden>−751,35 м</span>
+<span lang="de" data-lab-log-lang hidden>−751,35 m</span></td><td><span lang="en" data-lab-log-lang>+2,389.20 m</span>
+<span lang="ru" data-lab-log-lang hidden>+2 389,20 м</span>
+<span lang="de" data-lab-log-lang hidden>+2.389,20 m</span></td><td><span lang="en" data-lab-log-lang>−0.402</span>
+<span lang="ru" data-lab-log-lang hidden>−0,402</span>
+<span lang="de" data-lab-log-lang hidden>−0,402</span></td><td><span lang="en" data-lab-log-lang>3.11 × 10⁻⁵</span>
+<span lang="ru" data-lab-log-lang hidden>3,11 × 10⁻⁵</span>
+<span lang="de" data-lab-log-lang hidden>3,11 × 10⁻⁵</span></td><td><span lang="en" data-lab-log-lang>1.98 × 10⁻⁴</span>
+<span lang="ru" data-lab-log-lang hidden>1,98 × 10⁻⁴</span>
+<span lang="de" data-lab-log-lang hidden>1,98 × 10⁻⁴</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">
+  <span lang="en" data-lab-log-lang>Weighted turnover F is the weighted mass of gains plus losses of impact classifications. Net probability change is a separate quantity. These estimates have Monte Carlo uncertainty. A displayed zero means no classification changes were observed among the 256 draws. The paired columns report turnover for the frozen orbit and the refitted orbit.</span>
+  <span lang="ru" data-lab-log-lang hidden>Величина F равна сумме весов двух групп орбит. В одной группе после смены модели появляется столкновение, в другой оно исчезает. Изменение самой вероятности учитывается отдельно. Оценки зависят от случайной выборки метода Монте-Карло. Ноль означает, что ни в одной из 256 реализаций классификация не изменилась. В двух последних столбцах приведены значения F при фиксированной орбите и после её уточнения.</span>
+  <span lang="de" data-lab-log-lang hidden>Der gewichtete Austausch F ist die gewichtete Masse der Gewinne plus Verluste bei den Einschlagsklassifikationen. Die Nettoänderung der Wahrscheinlichkeit ist eine eigene Größe. Die Schätzungen unterliegen Monte-Carlo-Unsicherheit. Eine angezeigte Null bedeutet, dass unter 256 Ziehungen keine Klassifikationsänderung beobachtet wurde. Die Spaltenpaare zeigen den Austausch für die eingefrorene und die angepasste Bahn.</span>
+</p>
+<p>
+  <span lang="en" data-lab-log-lang>On the 1,500-day arc, κ is +0.936 for Newtonian to solar 1PN, −2.511 for solar 1PN to full gravity, and −0.402 after adding the prescribed radial A₁ and transverse A₂ accelerations. Each transition changes a set of forces. The comparisons cannot attribute κ to Earth’s J₂ or A₂ alone.</span>
+  <span lang="ru" data-lab-log-lang hidden>На дуге 1 500 сут κ = +0,936 при переходе от ньютоновской модели к солнечной 1PN, −2,511 при переходе от 1PN к полной гравитации и −0,402 после добавления предписанных радиального A1 и поперечного A2 ускорений. Каждый переход меняет набор сил. Эти сравнения не позволяют отнести κ только к J2 Земли или только к A2.</span>
+  <span lang="de" data-lab-log-lang hidden>Für den 1.500-Tage-Bogen beträgt κ +0,936 beim Übergang von Newton zu solarer 1PN, −2,511 beim Übergang von solarer 1PN zur vollen Gravitation und −0,402 nach Hinzufügen der vorgegebenen radialen A₁- und transversalen A₂-Beschleunigungen. Jeder Übergang ändert mehrere Kräfte. Die Vergleiche ordnen κ weder allein dem Erd-J₂ noch allein A₂ zu.</span>
+</p>
+<p>
+  <span lang="en" data-lab-log-lang>In the synthetic 1-day 2026 OS arc, the full-gravity fit reached its eight-iteration Cartesian limit. The Newtonian and solar 1PN corrections use that full-gravity solution and its covariance factor. They share the numerical limitation of that solution. A 24-iteration allowance stopped at iteration nine. The fitted semimajor axis increased by 209 m. That exceeds the magnitude of the 107 m frozen solar-1PN-to-full-gravity displacement. This sensitivity check did not recalculate the keyhole or turnover. The short-arc κ values depend on optimizer stopping. This synthetic arc is distinct from the real 12-observation 2026 OS ADES validation.</span>
+  <span lang="ru" data-lab-log-lang hidden>При определении орбиты 2026 OS по синтетическим данным за одни сутки в полной гравитационной модели достигнут предел в восемь итераций в декартовых координатах. Поправки для ньютоновской модели и модели с солнечной поправкой 1PN используют это же решение и матричный множитель его ковариации. Поэтому ограничение затрагивает все три решения. Когда предел увеличили до 24 итераций, алгоритм остановился на девятой. Оценка большой полуоси выросла на 209 м. Это больше модуля сдвига полосы при фиксированной орбите (107 м) при переходе от солнечной поправки 1PN к полной гравитационной модели. В этой проверке положение полосы и величину F заново не рассчитывали. Значения κ для короткой дуги зависят от критерия остановки. Отдельная проверка использует 12 реальных наблюдений 2026 OS в формате ADES.</span>
+  <span lang="de" data-lab-log-lang hidden>Im synthetischen 1-Tages-Bogen von 2026 OS erreichte der Fit mit voller Gravitation sein kartesisches Limit von acht Iterationen. Die newtonschen und solaren 1PN-Korrekturen verwenden diese Lösung und ihren Kovarianzfaktor. Sie übernehmen deren numerische Einschränkung. Bei einem Limit von 24 Iterationen endete der Fit mit einem Schrittstopp in Iteration neun. Die angepasste große Halbachse nahm um 209 m zu. Das übersteigt den Betrag der eingefrorenen Verschiebung von 107 m beim Übergang von solarer 1PN zur vollen Gravitation. Bei dieser Sensitivitätsprüfung wurden weder Resonanzstreifen noch Austausch neu berechnet. Die κ-Werte des kurzen Bogens hängen vom Abbruch des Optimierers ab. Dieser synthetische Bogen ist von der Validierung mit 12 realen ADES-Beobachtungen von 2026 OS getrennt.</span>
+</p>
+<p>
+  <span lang="en" data-lab-log-lang>Fit status records the optimizer’s stopping rule. Independent stationarity review remains required for all 14 synthetic fits. The D solar-1PN fit reached its iteration cap in the fresh run. The extended pilot retained the same state and covariance. Stationarity remains unresolved. D full-gravity and active fits ended by step tolerance. Their optimizer status does not establish stationarity. Fits within a regime share the truth initial state and observation set.</span>
+  <span lang="ru" data-lab-log-lang hidden>Статус решения указывает причину остановки алгоритма. Для всех 14 орбит по синтетическим данным ещё требуется независимо подтвердить стационарность решения. На дуге D в модели с солнечной поправкой 1PN достигнут предел итераций. В пробном расчёте с увеличенным пределом вектор состояния и ковариация не изменились. Стационарность остаётся под вопросом. В полной гравитационной модели и в модели с дополнительными ускорениями алгоритм остановился из-за малой величины шага. Этого недостаточно для подтверждения стационарности. В пределах одной дуги все модели используют одно исходное истинное состояние и одни и те же наблюдения.</span>
+  <span lang="de" data-lab-log-lang hidden>Der Fitstatus gibt die Abbruchbedingung des Optimierers wieder. Für alle 14 synthetischen Fits ist eine unabhängige Stationaritätsprüfung erforderlich. Der D-Fit mit solarer 1PN-Relativität erreichte im aktuellen Lauf das Iterationslimit. Im erweiterten Pilotlauf blieben Zustand und Kovarianz unverändert. Die Stationarität ist ungeklärt. Die D-Fits mit voller Gravitation und aktivem Modell endeten wegen der Schrittweite. Ihr Optimiererstatus belegt keine Stationarität. Die Modellfits innerhalb eines Regimes verwenden denselben wahren Anfangszustand und Beobachtungssatz.</span>
+</p>
+<p>
+  <span lang="en" data-lab-log-lang>These are results from a calibrated synthetic experiment. They do not revise the impact probability of Apophis.</span>
+  <span lang="ru" data-lab-log-lang hidden>Результаты относятся к калиброванному численному эксперименту на синтетических данных. Они не меняют оценку вероятности столкновения Апофиса с Землёй.</span>
+  <span lang="de" data-lab-log-lang hidden>Diese Ergebnisse stammen aus einem kalibrierten synthetischen Experiment. Sie ändern die Einschlagswahrscheinlichkeit von Apophis nicht.</span>
+</p>
+<p class="caption">
+  <span lang="en" data-lab-log-lang>Data: <a href="data/wave2-studies.json">5 December 2026 historical aggregate</a> · <a href="data/wave2-studies-two-way.json">12 December 2026 provisional two-way-radar aggregate</a></span>
+  <span lang="ru" data-lab-log-lang hidden><a href="data/wave2-studies.json">Архив результатов от 5 декабря 2026 г.</a> · <a href="data/wave2-studies-two-way.json">Предварительные результаты с учётом двустороннего прохождения сигнала от 12 декабря 2026 г.</a></span>
+  <span lang="de" data-lab-log-lang hidden>Daten: <a href="data/wave2-studies.json">Historisches Aggregat vom 5. Dezember 2026</a> · <a href="data/wave2-studies-two-way.json">Vorläufiges Zweiweg-Radar-Aggregat vom 12. Dezember 2026</a></span>
+</p>
+</div>
+<details class="historical-d1-table">
+<summary><span lang="en" data-lab-log-lang>Historical D1 table · 5 December 2026 archive</span><span lang="ru" data-lab-log-lang hidden>Историческая таблица D1 · архив от 5 декабря 2026 года</span><span lang="de" data-lab-log-lang hidden>Historische D1-Tabelle · Archiv vom 5. Dezember 2026</span></summary>
+<p><span lang="en" data-lab-log-lang>This dated table records the earlier one-way radar model. The current provisional results above use the two-way geometric radar model.</span><span lang="ru" data-lab-log-lang hidden>В этой датированной таблице приведены прежние результаты с односторонней радиолокационной моделью. В текущих предварительных результатах выше используется геометрическая двухсторонняя радиолокационная модель.</span><span lang="de" data-lab-log-lang hidden>Diese datierte Tabelle enthält die früheren Ergebnisse mit einem Einweg-Radarmodell. Die aktuellen vorläufigen Ergebnisse oben verwenden das geometrische Zweiweg-Radarmodell.</span></p>
 <div class="table-wrap">
 <table>
 <caption class="caption"><span lang="en" data-lab-log-lang>Observational absorption κ and probability-mass turnover F = a + b for frozen versus refitted orbits</span>
@@ -1663,26 +1933,7 @@
 </tbody>
 </table>
 </div>
-<p class="caption"><span lang="en" data-lab-log-lang>F = a + b denotes dimensionless probability-mass turnover. Because a meter-scale keyhole (Apophis) is orders of magnitude narrower than short-arc semi-major axis uncertainties, κ and F should be interpreted jointly.</span>
-<span lang="ru" data-lab-log-lang hidden>Вероятностные меры нормированы на полную начальную вероятность. На коротких дугах метровые резонансные полосы на порядки уже среднеквадратической ошибки определения большой полуоси, поэтому величины κ и F следует рассматривать совместно.</span>
-<span lang="de" data-lab-log-lang hidden>Massen pro Einheit der Anfangswahrscheinlichkeit. Ein wenige Meter breiter Streifen (Apophis) ist viel schmaler als die Anpassungsunsicherheit kurzer Bögen; κ und F werden daher gemeinsam gelesen.</span></p>
-<ul class="note-list">
-<li>
-  <span lang="en" data-lab-log-lang>Smooth, continuously acting conservative perturbations are absorbed increasingly well as arc length and radar constraints grow: for solar 1PN relativity, κ rises from −0.018 (1 d) and +0.026 (12 d) to +0.360 (180 d) and +0.936 (1,500 d with two radar epochs), shrinking the frozen keyhole shift from −3.06 km to +195 m.</span>
-  <span lang="ru" data-lab-log-lang hidden>Постоянно действующие консервативные возмущения компенсируются улучшением орбиты тем полнее, чем длиннее дуга наблюдений: для солнечной релятивистской поправки 1PN коэффициент κ растёт от −0,018 на суточной дуге до +0,026 на 12-суточной, +0,360 на полугодовой и +0,936 на дуге 1 500 суток с двумя эпохами радиолокации (где сдвиг сокращается с −3,06 км до +195 м).</span>
-  <span lang="de" data-lab-log-lang hidden>Konservative globale Kräfte werden umso stärker aufgenommen, je länger der Bogen ist: für solare 1PN κ = −0,018 an einem Tag, +0,026 an zwölf Tagen, +0,360 an 180 Tagen und +0,936 an 1.500 Tagen mit zwei Radarepochen, wo sich die eingefrorene Verschiebung von −3,06 km auf +195 m verkleinert.</span>
-</li>
-<li>
-  <span lang="en" data-lab-log-lang>Impulsive perturbations acting after the observation arc cannot be absorbed by orbit fitting: Earth's J₂ during the 2029 flyby yields κ = −2.52 even on the 1,500-day Apophis arc, reducing shared impacting clones (out of 256) from 13 (frozen) to 0 (refitted).</span>
-  <span lang="ru" data-lab-log-lang hidden>Локальное возмущение, включающееся уже после завершения наблюдений, не может быть скомпенсировано улучшением орбиты: сжатие Земли J₂ во время пролёта 2029 года даёт κ = −2,52 даже на длинной оптико-радиолокационной дуге Апофиса (число общих траекторий соударения из 256: 13 без пересчёта и 0 после улучшения орбиты).</span>
-  <span lang="de" data-lab-log-lang hidden>Eine Kraft, die nach dem Bogen wirkt, wird nicht aufgenommen. Das Erd-J₂ beim Vorbeiflug 2029 ergibt κ = −2,52 für den langen Apophis-Bogen; die Neuanpassung lässt von 13 eingefrorenen gemeinsamen Einschlägen aus 256 noch 0 übrig.</span>
-</li>
-<li>
-  <span lang="en" data-lab-log-lang>Omitting a secular nongravitational acceleration during orbit fitting biases â₀ in the opposite direction and amplifies keyhole mismatch: fitting a gravity-only model to an arc governed by A₂ < 0 yields κ = −0.402 and increases probability turnover 6.4-fold (1.98 × 10⁻⁴ refitted versus 3.11 × 10⁻⁵ frozen).</span>
-  <span lang="ru" data-lab-log-lang hidden>Пренебрежение негравитационным вековым возмущением при улучшении орбиты систематически смещает оценку â₀ в противоположную сторону: аппроксимация дуги с реальным дрейфом Ярковского A₂ < 0 чисто гравитационной моделью даёт κ = −0,402 и увеличивает смену состава ансамбля в 6,4 раза (1,98 × 10⁻⁴ против 3,11 × 10⁻⁵).</span>
-  <span lang="de" data-lab-log-lang hidden>Eine säkulare Drift, die die Anpassung ignoriert, verschlechtert die Verschiebung. Die Anpassung eines reinen Gravitationsmodells an einen Bogen mit A₂ < 0 ergibt κ = −0,402 und einen 6,4-mal größeren Umsatz als eingefroren (1,98 × 10⁻⁴ gegenüber 3,11 × 10⁻⁵).</span>
-</li>
-</ul>
+</details>
 <h3>
   <span lang="en" data-lab-log-lang>D2 · Very short arcs: non-Gaussian astrometric posteriors versus dynamical force models</span>
   <span lang="ru" data-lab-log-lang hidden>D2 · Сверхкороткие дуги: негауссовость области неопределённости в сравнении с моделью сил</span>
@@ -3598,9 +3849,9 @@
   <span lang="de" data-lab-log-lang hidden>Fünf Studien der zweiten Welle abgeschlossen (gemeinsame Bahnbestimmung, kurze Bögen, Rotation 2029, Bernstein-Schranken, zweiteilige Zeitdarstellung mit CUDA)</span>
 </h3>
 <p>
-  <span lang="en" data-lab-log-lang>Refitting the orbit absorbs 93.6% of the solar 1PN shift on a 1,500 d optical-plus-radar arc but leaves unmodeled secular A₂ amplified (κ = −0.402). On a 1-day arc of 2026 OS the entire probability shift (−1.81 × 10⁻⁶) comes from posterior non-Gaussianity rather than force differences. Earth's 2029 tidal torque spreads Apophis's post-2029 A₂ enough to scatter the 2036 minimum by 7.19 km while shifting the 2009-referenced 2036 keyhole by only 1.26 mm. A 6D Bernstein polynomial surrogate with Horvitz–Thompson auditing reduces full DE441 propagations 8.36× at nominal 95% coverage, and a warp-compacted two-part-time CUDA screen runs 8.44× faster than the full OpenMP CPU baseline on DE440s.</span>
-  <span lang="ru" data-lab-log-lang hidden>Повторное улучшение орбиты по наблюдениям компенсирует 93,6 % сдвига от солнечной релятивистской поправки 1PN на 1 500-суточной оптико-радиолокационной дуге, но усиливает смещение при пренебрежении вековым параметром Ярковского A₂ (κ = −0,402). На суточной дуге 2026 OS всё приращение вероятности (−1,81 × 10⁻⁶) порождается негауссовой геометрией области неопределённости, а не уточнением модели сил. Гравитационный момент Земли во время пролёта 2029 года меняет послепролётное значение A₂ Апофиса так, что разброс расстояния в марте 2036 года достигает 7,19 км при смещении резонансной полосы 2036 года (отнесённой к эпохе 2009 г.) лишь на 1,26 мм. Шестимерная отбраковка подобластей по оценкам многочленов Бернштейна сокращает число обращений к полной модели DE441 в 8,36 раза с сохранением 95%-ного покрытия, а GPU-алгоритм с двухкомпонентным временем и переупаковкой активных потоков ускоряет расчёт ансамбля в 8,44 раза относительно прямого расчёта на CPU.</span>
-  <span lang="de" data-lab-log-lang hidden>Eine Neuanpassung nimmt 93,6 % der solaren 1PN-Verschiebung über einen 1.500-Tage-Bogen mit Radar auf, verstärkt jedoch die Wirkung von unmodelliertem A₂ (κ = −0,402). Auf einem 1-Tage-Bogen von 2026 OS stammt die gesamte Wahrscheinlichkeitsverschiebung (−1,81 × 10⁻⁶) aus der Nicht-Gaußigkeit der Posterior-Verteilung. Das Gezeitendrehmoment 2029 streut das A₂ von Apophis so, dass der Abstand 2036 um 7,19 km variiert, das auf 2009 bezogene Schlüsselloch 2036 aber nur um 1,26 mm wandert. Ein 6D-Bernstein-Surrogat senkt die vollen DE441-Läufe um das 8,36-Fache bei nomineller 95-%-Überdeckung, und ein Warp-verdichteter GPU-Filter mit zweiteiliger Zeitdarstellung läuft 8,44-mal schneller als der volle CPU-Lauf auf DE440s.</span>
+  <span lang="en" data-lab-log-lang>The 5 December 2026 analysis with the one-way radar proxy found that orbit refitting absorbed 93.6% of the solar 1PN shift on a 1,500 d optical-plus-radar arc. The transition from full gravity to the model with prescribed A₁ and A₂ gave κ = −0.402. This comparison changes a set of forces and does not isolate A₂. In the 1-day 2026 OS case the archived probability shift (−1.81 × 10⁻⁶) came from posterior non-Gaussianity rather than force differences. The archived 2029 torque study spread Apophis’s post-2029 A₂ enough to scatter the 2036 minimum by 7.19 km while shifting the 2009-referenced 2036 keyhole by 1.26 mm. The 6D Bernstein surrogate with Horvitz–Thompson auditing reduced full DE441 propagations 8.36× at nominal 95% coverage, and the warp-compacted two-part-time CUDA screen ran 8.44× faster than the full OpenMP CPU baseline on DE440s.</span>
+  <span lang="ru" data-lab-log-lang hidden>В анализе с упрощённой односторонней радиолокационной моделью, зафиксированном в архиве от 5 декабря 2026 года, улучшение орбиты компенсировало 93,6% сдвига от солнечной 1PN на оптико-радиолокационной дуге длиной 1 500 суток. Переход от модели полной гравитации к модели с предписанными A₁ и A₂ дал κ = −0,402. Это сравнение меняет набор сил и не выделяет вклад A₂. В архивном суточном расчёте 2026 OS сдвиг вероятности (−1,81 × 10⁻⁶) был связан с негауссовостью апостериорного распределения, а не с разницей моделей сил. Архивное исследование гравитационного момента 2029 года дало разброс после 2029 года вокруг A₂ Апофиса, из-за чего минимум 2036 года рассеялся на 7,19 км, а полоса, отсчитанная от 2009 года, сместилась лишь на 1,26 мм. Шестимерная полиномиальная модель Бернштейна с проверкой по методу Хорвица–Томпсона сократил число полных прогонов DE441 в 8,36 раза при номинальном 95%-ном покрытии, а GPU-фильтр с двухкомпонентным временем и уплотнением потоков выполнялся в 8,44 раза быстрее, чем базовый вариант OpenMP CPU на DE440s.</span>
+  <span lang="de" data-lab-log-lang hidden>Die am 5. Dezember 2026 archivierte Auswertung mit einem vereinfachten Einweg-Radarmodell ergab, dass die Bahnanpassung 93,6 % der solaren 1PN-Verschiebung auf einem 1.500-Tage-Bogen mit optischen und Radar-Beobachtungen aufnahm. Der Übergang von voller Gravitation zum Modell mit vorgegebenen A₁ und A₂ ergab κ = −0,402. Dieser Vergleich ändert mehrere Kräfte und isoliert den Beitrag von A₂ nicht. Im archivierten eintägigen Fall von 2026 OS ging die Wahrscheinlichkeitsverschiebung (−1,81 × 10⁻⁶) auf die nicht-gaußsche Form der Posterior-Verteilung und nicht auf Kraftmodellunterschiede zurück. Die archivierte Drehmomentstudie zum Vorbeiflug 2029 verteilte das A₂ von Apophis nach 2029 so, dass sich das Minimum 2036 um 7,19 km streute, während sich das auf 2009 bezogene Schlüsselloch 2036 nur um 1,26 mm verschob. Das 6D-Bernstein-Surrogat mit Horvitz–Thompson-Prüfung verringerte die vollständigen DE441-Propagationen bei nomineller 95-%-Überdeckung um den Faktor 8,36. Der Warp-verdichtete CUDA-Filter mit zweiteiliger Zeitdarstellung war auf DE440s 8,44-mal schneller als die vollständige OpenMP-CPU-Referenz.</span>
 </p>
 <p class="caption lab-log-sources">
 <a href="#wave2">
@@ -4025,7 +4276,7 @@
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.10.0">1.10.0</data>
+          <data value="1.11.0">1.11.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -4055,18 +4306,18 @@
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="12">12</data></td>
-              <td><data value="12">12</data></td>
+              <td><data value="14">14</data></td>
+              <td><data value="14">14</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="12">12</data></td>
-              <td><data value="12">12</data></td>
+              <td><data value="14">14</data></td>
+              <td><data value="14">14</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="12">12</data></td>
-              <td><data value="12">12</data></td>
+              <td><data value="14">14</data></td>
+              <td><data value="14">14</data></td>
             </tr>
           </tbody>
         </table>

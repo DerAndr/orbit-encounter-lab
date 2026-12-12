@@ -421,9 +421,22 @@ def isolate_step(asteroid_at, earth_at, h, *, initially_owns_left=False,
                 events.append(EventCandidate(a, candidate.direction, (a, b)))
                 continue
             minimum = candidate.direction == "minimum"
-            if (ga < 0. < gb if minimum else gb < 0. < ga):
+            model_root = lo + width * candidate.fraction
+            crossing = ga < 0. < gb if minimum else gb < 0. < ga
+            # Endpoint zeros are owned separately. They must not be used as
+            # the opposite side of an interior root's refinement bracket.
+            if not crossing and (ga == 0. or gb == 0.):
+                left = .5 * (a + model_root)
+                right = .5 * (model_root + b)
+                gl, gr = radial(left), radial(right)
+                if minimum:
+                    crossing = gl < 0. < gr
+                else:
+                    crossing = gr < 0. < gl
+                if crossing:
+                    a, b = left, right
+            if crossing:
                 root = brentq(radial, a, b, xtol=_XTOL)
-                model_root = lo + width * candidate.fraction
                 derivative = abs(poly.polyval(candidate.fraction, poly.polyder(g)))
                 slope_tolerance = 4. * (error + 16 * _EPS * np.sum(np.abs(g)))
                 shift_limit = width * slope_tolerance / derivative if derivative else 0.

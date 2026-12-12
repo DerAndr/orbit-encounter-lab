@@ -40,14 +40,30 @@ All probability statements in this log refer to well-defined mathematical models
 
 All five directions outlined for 2026 were implemented, independently verified against `0` NaN/Inf tokens and exact algebraic identities (`tests/test_wave2_archive.py`), and published in aggregate form in [docs/data/wave2-studies.json](docs/data/wave2-studies.json).
 
-### D1 · Joint Orbit Determination and Propagation Turnover ($\kappa_{\mathrm{OD}}$)
+### D1 update of 12 December 2026 · Provisional two-way calculation
+
+The [two-way calculation](docs/data/wave2-studies-two-way.json) repeats all 14 synthetic fits and ten force-model transitions with 256 weighted draws per transition. The 1,500-day Apophis arc uses 180 optical observations and two synthetic radar epochs. At each reception epoch the solver finds the earlier reflection and transmission times. It predicts half the total geometric light path and its derivative with respect to reception time. The [calculation guide](studies/wave2/od/README.md) describes the station approximation and omitted delays.
+
+| Change of force model | Frozen shift (m) | Refit residual (m) | κ | Frozen turnover ± SE | Refit turnover ± SE |
+|---|---:|---:|---:|---:|---:|
+| Newtonian to solar 1PN | -3063.887 | +196.025 | +0.936021 | 1.07e-08 ± 3.4e-09 | 5.76e-07 ± 3.7e-07 |
+| Solar 1PN to full gravity | +2.907 | +10.207 | -2.511373 | 3.8e-07 ± 2.2e-07 | 1.18e-07 ± 2.9e-08 |
+| Full gravity to gravity with A1 and A2 | +1703.823 | +2389.201 | -0.402259 | 3.11e-05 ± 1.8e-05 | 0.000198 ± 9.5e-05 |
+
+For each model, the offset is the keyhole-center semimajor axis minus the fitted semimajor axis. The refit residual is the change in that offset. The coefficient κ is one minus the absolute refit residual divided by the absolute frozen shift. A negative value means that refitting increased the magnitude of the residual relative to the frozen shift. Turnover is the weighted mass of gains plus losses. Each uncertainty is one Monte Carlo standard error conditional on the fitted model and selected proposal. Large relative errors limit comparisons of turnover ratios.
+
+**Fit sensitivity.** The solar 1PN fit for this arc reached the eight-iteration limit. In the two-draw sensitivity run, increasing the limit to 24 left its stored state and covariance unchanged. Stationarity remains unresolved. The full-gravity fit on the one-day synthetic 2026 OS arc also reached the limit. With the larger allowance its fitted semimajor axis increased by 209 m, more than the 107 m magnitude of the frozen solar-to-full-gravity shift. Both other one-day fits depend on that starting solution. The 209 m measures sensitivity of the orbit fit. The change in the keyhole under this perturbation remains unmeasured. The separate real 2026 OS validation fit also reached its limit. These results remain provisional.
+
+The transitions compare sets of forces. They cannot isolate Earth's quadrupole or the transverse acceleration alone. The older archive uses an earlier time conversion and another radar model. Sampling distributions also differ. Neither table provides a revised impact probability for Apophis.
+
+### D1 · Historical 5 December proxy calculation · Joint Orbit Determination and Propagation Turnover ($\kappa_{\mathrm{OD}}$)
 
 - **Code validation on real MPC ADES observations:** Using topocentric `DE441` light-time astrometry, MPC `ObsCodes.txt` station parallax, and IAU 2006 Earth orientation, weighted nonlinear least-squares (WLS) fits reproduce JPL SBDB solutions to **`0.304 σ`** on `2026 OS` (`12` exposures, `χ²/dof = 1.404`, RMS `0.066"`) and **`0.326 σ`** on `2013 GM3` (`63` exposures, `χ²/dof = 0.646`, RMS `0.653"`).
 - **Observational absorption across four synthetic arc-length regimes (`N = 256` paired draws per transition, `14` symmetric positive-definite covariances):**
   $$\kappa_{\mathrm{OD}} = 1 - \frac{\left|\left(a_0^{\mathrm{kh}}(\mathcal{M}_B) - \hat{a}_{0,B}\right) - \left(a_0^{\mathrm{kh}}(\mathcal{M}_A) - \hat{a}_{0,A}\right)\right|}{\left|\Delta a_0^{\mathrm{frozen}}\right|}$$
-  1. **Conservative global physics (`newtonian → solar` 1PN):** $\kappa_{\mathrm{OD}}$ rises cleanly with arc length from **`−0.018`** (`1 d`, `2026 OS`) and **`+0.026`** (`12 d`, `2013 GM3`) through **`+0.361`** (`180 d`, `Apophis`) to **`+0.936` (`93.6%`)** on a `1,500 d` optical + `2` delay-Doppler radar arc, where the `−3.06 km` frozen shift collapses to `+195 m`.
-  2. **Localized future encounter physics (`solar → gravity_mission`):** Earth's $J_2$ at the future `2029` flyby cannot be observed prior to `2029` ($\kappa_{\mathrm{OD}} = -2.52$ on `1,500 d + radar`; `13` frozen shared hits drop to `0` refitted shared hits).
-  3. **Unmodeled secular Yarkovsky drag (`gravity_mission → active_mission`, $A_2 < 0$):** Fitting a gravity-only model over the past arc biases $\hat{a}_0$ opposite to the future keyhole shift, producing **anti-absorption** ($\kappa_{\mathrm{OD}} = -0.172$ at `180 d`, **`−0.402`** at `1,500 d + radar`) and inflating refitted turnover `F_refit = 1.985 × 10⁻⁴` versus `F_frozen = 3.114 × 10⁻⁵` (`6.4×` larger).
+  1. **Newtonian to solar 1PN.** The archived values were −0.018, +0.026, +0.361 and +0.936 on the four arcs. The objects and observation geometries differ, so arc length alone cannot explain this sequence.
+  2. **Solar 1PN to full gravity.** On the 1,500-day arc the archived coefficient was −2.52. There were 13 shared hits with the orbit frozen and none after refitting.
+  3. **Full gravity to gravity with A1 and A2.** The archived coefficients were −0.172 at 180 days and −0.402 at 1,500 days. The latter turnover estimates were 1.985 × 10⁻⁴ after refitting and 3.114 × 10⁻⁵ with the orbit frozen. Their ratio describes this sample.
 
 ### D2 · Non-Gaussian Short-Arc Posteriors (Rubin / LSST Regime)
 
@@ -78,7 +94,7 @@ All five directions outlined for 2026 were implemented, independently verified a
 
 | # | Study | Headline Verified Result | Public Archive & Test | Remaining Open Extension |
 |---|---|---|---|---|
-| **D1** | **Joint OD + Propagation Turnover ($\kappa_{\mathrm{OD}}$)** | $\kappa_{\mathrm{OD}}$ spans `-0.018` (`1 d`) to `+0.936` (`1,500 d + radar`); unmodeled $A_2$ gives `-0.402` (`6.4×` `F` inflation) | `wave2-studies.json` (`test_joint_od_absorption_is_recomputed`) | Full multi-year raw MPC ADES + radar archival refit (pre-2021 Apophis cutoff & `2024 YR4`) and post-2029 recovery scheduling |
+| **D1** | **Joint OD + Propagation Turnover ($\kappa_{\mathrm{OD}}$)** | $\kappa_{\mathrm{OD}}$ for Newtonian to solar 1PN was `-0.018` at 1 d and `+0.936` at 1,500 d with the historical proxy. Adding A1 and A2 gave `-0.402` on the long arc | `wave2-studies.json` (`test_joint_od_absorption_is_recomputed`) | Full multi-year raw MPC ADES + radar archival refit (pre-2021 Apophis cutoff & `2024 YR4`) and post-2029 recovery scheduling |
 | **D2** | **Non-Gaussian Short-Arc Posteriors (LSST)** | `3.8×–4.0×` lower $e, 1/a$ RMSE; `95.3%` CI coverage; `100%` of `2026 OS` shift is non-Gaussian (`0` dynamics flips) | `wave2-studies.json` (`test_short_arc_identities`) | Multi-night (`1–14 d`) tracklet linking and SMC crossover where force-model shifts overtake posterior non-Gaussianity |
 | **D3** | **2029 Tidal Spin Torque & $\Delta A_2$** | `7.19 km` 2036 & `51.81 km` 2051 range spread; `1.26 mm` post-2029 2036 keyhole shift (`< 10⁻¹⁵` conservation) | `wave2-studies.json` (`test_spin_orbit_flyby`) | Post-2029 $(a_{\mathrm{post}}, A_{2,\mathrm{post}})$ observability via radar and `Ramses`/`OSIRIS-APEX` tracking, lunar flyby terms, and `2051+` secondary keyholes |
 | **D4** | **6D Bernstein Range Bounds + $1/\pi_i$ Audit (`S6`)** | `8.36×` fewer `DE441` runs (`86` vs `719`), `0` audit discrepancies, `93.3%–95.3%` coverage even at $d_\parallel=1$ | `wave2-studies.json` (`test_bernstein_audit`) | Multi-patch 6D Bernstein atlas across disconnected resonant strips along curved LOVs |

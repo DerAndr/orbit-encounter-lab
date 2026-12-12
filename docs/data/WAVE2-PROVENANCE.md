@@ -2,6 +2,16 @@
 
 `wave2-studies.json` condenses five second-wave studies archived on 5 December 2026 (`W2-D1` through `W2-D5`). It stores verified aggregate quantities only; per-clone trajectories and per-phase attitude time series remain in the local laboratory.
 
+## Two-way update of 12 December 2026
+
+[Schema v2](wave2-studies-two-way.json) replaces the W2-D1 section for comparison with the current runner. [Schema v1](wave2-studies.json) preserves the 5 December results. The two archives share the D2 through D5 results. Each archive identifies the exact input result files by SHA-256. Elapsed times can change the digest of a newly computed result.
+
+The new D1 run uses fresh proposals for ten transitions with 256 weighted draws each. It generates and fits the synthetic radar observations with the same two-way predictor. The long Apophis arc includes 180 optical observations and two pairs of geometric range and range rate. Each range equals half the total light path. The rate is its derivative with respect to reception time. The 5 December calculation also used an earlier UTC conversion. A direct subtraction of the two tables would combine the time, radar and sampling changes.
+
+The new D1 estimates are **provisional**. Orbit fitting reached the iteration limit in at least one case. A successful light-time solve or a positive-definite covariance cannot establish stationarity of an orbit fit. The archive separates optimizer termination from scientific review. See the [calculation guide](../../studies/wave2/od/README.md) for reproduction and the [research log](../../RESEARCH-LOG.md) for interpretation. Run `python -m unittest tests.test_wave2_archive tests.test_wave2_two_way_archive` to check both records.
+
+The solver digest identifies the calculation input bytes. The archived run used SHA-256 `86b886ad5fe1ace7bc8149fffe24c07664873d373df8e340d60c68f0f081f364`. The distributed solver uses LF throughout and omits the final empty line (SHA-256 `76f08c545ae881452cf79e4f95aab36b2dce2ad6e31b82c2a5d512b66c409206`). To reconstruct the run bytes for a digest check, replace the final LF in the distributed file with two CRLF sequences. This formatting change leaves the compiled Python code unchanged.
+
 ## What is in the file
 
 | Key | Content |
