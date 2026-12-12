@@ -420,3 +420,31 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 }
 
 .home-uncertainty-figure { max-width: 53rem; margin-inline: auto; }
+
+.apo-study, .apo-code {
+  margin: 1.3rem 0;
+  padding: clamp(.7rem, 2vw, 1.45rem);
+  border: 1px solid #b9d1d6;
+  border-left: .25rem solid #06736e;
+  background: #f7fbfb;
+  color: #18374a;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.apo-study summary { cursor: pointer; color: #105d60; font-weight: 700; }
+.apo-study summary:focus-visible, .apo-jump:focus-visible { outline: 3px solid #ac431c; outline-offset: 4px; }
+.apo-study h4 { border-top: 1px solid #c7dce0; padding-top: 1.3rem; margin: 1.6rem 0 .6rem; font-size: 1.18rem; }
+.apo-study p, .apo-fig figcaption { max-width: 78ch; line-height: 1.65; }
+.apo-refs, .apo-jump { font-size: .9rem; overflow-wrap: anywhere; }
+.apo-eq { padding: .65rem; background: #e7f2f4; font: 1.07rem/1.6 Georgia, serif; text-align: center; overflow-wrap: anywhere; }
+.apo-fig { margin: 1.2rem 0; max-width: 52rem; }
+.apo-fig > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.apo-fig svg { display: block; width: 100%; background: white; border: 1px solid #c7dce0; }
+.apo-fig text { font: 600 14px system-ui, sans-serif; fill: #14324c; }
+.apo-fig figcaption { margin-top: .6rem; font-size: 1rem; }
+.apo-code { background: white; padding: .8rem; border-left-color: #426484; }
+.apo-code pre { overflow: auto; padding: .9rem; background: #132d41; color: #f5fafb; font-size: .9rem; }
+.apo-code pre code { color: inherit; background: none; white-space: pre; }
+@media (max-width: 680px) {
+  .apo-fig > div { grid-template-columns: minmax(0, 1fr); }
+}

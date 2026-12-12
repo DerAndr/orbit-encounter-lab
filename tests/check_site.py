@@ -365,7 +365,7 @@ class SiteTest(unittest.TestCase):
         self.visit(page, "en", "site-release")
         release = page.locator("#site-release")
         expect(release.locator("summary data")).to_have_attribute("value", re.compile(r"^\d+\.\d+\.\d+$"))
-        expect(release.locator("summary data")).to_have_text("1.11.0")
+        expect(release.locator("summary data")).to_have_text("1.12.0")
         release.locator("summary").click()
         rows = release.locator("tbody tr")
         expect(rows).to_have_count(3)
@@ -378,7 +378,7 @@ class SiteTest(unittest.TestCase):
             for value, number in zip(values.all(), numbers):
                 expect(value).to_have_attribute("value", number)
             revision, source = map(int, numbers)
-            self.assertEqual((revision, source), (14, 14))
+            self.assertEqual((revision, source), (15, 15))
             self.assertEqual(source, english)
 
     def test_german_terminology_and_version_label(self):
@@ -646,13 +646,50 @@ class SiteTest(unittest.TestCase):
         expect(page.locator('#method [data-text="stepCaption"]')).to_contain_text("\u221228,144 m")
         expect(page.locator('#method [data-text="stepCaption"]')).to_contain_text("\u22121,618 m")
         expect(page.locator('#method [data-text="clockText"]')).to_contain_text(
-            "Zeitursprung J2000 minus Zeitursprung nahe der Begegnung"
+            "Zeitursprung J2000 minus 14. April 2029"
         )
         expect(page.locator('#method [data-text="clockCaption"]')).to_contain_text("0,000 m und 0,000 s")
         expect(page.locator('#method [data-text="clockCaption"]')).to_contain_text("+373,2 m")
         expect(page.locator('#method [data-text="locCaption"]')).to_contain_text("17 Apophis-Minima")
         expect(page.locator('#method [data-text="locCaption"]')).to_contain_text("443 Schritten")
         expect(page.locator('#method [data-text="rootTest"]')).to_contain_text("gilt f\u00fcr diesen synthetischen Fall")
+
+    def test_bernstein_example_and_apophis_sources(self):
+        page = self.page()
+        self.visit(page, "en", "math")
+        page.locator("#math .apo-jump").click()
+        panel = page.locator("#wave2 #d4-example")
+        expect(panel).to_be_visible()
+        panel.locator("summary").first.press("Enter")
+        expect(panel.locator("svg:visible")).to_have_count(6)
+        examples = panel.locator("pre code").all_text_contents()
+        self.assertEqual(len(examples), 2)
+        for width in (320, 360, 1200):
+            page.set_viewport_size({"width": width, "height": 800})
+            for lang in ("ru", "de", "en"):
+                page.locator("#lang").select_option(lang)
+                expect(panel.locator("summary").first.locator("span:visible")).to_have_attribute("lang", lang)
+                expect(panel.locator("h4:visible")).to_have_count(5)
+                self.assertEqual(panel.locator("pre code").all_text_contents(), examples)
+                self.assertTrue(panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1"))
+                sep = "." if lang == "en" else ","
+                expect(page.locator('[data-text="stepText"]')).to_contain_text("+0" + sep + "238")
+                expect(page.locator('[data-text="clockText"]')).to_contain_text("\u221268" + sep + "503")
+                expect(page.locator('[data-text="clockCaption"]')).to_contain_text("+373" + sep + "208")
+                expect(page.locator("#math .apo-jump")).to_have_count(1)
+        expect(page.locator('#apophis-ephemeris a[href*="151754"]')).to_have_count(1)
+        expect(page.locator('#apophis-ephemeris a[href*="de440_and_de441"]')).to_have_count(1)
+        expect(page.locator('#math math').filter(has_text="minb\u03b1\u2264s")).to_have_count(1)
+        page.goto(self.base_url + "methods.html?lang=de#flow")
+        page.locator("#flow .apo-jump").click()
+        expect(page.locator("#wave2 #d4-example")).to_be_visible()
+        expect(page.locator("html")).to_have_attribute("lang", "de")
+        static = self.page(java_script_enabled=False)
+        self.visit(static, "en", "d4-example")
+        expect(static.locator("#d4-example summary").first).to_contain_text("two orbits")
+        expect(static.locator('[data-text="forceText"]')).to_contain_text("11 sources")
+        expect(static.locator('[data-text="stepText"]')).to_contain_text("+0.238 mm")
+        expect(static.locator('[data-text="clockText"]')).to_contain_text("0.000 m")
 
     def test_paginated_research_navigation_and_language(self):
         page = self.page(viewport={"width": 360, "height": 780})

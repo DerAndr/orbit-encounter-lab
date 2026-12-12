@@ -36,3 +36,11 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m studies.wave2.audit \
 ~~~
 
 The [frozen inputs](audit-inputs.json) capture the solar proposal for the synthetic calculation, the calibrated anchor shift and 512 oracle classifications for the live comparison, and the historical S1 and S5 timing measurements. The live audit regenerates the 512 proposal draws and re-integrates the selected subset. The surrogate uses a signed projection at a fixed incoming epoch as a b-plane proxy. Compare propagation counts, oracle agreement, probability estimates, and statistical diagnostics with the `w2_d4_bernstein_audit` entry in [the published archive](../../docs/data/wave2-studies.json). Wall-clock comparisons depend on the machine and should be made within the same session.
+
+The [worked example](https://derandr.github.io/orbit-encounter-lab/archive.html#d4-example) separates the fitted displacement from the physical entry test. From the repository root, run the two exact arithmetic examples with the Python standard library. The final command uses the study dependencies to check the basis, strict margins, and reconstructed probability and standard error from the stored direct flags.
+
+```bash
+python studies/wave2/examples/01_interval.py
+python studies/wave2/examples/02_cells.py
+python -m unittest discover -s tests -p test_bernstein_decisions.py
+```

@@ -79,9 +79,9 @@ The transitions compare sets of forces. They cannot isolate Earth's quadrupole o
 
 ### D4 · Hybrid 6D Chebyshev–Bernstein Surrogate + Unbiased $1/\pi_i$ Audit (`S6`)
 
-- **Exact 6D Bernstein convex-hull bounds:** Anisotropic `(7, 3, 3, 3, 3, 3)` Chebyshev-to-Bernstein tensor conversion and de Casteljau subdivision pass 2D and 6D enclosure tests with **`0.0`** violation (`basis error ≤ 1.95 × 10⁻¹⁴`).
+- The 6D polynomial fits a signed projection at a fixed epoch. In exact arithmetic, Bernstein coefficients enclose the fitted scalar s. The [classifier](studies/wave2/bernstein.py#L268-L283) separately bounds g = (s/w)² − 1. Its lower bound is −1 whenever the interval for s contains zero. The 2D and 6D checks found no enclosure violations in the tested sub-boxes. Maximum observed basis discrepancies were below 2 × 10⁻¹⁴. These checks do not bound trajectory or fit errors.
 - **Unbiasedness under severe polynomial degradation (`1,024` repeats × `512` clones, $\pi_{\mathrm{cert}} = 0.05$):** Empirical 95% CI coverage holds at **`94.53%`** (`d_par = 6`, `0.0` wrong certifications), **`93.26%`** (`d_par = 2`, `113.5` wrong certifications/512), and **`95.31%`** (`d_par = 1` linear surrogate, `154.9` wrong certifications/512).
-- **Live `DE441` `gravity_mission` benchmark (`N = 512`, `workers = 2`):** Fitted from `48` `DE441` calls (`RMS = 4.20 × 10⁻⁸ σ`), `S6` certifies `502/512` clones with **`0` false certifications**, uses **`86` total `DE441` calls** (`8.36×` fewer than `S1`'s `719`, `3.74×` fewer than `S5`'s `322`), and achieves **`3.90×` higher `ESS/s`** than same-session `S1` (`p = 1.080 × 10⁻⁵ ± 5.43 × 10⁻⁷`).
+- In the historical DE441 gravity benchmark, setup took 48 calls (3 for the local direction, 10 for bracketing and 35 for fitting). Of 512 draws, S6 screened 502 and checked 10 unresolved cases plus 28 randomly selected screened cases. The archive reports no disagreement among the 502 preliminary labels against the stored direct outcomes. Independently weighting the 512 stored flags gives (1.080 ± 0.054) × 10⁻⁵, with one Monte Carlo standard error. This is a historical model result. S1 and S6 used different proposals. The ratio 719/86 = 8.36 compares full-model calls. Uneven CPU load limits the timing comparison.
 
 ### D5 · Two-Part-Time `SplitTime` CUDA Integration and Warp-Compacted `S5` on GPU
 
