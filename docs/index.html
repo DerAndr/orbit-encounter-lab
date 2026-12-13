@@ -7,9 +7,9 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0a1424">
   <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <title>Asteroid impact hazard · Orbit Encounter Lab</title>
-  <script src="content.js?v=22" defer></script>
+  <script src="content.js?v=23" defer></script>
   <script src="measurements.js?v=8" defer></script>
   <script src="gpu-content.js?v=8" defer></script>
   <script src="apophis-clock-content.js?v=9" defer></script>
@@ -18,7 +18,7 @@
   <script src="site.js?v=7" defer></script>
   <link rel="preload" href="data/apophis-orbit-scales/ephemeris.json?v=2" as="fetch" crossorigin>
   <script src="apophis-flyby.js?v=3" defer></script>
-  <script src="satellite-snapshot.js?v=1" defer></script>
+  <script src="satellite-snapshot.js?v=2" defer></script>
   <script src="carousel.js?v=1" defer></script>
 </head>
 <body>
@@ -89,7 +89,7 @@
     <section class="shell section" id="orbit-scales" aria-labelledby="orbit-scales-title">
       <h2 id="orbit-scales-title" data-wave-text="orbitScaleTitle">Apophis, satellites, and the Moon</h2>
       <p class="orbit-scale-lead" data-wave-text="orbitScaleLead">At closest approach, Apophis passes about 38,011 km from Earth's center, roughly 4,153 km inside the geostationary radius and one tenth of the mean Earth–Moon distance.</p>
-      <p class="orbit-scale-lead"><a href="#satellite-snapshot" data-wave-text="satSnapshotTitle">Satellite positions at a common epoch</a></p>
+      <p class="orbit-scale-lead"><a href="#satellite-snapshot" data-wave-text="satSnapshotTitle">How far from Earth do satellites orbit?</a></p>
       <div class="orbit-scale-layout">
         <div class="flyby-interactive" data-flyby-interactive hidden>
           <div class="flyby-controls">
@@ -176,21 +176,28 @@
       </div>
     </section>
     <section class="shell section" id="satellite-snapshot" aria-labelledby="satellite-snapshot-title">
-      <h2 id="satellite-snapshot-title" data-wave-text="satSnapshotTitle">Satellite positions at a common epoch</h2>
-      <p class="orbit-scale-lead" data-wave-text="satSnapshotLead">Positions and orbit tracks calculated from CelesTrak GP elements with SGP4. The UTC timestamp applies to all dots. Select a satellite to inspect its orbit and source epoch.</p>
-      <p class="orbit-scale-lead"><span data-wave-text="satSnapshotTime">Snapshot epoch (UTC)</span> <strong><time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00</time></strong></p>
+      <h2 id="satellite-snapshot-title" data-wave-text="satSnapshotTitle">How far from Earth do satellites orbit?</h2>
+      <p class="orbit-scale-lead" data-wave-text="satSnapshotLead">In this snapshot, GPS satellites were about four times as far from Earth’s center as Starlink satellites. Choose “All groups” to compare them at the same scale. Each dot shows the estimated position of one satellite at the time below.</p>
+      <p class="orbit-scale-lead"><span data-wave-text="satSnapshotTime">Time of snapshot (UTC)</span> <strong><time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00</time></strong></p>
       <div class="orbit-scale-layout">
         <div class="flyby-interactive" data-sat-snapshot hidden>
           <div class="flyby-controls">
             <div class="flyby-control-row">
-              <label for="sat-snapshot-group"><span data-wave-text="satSnapshotGroup">Satellite group</span></label><select id="sat-snapshot-group"><option value="starlink">Starlink</option><option value="gps-ops">GPS</option><option value="glo-ops">GLONASS</option><option value="galileo">Galileo</option><option value="stations" data-wave-text="satSnapshotStations">ISS and Tiangong</option><option value="geo" data-wave-text="satSnapshotGeo">Geosynchronous satellites</option><option value="all" data-wave-text="satSnapshotAll">All selected groups</option></select>
+              <label for="sat-snapshot-group"><span data-wave-text="satSnapshotGroup">Satellite group</span></label><select id="sat-snapshot-group"><option value="starlink">Starlink</option><option value="gps-ops">GPS</option><option value="glo-ops">GLONASS</option><option value="galileo">Galileo</option><option value="stations" data-wave-text="satSnapshotStations">ISS and Tiangong</option><option value="geo" data-wave-text="satSnapshotGeo">Geosynchronous satellites</option><option value="all" data-wave-text="satSnapshotAll">All groups</option></select>
+            </div>
+            <div class="flyby-control-row">
               <label for="sat-snapshot-mode"><span data-wave-text="flybyView">View</span></label><select id="sat-snapshot-mode"><option value="3d" data-wave-text="flybyRotatable">3D rotatable</option><option value="2d" data-wave-text="satSnapshot2D">2D equatorial projection</option></select>
             </div>
             <div class="flyby-control-row">
               <label for="sat-snapshot-object"><span data-wave-text="satSnapshotObject">Satellite</span></label><select id="sat-snapshot-object"></select>
             </div>
           </div>
-          <canvas tabindex="0" width="600" height="520" aria-labelledby="satellite-snapshot-title"></canvas>
+          <canvas tabindex="0" width="600" height="520" aria-labelledby="satellite-snapshot-title" aria-describedby="sat-key"></canvas>
+          <div id="sat-key">
+            <div class="sat-selection"><strong data-sat-name></strong> · <span data-wave-text="satSnapshotPoint">Position at the snapshot time</span></div>
+            <div data-sat-hidden role="status" hidden data-wave-text="satSnapshotHidden">Earth hides the selected satellite. Rotate the view or switch to 2D.</div>
+            <div class="sat-track"><span data-wave-text="satSnapshotTrack">The line traces the selected satellite’s path half an orbit before and half an orbit after the snapshot.</span> <span data-sat-dashes data-wave-text="satSnapshotDashes">Dashes mark the far side of the orbit relative to the viewer.</span></div>
+          </div>
           <ul class="flyby-legend sat-legend">
             <li data-group="starlink">Starlink</li>
             <li data-group="gps-ops">GPS</li>
@@ -203,14 +210,17 @@
             <p data-wave-text="flybyRotate">Drag to rotate, or focus the view and use the arrow keys.</p>
             <button type="button" data-sat-camera-reset data-wave-text="flybyCamera">Reset view</button>
           </div>
+          <small data-sat-credit hidden><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">NASA Earth Observatory · Blue Marble</a> · <span data-wave-text="satSnapshotMap">December 2004 composite</span></small>
         </div>
         <div>
           <dl class="flyby-distances" data-sat-readouts hidden>
+            <div><dt data-wave-text="satSnapshotSelected">Selected satellite</dt><dd data-sat-name></dd></div>
+            <div><dt data-wave-text="satSnapshotDistance">Distance from Earth’s center (km)</dt><dd data-sat-distance></dd></div>
             <div><dt data-wave-text="satSnapshotCoords">Position in TEME (km)</dt><dd data-sat-coordinates></dd></div>
-            <div><dt data-wave-text="satSnapshotInclination">Catalog inclination</dt><dd data-sat-inclination></dd></div>
-            <div><dt data-wave-text="satSnapshotEpoch">Element epoch (UTC)</dt><dd><time data-sat-epoch></time></dd></div>
+            <div><dt data-wave-text="satSnapshotInclination">Orbital inclination to the equator</dt><dd data-sat-inclination></dd></div>
+            <div><dt data-wave-text="satSnapshotEpoch">Reference time of the orbital elements (UTC)</dt><dd><time data-sat-epoch></time></dd></div>
           </dl>
-          <p data-wave-text="satSnapshotCaveat">This is a dated snapshot based on public orbit estimates. The 2029 Apophis view uses a separate ephemeris and shows reference satellite planes for that encounter.</p>
+          <p data-wave-text="satSnapshotCaveat">This snapshot uses SGP4 and CelesTrak orbital elements for a sample of 178 objects. The 2029 Apophis view shows reference orbital planes. It does not predict where these satellites will be during the flyby.</p>
           <ul class="research-links">
             <li><a href="#orbit-scales" data-wave-text="satSnapshotFlyby">Apophis flyby on 13 April 2029</a></li>
             <li><a href="data/satellite-snapshot/elements.csv" data-wave-text="satSnapshotElements">Archived GP elements (CSV)</a></li>
@@ -4450,7 +4460,7 @@ if __name__ == &quot;__main__&quot;:
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.12.0">1.12.0</data>
+          <data value="1.12.1">1.12.1</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -4480,18 +4490,18 @@ if __name__ == &quot;__main__&quot;:
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="15">15</data></td>
-              <td><data value="15">15</data></td>
+              <td><data value="16">16</data></td>
+              <td><data value="16">16</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="15">15</data></td>
-              <td><data value="15">15</data></td>
+              <td><data value="16">16</data></td>
+              <td><data value="16">16</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="15">15</data></td>
-              <td><data value="15">15</data></td>
+              <td><data value="16">16</data></td>
+              <td><data value="16">16</data></td>
             </tr>
           </tbody>
         </table>

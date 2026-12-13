@@ -90,13 +90,28 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 .guide-geo { --guide: #6a588d; }
 .guide-asteroid { --guide: #a34722; }
 .guide-moon { --guide: #586579; }
-.sat-legend [data-group="starlink"] { --guide: #286b7c; }
-.sat-legend [data-group="gps-ops"] { --guide: #684a90; }
-.sat-legend [data-group="glo-ops"] { --guide: #9d3e2e; }
-.sat-legend [data-group="galileo"] { --guide: #256748; }
-.sat-legend [data-group="stations"] { --guide: #975016; }
-.sat-legend [data-group="geo"] { --guide: #586579; }
+.sat-legend [data-group="starlink"] { --guide: #d54e0b; }
+.sat-legend [data-group="gps-ops"] { --guide: #7541c7; }
+.sat-legend [data-group="glo-ops"] { --guide: #c01658; }
+.sat-legend [data-group="galileo"] { --guide: #00795a; }
+.sat-legend [data-group="stations"] { --guide: #996800; }
+.sat-legend [data-group="geo"] { --guide: #175fbe; }
 #sat-snapshot-object { max-width: 100%; }
+#satellite-snapshot time { white-space: nowrap; }
+[data-sat-snapshot] .flyby-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .5rem; }
+[data-sat-snapshot] .flyby-control-row:not(.flyby-camera) { display: contents; }
+[data-sat-snapshot] .flyby-controls select { width: 100%; }
+@media (max-width: 550px) {
+  [data-sat-snapshot] .flyby-controls { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+}
+#sat-key { font-size: .9rem; }
+#sat-key > div { margin-block: .35rem; padding-left: 1.65rem; position: relative; }
+.sat-selection::before, .sat-track::before { content: ""; position: absolute; left: 0; top: .8em; transform: translateY(-50%); }
+.sat-selection::before { width: .9rem; height: .9rem; border: 2px solid #101d33; border-radius: 50%; background: #ffda37; }
+.sat-track::before { width: 1.2rem; border-top: 3px solid var(--track-color); }
+[data-sat-hidden] { font-weight: 600; }
+[data-sat-readouts] { margin-top: 0; }
+[data-sat-snapshot] select { max-width: 100%; }
 [data-sat-coordinates] { overflow-wrap: anywhere; }
 .flyby-distances { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-block: .75rem; }
 .flyby-distances dd { font-weight: 650; font-variant-numeric: tabular-nums; margin: 0; }

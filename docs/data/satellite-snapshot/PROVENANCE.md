@@ -6,6 +6,14 @@ The source groups were Starlink, GPS Operational, GLONASS Operational, Galileo, 
 
 Each contextual orbit track covers one mean-motion period, centered on the snapshot. Its 65 samples use SGP4 with the same element set as the snapshot point. For this short interval, the plot uses the native TEME coordinates at each sample as one axes convention and does not apply the small change in equator and equinox over the track. The center sample is the plotted point. Coordinates are stored to 0.1 km for display. Catalog position errors depend on the element age, orbit, and maneuvers, and the archive does not provide precision orbit products or position covariances. Use the UTC timestamp and element epochs when interpreting the positions. The April 2029 asteroid scene has its own TDB time axis and separate nominal satellite guides.
 
+## Globe in the 3D view
+
+The surface comes from the [NASA Earth Observatory Blue Marble collection](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/), produced by Reto Stöckli. The [December 2004 mosaic with topography and bathymetry](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg) is a geographic reference. It does not show weather or illumination at the satellite snapshot time. The site uses a 2048 × 1024 WebP copy of the 5400 × 2700 JPEG (source SHA-256 `a9f0088972dee0254610af851c4d6838ca3f2cf79176987e0a5713e2c15ec042`).
+
+The renderer inverts the satellite camera projection on the visible hemisphere of a sphere of radius 6,378.1363 km. It subtracts Greenwich mean sidereal time from the TEME azimuth to obtain east longitude, following the [TEME to pseudo-Earth-fixed rotation](https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753-Rev2.pdf#page=32). For display it approximates UT1 with UTC and omits polar motion. The globe stays at the snapshot time. The orbit curve is a path in space, not a ground track. The 2D equatorial projection combines both hemispheres and uses a plain disk.
+
+## Reproduction
+
 Install Python sgp4 2.25 and run the following command from this directory to reproduce the [positions and tracks](snapshot.json) without fetching the catalog again.
 
 ```sh

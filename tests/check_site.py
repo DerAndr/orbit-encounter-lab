@@ -365,7 +365,7 @@ class SiteTest(unittest.TestCase):
         self.visit(page, "en", "site-release")
         release = page.locator("#site-release")
         expect(release.locator("summary data")).to_have_attribute("value", re.compile(r"^\d+\.\d+\.\d+$"))
-        expect(release.locator("summary data")).to_have_text("1.12.0")
+        expect(release.locator("summary data")).to_have_text("1.12.1")
         release.locator("summary").click()
         rows = release.locator("tbody tr")
         expect(rows).to_have_count(3)
@@ -378,7 +378,7 @@ class SiteTest(unittest.TestCase):
             for value, number in zip(values.all(), numbers):
                 expect(value).to_have_attribute("value", number)
             revision, source = map(int, numbers)
-            self.assertEqual((revision, source), (15, 15))
+            self.assertEqual((revision, source), (16, 16))
             self.assertEqual(source, english)
 
     def test_german_terminology_and_version_label(self):
@@ -869,11 +869,44 @@ class SiteTest(unittest.TestCase):
         group = viewer.locator("#sat-snapshot-group")
         picker = viewer.locator("#sat-snapshot-object")
         expect(picker.locator("option")).to_have_count(72)
+        picker.select_option("67854")
+        expect(viewer.locator("[data-sat-name]")).to_have_text("STARLINK-36608")
+        expect(section.locator("[data-sat-distance]")).to_have_text("6,844.6")
+        expect(viewer.locator("[data-sat-hidden]")).to_be_hidden()
+        expect(viewer.locator("[data-sat-dashes]")).to_be_visible()
+        expect(viewer.locator("[data-sat-credit]")).to_be_visible()
+        def surface_patch():
+            return canvas.evaluate("""node => {
+                const pixels = node.getContext("2d").getImageData(
+                    node.width / 2 - 16, node.height / 2 - 16, 32, 32
+                );
+                return Array.from(new Uint32Array(pixels.data.buffer));
+            }""")
+
+        initial_patch = surface_patch()
+        self.assertGreater(len(set(initial_patch)), 100)
+        canvas.press("ArrowRight")
+        self.assertNotEqual(initial_patch, surface_patch())
+        viewer.locator("[data-sat-camera-reset]").click()
+        self.assertEqual(initial_patch, surface_patch())
+        self.assertTrue(canvas.evaluate("""canvas => {
+            const key = document.querySelector(".sat-selection");
+            const color = getComputedStyle(key, "::before").backgroundColor;
+            const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+            for (let i = 0; i < pixels.length; i += 4) {
+                if (pixels[i + 3] === 255 &&
+                    `rgb(${pixels[i]}, ${pixels[i+1]}, ${pixels[i+2]})` === color) return true;
+            }
+            return false;
+        }"""))
         group.select_option("glo-ops")
         expect(picker.locator("option")).to_have_count(25)
         glyphs = canvas.evaluate("(canvas) => canvas.toDataURL()")
         viewer.locator("#sat-snapshot-mode").select_option("2d")
         expect(viewer.locator("[data-sat-camera]")).to_be_hidden()
+        expect(viewer.locator("[data-sat-dashes]")).to_be_hidden()
+        expect(viewer.locator("[data-sat-credit]")).to_be_hidden()
+        expect(viewer.locator("[data-sat-hidden]")).to_be_hidden()
         self.assertNotEqual(glyphs, canvas.evaluate("(canvas) => canvas.toDataURL()"))
         response = page.request.get(f"{self.base_url}data/satellite-snapshot/snapshot.json")
         self.assertEqual(response.status, 200)
@@ -882,6 +915,11 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(data["epoch_utc"], "2026-12-11T18:00:00+00:00")
         self.assertEqual(len(data["satellites"]), 178)
         selected = next(row for row in data["satellites"] if str(row["id"]) == picker.input_value())
+        expect(viewer.locator("[data-sat-name]")).to_have_text(selected["name"])
+        distances = {group_id: [math.hypot(*row["xyz_km"]) for row in data["satellites"]
+                                if row["group"] == group_id] for group_id in ("starlink", "gps-ops")}
+        self.assertGreater(min(distances["gps-ops"]) / max(distances["starlink"]), 3.75)
+        self.assertLess(max(distances["gps-ops"]) / min(distances["starlink"]), 4.25)
         self.assertEqual(selected["xyz_km"], selected["orbit_xyz_km"][32])
         for axis in "XYZ":
             expect(section.locator("[data-sat-coordinates]")).to_contain_text(axis)
