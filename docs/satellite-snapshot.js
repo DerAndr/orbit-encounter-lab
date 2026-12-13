@@ -31,63 +31,6 @@
     return (degrees % 360) * Math.PI / 180;
   }
 
-  function earthMap(timestamp, redraw) {
-    const greenwich = greenwichAngle(timestamp);
-    const disk = document.createElement("canvas");
-    const surface = disk.getContext("2d");
-    let map, frame, lastYaw, lastPitch;
-    const image = new Image();
-    image.onload = () => {
-      const source = document.createElement("canvas");
-      source.width = image.naturalWidth;
-      source.height = image.naturalHeight;
-      const pixels = source.getContext("2d");
-      pixels.drawImage(image, 0, 0);
-      map = pixels.getImageData(0, 0, source.width, source.height);
-      redraw();
-    };
-    image.src = "data/satellite-snapshot/blue-marble-december.webp";
-
-    return (size, cyaw, syaw, cpitch, spitch) => {
-      if (!map) return null;
-      if (frame && disk.width === size && lastYaw === yaw && lastPitch === pitch) return disk;
-      if (!frame || disk.width !== size) {
-        disk.width = disk.height = size;
-        frame = surface.createImageData(size, size);
-      }
-      lastYaw = yaw;
-      lastPitch = pitch;
-      const {width, height, data} = map;
-      const out = frame.data;
-      for (let j = 0; j < size; j++) {
-        const v = 1 - (2 * j + 1) / size;
-        for (let i = 0; i < size; i++) {
-          const u = (2 * i + 1) / size - 1;
-          const depth2 = 1 - u * u - v * v;
-          if (depth2 <= 0) continue;
-          const depth = Math.sqrt(depth2);
-          // Invert the same orthographic camera used for the satellite positions.
-          const d = depth * cpitch - v * spitch;
-          const x = u * cyaw - d * syaw;
-          const y = v * cpitch + depth * spitch;
-          const z = u * syaw + d * cyaw;
-          const longitude = Math.atan2(y, x) - greenwich;
-          const latitude = Math.asin(Math.max(-1, Math.min(1, z)));
-          const col = Math.floor(width * (2.5 + longitude / (2 * Math.PI))) % width;
-          const row = Math.min(height - 1, Math.floor(height * (.5 - latitude / Math.PI)));
-          const src = 4 * (row * width + col);
-          const dest = 4 * (j * size + i);
-          out[dest] = data[src];
-          out[dest + 1] = data[src + 1];
-          out[dest + 2] = data[src + 2];
-          out[dest + 3] = 255;
-        }
-      }
-      surface.putImageData(frame, 0, 0);
-      return disk;
-    };
-  }
-
   function init({satellites, epoch_utc: timestamp}) {
     if (!Array.isArray(satellites) || !satellites.length) return;
     if (Date.parse(timestamp) !== Date.parse(section.querySelector("time").dateTime)) return;
@@ -97,7 +40,8 @@
       item.dataset.group, getComputedStyle(item).getPropertyValue("--guide").trim(),
     ]));
     let group = [];
-    const texture = earthMap(timestamp, () => draw());
+    const greenwich = greenwichAngle(timestamp);
+    const texture = window.orbitEarthMap?.("data/satellite-snapshot/blue-marble-december.webp", () => draw());
 
     function draw(reveal = false) {
       const current = group.find(sat => String(sat.id) === picker.value);
@@ -191,7 +135,9 @@
 
       layer(false);
       dot(cx, cy, radius, flat ? "#c6ddf1" : "#214767");
-      const disk = !flat && texture(Math.min(800, Math.ceil(2 * radius * density)), cyaw, syaw, cpitch, spitch);
+      const disk = !flat && texture?.(Math.min(800, Math.ceil(2 * radius * density)), [
+        [cyaw, 0, syaw], [spitch * syaw, cpitch, -spitch * cyaw], [-cpitch * syaw, spitch, cpitch * cyaw],
+      ], greenwich);
       if (disk) {
         ctx.drawImage(disk, cx - radius, cy - radius, 2 * radius, 2 * radius);
         const rim = ctx.createRadialGradient(cx, cy, radius * .72, cx, cy, radius);

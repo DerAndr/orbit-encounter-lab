@@ -85,10 +85,32 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 .flyby-legend { display: flex; flex-wrap: wrap; gap: .2rem .8rem; list-style: none; padding: 0; margin: .55rem 0 .85rem; }
 .flyby-legend li::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-inline-end: .3rem; background: var(--guide); }
 .guide-earth { --guide: #2f5c80; }
-.guide-leo { --guide: #2f747f; }
-.guide-gps { --guide: #3d677e; }
-.guide-geo { --guide: #6a588d; }
-.guide-asteroid { --guide: #a34722; }
+.guide-leo { --guide: #007d63; }
+.guide-gps { --guide: #4877a6; }
+.guide-geo { --guide: #783fb2; }
+.guide-asteroid { --guide: #c7430a; }
+[data-flyby-interactive] .flyby-controls { font-size: .9rem; }
+.flyby-time-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .7rem; }
+[data-flyby-epoch] { font-variant-numeric: tabular-nums; color: var(--blue); }
+[data-flyby-interactive] .flyby-control-row select { max-width: 100%; }
+[data-flyby-interactive] .flyby-camera button { min-height: 2.25rem; cursor: pointer; }
+[data-flyby-interactive] .flyby-camera button:hover { background: var(--surface-hover); }
+#flyby-rotate, [data-flyby-measure] { width: 100%; margin: 0; }
+[data-flyby-interactive] .flyby-camera button[aria-pressed="true"] { color: white; background: var(--blue); }
+@media (max-width: 650px) {
+  [data-flyby-interactive] .flyby-controls .flyby-control-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45rem; }
+  [data-flyby-interactive] .flyby-play, [data-flyby-reset] { grid-column: 1 / -1; }
+  [data-flyby-interactive] .flyby-controls label { white-space: normal; }
+  [data-flyby-interactive] .flyby-controls .flyby-control-row select { width: 100%; }
+  [data-flyby-interactive] .flyby-camera button { flex: 1 1 auto; }
+}
+[data-flyby-interactive] .flyby-legend { align-items: center; font-size: .9rem; }
+[data-flyby-interactive] .flyby-legend li:has(input)::before { display: none; }
+[data-flyby-interactive] .flyby-legend label { display: flex; align-items: center; gap: .3rem; cursor: pointer; min-height: 2rem; }
+[data-orbit] { margin: 0; accent-color: var(--guide); width: 1.05rem; height: 1.05rem; }
+[data-flyby-outside], [data-flyby-hidden] { color: var(--warm); font-weight: 600; }
+[data-flyby-interactive] .flyby-distances { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; background: var(--surface); padding: .85rem; font-size: .9rem; }
+[data-flyby-interactive] .flyby-distances dd { font-size: 1.05rem; }
 .guide-moon { --guide: #586579; }
 .sat-legend [data-group="starlink"] { --guide: #d54e0b; }
 .sat-legend [data-group="gps-ops"] { --guide: #7541c7; }

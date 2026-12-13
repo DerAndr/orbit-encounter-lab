@@ -365,7 +365,7 @@ class SiteTest(unittest.TestCase):
         self.visit(page, "en", "site-release")
         release = page.locator("#site-release")
         expect(release.locator("summary data")).to_have_attribute("value", re.compile(r"^\d+\.\d+\.\d+$"))
-        expect(release.locator("summary data")).to_have_text("1.12.1")
+        expect(release.locator("summary data")).to_have_text("1.13.0")
         release.locator("summary").click()
         rows = release.locator("tbody tr")
         expect(rows).to_have_count(3)
@@ -378,7 +378,7 @@ class SiteTest(unittest.TestCase):
             for value, number in zip(values.all(), numbers):
                 expect(value).to_have_attribute("value", number)
             revision, source = map(int, numbers)
-            self.assertEqual((revision, source), (16, 16))
+            self.assertEqual((revision, source), (17, 17))
             self.assertEqual(source, english)
 
     def test_german_terminology_and_version_label(self):
@@ -833,6 +833,7 @@ class SiteTest(unittest.TestCase):
         slider = view.locator("#flyby-time")
         play = view.locator("[data-flyby-play]")
         expect(view.locator("[data-flyby-equator]")).to_contain_text("+18,328")
+        expect(view.locator("[data-flyby-credit]")).to_be_visible()
         start = canvas.evaluate("(canvas) => canvas.toDataURL()")
         canvas.press("ArrowRight")
         self.assertNotEqual(start, canvas.evaluate("(canvas) => canvas.toDataURL()"))
@@ -857,6 +858,64 @@ class SiteTest(unittest.TestCase):
         page.clock.run_for(6100)
         expect(slider).to_have_value("240")
         expect(play).to_have_text("Play", use_inner_text=True)
+
+    def test_flyby_geometry_and_camera_presets(self):
+        page = self.page()
+        self.visit(page, "en", "orbit-scales")
+        view = page.locator("[data-flyby-interactive]")
+        canvas = view.locator("canvas")
+        expect(view.locator("[data-flyby-credit]")).to_be_visible()
+        expect(view.locator("[data-flyby-epoch]")).to_have_text("2029-04-13 21:46:13 TDB")
+        expect(view.locator("[data-flyby-gap]")).to_contain_text("20,359")
+        initial = view.locator("dd").all_text_contents()
+        view.locator("[data-flyby-pole]").click()
+        expect(view.locator("[data-flyby-pole]")).to_have_attribute("aria-pressed", "true")
+        view.locator("[data-flyby-side]").click()
+        expect(view.locator("[data-flyby-measure]")).to_be_visible()
+        view.locator('[data-orbit="geo"]').uncheck()
+        expect(view.locator("[data-flyby-measure]")).to_be_hidden()
+        view.locator('[data-orbit="geo"]').check()
+        canvas.press("ArrowUp")
+        expect(view.locator("[data-flyby-side]")).to_have_attribute("aria-pressed", "false")
+        canvas.press("=")
+        expect(view.locator("#flyby-zoom")).to_have_value("globe")
+        before = canvas.evaluate("node => node.toDataURL()")
+        canvas.press("ArrowRight")
+        self.assertNotEqual(before, canvas.evaluate("node => node.toDataURL()"))
+        self.assertEqual(view.locator("dd").all_text_contents(), initial)
+        canvas.press("-")
+        canvas.press("Home")
+        data = page.request.get(self.base_url + "data/apophis-orbit-scales/ephemeris.json").json()
+        geo = next(row for row in data["reference_orbits"] if row["family"] == "geo")
+        # Compare readings with the archive, independently projecting onto the GEO basis.
+        readings = view.evaluate("""v => {
+            const slider = v.querySelector("#flyby-time");
+            return Array.from({length: 481}, (_, i) => {
+                slider.value = i - 240;
+                slider.dispatchEvent(new Event('input'));
+                return Array.from(v.querySelectorAll('dd'), d =>
+                    parseInt(d.textContent.replaceAll(',', '').replace('−', '-'), 10));
+            });
+        }""")
+        rows = data["samples"]
+        for i, values in enumerate(readings):
+            minute = i - 240
+            start = min(max(i // 5 - 1, 0), len(rows) - 4)
+            stencil = rows[start:start + 4]
+            weights = [math.prod((minute - b[0]) / (a[0] - b[0]) for b in stencil if b != a)
+                       for a in stencil]
+            xyz = [sum(w * row[j] for w, row in zip(weights, stencil)) for j in range(1, 7)]
+            a, moon = xyz[:3], xyz[3:]
+            angle = math.atan2(sum(x * y for x, y in zip(a, geo["v"])),
+                               sum(x * y for x, y in zip(a, geo["u"])))
+            nearest = [geo["radius_km"] * (x * math.cos(angle) + y * math.sin(angle))
+                       for x, y in zip(geo["u"], geo["v"])]
+            self.assertEqual(values[0], round(math.hypot(*a)), minute)
+            self.assertEqual(values[1], round(math.dist(a, moon)), minute)
+            normal = [geo["u"][j-2] * geo["v"][j-1] - geo["u"][j-1] * geo["v"][j-2]
+                      for j in range(3)]
+            self.assertEqual(values[2], round(sum(x * n for x, n in zip(a, normal))), minute)
+            self.assertEqual(values[3], round(math.dist(a, nearest)), minute)
 
     def test_satellite_snapshot_and_apophis_projection_switch(self):
         page = self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)

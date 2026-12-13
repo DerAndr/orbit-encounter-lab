@@ -22,14 +22,54 @@
   const outsideGeo = interactive.querySelector("[data-flyby-outside-geo]");
   const language = document.querySelector("#lang");
   const views = {
+    globe: {span: 9700, bar: 2000},
     near: {span: 52000, bar: 20000},
     orbits: {span: 115000, bar: 50000},
     moon: {span: 455000, bar: 100000},
   };
   const earthColor = "#2f5c80";
-  const apophisColor = "#a34722";
+  const apophisColor = "#c7430a";
   const moonColor = "#586579";
-  const orbitColors = {leo: "#2f747f", gps: "#3d677e", geo: "#6a588d"};
+  const orbitColors = {leo: "#007d63", gps: "#4877a6", geo: "#783fb2"};
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [
+    a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0],
+  ];
+  const unit = a => a.map(x => x / Math.hypot(...a));
+  const flybyAxes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+
+  // Rotate about the screen axes. Rebuild an orthonormal frame after each drag.
+  function turn([right, up, depth], dx, dy) {
+    const angle = Math.hypot(dx, dy);
+    if (!angle) return [right, up, depth];
+    const a = dx / angle, b = dy / angle;
+    const delta = depth.map((d, i) => Math.sin(angle) * d +
+      (Math.cos(angle) - 1) * (a * right[i] + b * up[i]));
+    const r = unit(right.map((x, i) => x + a * delta[i]));
+    const n = unit(cross(r, up.map((x, i) => x + b * delta[i])));
+    return [r, cross(n, r), n];
+  }
+
+  // GMST in the mean equator of date. UT1 is estimated for this future encounter.
+  function greenwichAngle(jdTdb) {
+    const days = jdTdb - 2451545;
+    const t = days / 36525;
+    const turns = .779057273264 + 1.00273781191135448 * (days - 69.184 / 86400);
+    const arcsec = .014506 + t * (4612.156534 + t * (1.3915817 +
+      t * (-.00000044 + t * (-.000029956 - .0000000368 * t))));
+    return 2 * Math.PI * (turns % 1 + arcsec / 1296000);
+  }
+
+  // Four consecutive, uniformly spaced samples, including one-sided endpoint stencils.
+  function position(samples, fraction) {
+    if (Number.isInteger(fraction)) return samples[fraction].slice(1);
+    const i = Math.max(0, Math.min(samples.length - 4, Math.floor(fraction) - 1));
+    const f = fraction - i;
+    const w = [-(f - 1) * (f - 2) * (f - 3) / 6, f * (f - 2) * (f - 3) / 2,
+      -f * (f - 1) * (f - 3) / 2, f * (f - 1) * (f - 2) / 6];
+    return samples[i].slice(1).map((_, axis) =>
+      w.reduce((sum, weight, j) => sum + weight * samples[i + j][axis + 1], 0));
+  }
 
   function circle(x, y, radius) {
     context.beginPath();
@@ -45,28 +85,38 @@
     context.stroke();
   }
 
-  function path(points, color, width, front) {
+  function path(points, color, width, front, guide) {
     context.beginPath();
     let connected = false;
     for (let i = 1; i < points.length; i++) {
       const [x0, y0, depth0] = points[i - 1];
       const [x1, y1, depth1] = points[i];
-      if ((depth0 + depth1 >= 0) === front) {
-        if (!connected) context.moveTo(x0, y0);
-        context.lineTo(x1, y1);
-        connected = true;
-      } else {
-        connected = false;
+      const start = (depth0 >= 0) === front, end = (depth1 >= 0) === front;
+      if (start && !connected) context.moveTo(x0, y0);
+      if (start !== end) {
+        const f = depth0 / (depth0 - depth1);
+        const x = x0 + (x1 - x0) * f, y = y0 + (y1 - y0) * f;
+        if (start) context.lineTo(x, y);
+        else context.moveTo(x, y);
       }
+      if (end) context.lineTo(x1, y1);
+      connected = end;
+    }
+    context.setLineDash(guide && !front ? [4, 4] : []);
+    if (front && width >= 1.5) {
+      context.lineWidth = width + 1.6;
+      context.strokeStyle = "#fff";
+      context.stroke();
     }
     context.lineWidth = width;
     context.strokeStyle = color;
     context.stroke();
+    context.setLineDash([]);
   }
 
   function orbitPoints({radius_km: radius, u, v}) {
-    return Array.from({length: 97}, (_, index) => {
-      const angle = index * Math.PI / 48;
+    return Array.from({length: 361}, (_, index) => {
+      const angle = index * Math.PI / 180;
       const a = radius * Math.cos(angle), b = radius * Math.sin(angle);
       return u.map((component, axis) => component * a + v[axis] * b);
     });
@@ -75,16 +125,16 @@
   function init(data) {
     const {samples, reference_orbits: references, lunar_arc: lunarArc,
       earth_reference_radius_km: earthRadius} = data;
-    if (!Array.isArray(samples) || samples.length < 2 || !Number.isFinite(earthRadius) ||
+    if (!Array.isArray(samples) || samples.length < 4 || !Number.isFinite(earthRadius) ||
         samples.some(row => row.length !== 7 || !row.every(Number.isFinite))) return;
 
     const geo = references.find(reference => reference.family === "geo");
     const {u, v} = geo;
-    const equatorNormal = [
-      u[1] * v[2] - u[2] * v[1],
-      u[2] * v[0] - u[0] * v[2],
-      u[0] * v[1] - u[1] * v[0],
-    ];
+    const equatorNormal = unit(cross(u, v));
+    const equator = [u, v, equatorNormal];
+    const texture = window.orbitEarthMap?.("data/apophis-orbit-scales/blue-marble-april.webp", draw);
+    const layers = Array.from(interactive.querySelectorAll("[data-orbit]"));
+    const enabled = family => layers.find(item => item.dataset.orbit === family).checked;
     const orbitTracks = references.map(reference => ({
       points: orbitPoints(reference), family: reference.family,
     }));
@@ -93,21 +143,25 @@
     const step = samples[1][0] - first;
     time.min = first;
     time.max = last;
-    const track = samples.map(row => row.slice(1, 4));
+    if (step <= 0 || samples.some((row, i) => row[0] !== first + step * i)) return;
+    const track = Array.from({length: last - first + 1}, (_, i) => position(samples, i / step).slice(0, 3));
+    const lunarTime = i => (lunarArc.first_day_from_closest_tdb + i * lunarArc.step_days) * 1440;
+    const moonTrack = [...lunarArc.xyz_km.filter((_, i) => lunarTime(i) < first),
+      ...samples.map(row => row.slice(4)), ...lunarArc.xyz_km.filter((_, i) => lunarTime(i) > last)];
     let minute = Number(time.value);
     let frame = null;
     let previousFrame = null;
     let restart = true;
-    const defaultYaw = -.15, defaultPitch = .27;
-    let yaw = defaultYaw, pitch = defaultPitch;
-    let pointer = null;
+    const initial = turn(flybyAxes, -.15, -.27);
+    let camera = initial;
+    let followEquator = false;
+    const sideButton = interactive.querySelector("[data-flyby-side]");
+    const poleButton = interactive.querySelector("[data-flyby-pole]");
+    const pointers = new Map();
 
     function draw() {
       const fraction = (minute - first) / step;
-      const index = Math.floor(fraction);
-      const start = samples[index];
-      const end = samples[Math.min(index + 1, samples.length - 1)];
-      const coordinates = start.slice(1).map((value, axis) => value + (end[axis + 1] - value) * (fraction - index));
+      const coordinates = position(samples, fraction);
       const asteroid = coordinates.slice(0, 3), moon = coordinates.slice(3);
       const lang = document.documentElement.lang;
       const numbers = new Intl.NumberFormat(lang, {maximumFractionDigits: 0});
@@ -117,11 +171,18 @@
       offset.textContent = useMinus(Math.round(minute)) + "\u00a0min";
       time.setAttribute("aria-valuetext", offset.textContent);
       const distance = Math.hypot(...asteroid);
+      const jd = data.closest_jd_tdb + minute / 1440;
+      const timestamp = new Date(Math.round((jd - 2440587.5) * 86400) * 1000).toISOString();
+      interactive.querySelector("[data-flyby-epoch]").textContent = timestamp.slice(0, 19).replace("T", " ") + " TDB";
+      const heightKm = dot(asteroid, equatorNormal);
+      const radialKm = Math.hypot(dot(asteroid, u), dot(asteroid, v));
+      const gap = Math.hypot(heightKm, radialKm - geo.radius_km);
+      interactive.querySelector("[data-flyby-gap]").textContent = numbers.format(gap) + "\u00a0km";
       insideGeo.hidden = distance >= geo.radius_km;
       outsideGeo.hidden = !insideGeo.hidden;
       earthDistance.textContent = numbers.format(distance) + "\u00a0km";
       moonDistance.textContent = numbers.format(Math.hypot(...asteroid.map((value, axis) => value - moon[axis]))) + "\u00a0km";
-      equatorOffset.textContent = useMinus(asteroid.reduce((sum, value, axis) => sum + value * equatorNormal[axis], 0)) + "\u00a0km";
+      equatorOffset.textContent = useMinus(heightKm) + "\u00a0km";
 
       const {width, height} = canvas.getBoundingClientRect();
       if (!width || !height) return;
@@ -137,22 +198,38 @@
       const scale = Math.min(width, height) / (2 * view.span);
       const cx = width / 2, cy = height / 2;
       const flat = mode.value === "2d";
-      const cosYaw = flat ? 1 : Math.cos(yaw), sinYaw = flat ? 0 : Math.sin(yaw);
-      const cosPitch = flat ? 1 : Math.cos(pitch), sinPitch = flat ? 0 : Math.sin(pitch);
-      const project = ([x, y, z]) => {
-        const horizontal = x * cosYaw + z * sinYaw;
-        const depth = z * cosYaw - x * sinYaw;
-        return [cx + scale * horizontal, cy - scale * (y * cosPitch - depth * sinPitch),
-          depth * cosPitch + y * sinPitch];
+      if (followEquator) {
+        const normal = unit(cross(asteroid, equatorNormal));
+        camera = [cross(equatorNormal, normal), equatorNormal, normal];
+      }
+      const axes = flat ? flybyAxes : camera;
+      const project = p => {
+        const depth = dot(p, axes[2]);
+        // Avoid alternating front and back strokes from roundoff in the pole view.
+        return [cx + scale * dot(p, axes[0]), cy - scale * dot(p, axes[1]),
+          Math.abs(depth) < 1e-6 ? 0 : depth];
       };
-
-      const lines = orbitTracks.map(({points, family}) => ({
-        points: points.map(project), color: orbitColors[family], width: family === "gps" ? .8 : 1.5,
+      const lines = orbitTracks.filter(({family}) => enabled(family)).map(({points, family}) => ({
+        points: points.map(project), color: orbitColors[family], width: family === "gps" ? 1 : 1.8, guide: true,
       }));
-      if (zoom.value === "moon") lines.unshift({points: lunarArc.xyz_km.map(project), color: moonColor, width: 1.25});
-      lines.push({points: track.map(project), color: "#b48675", width: 1.4});
-      lines.push({points: [...track.slice(0, index + 1), asteroid].map(project), color: apophisColor, width: 2.2});
+      if (zoom.value === "moon") lines.unshift({points: moonTrack.map(project), color: moonColor, width: 1.25});
+      const index = Math.floor(minute - first);
+      lines.push({points: [asteroid, ...track.slice(index + 1)].map(project), color: "#b48675", width: 1.6});
+      lines.push({points: [...track.slice(0, index + 1), asteroid].map(project), color: apophisColor, width: 2.4});
       const asteroidMark = project(asteroid), moonMark = project(moon);
+      const radius = earthRadius * scale;
+      const hidden = ([x, y, depth]) => depth < 0 && Math.hypot(x - cx, y - cy) < radius;
+      const [ax, ay] = asteroidMark;
+      outside.hidden = ax >= 0 && ax <= width && ay >= 0 && ay <= height;
+      interactive.querySelector("[data-flyby-hidden]").hidden = !hidden(asteroidMark);
+      // In the edge-on preset both ends of this perpendicular lie in the image plane.
+      const measure = !flat && followEquator && enabled("geo") && outside.hidden && zoom.value !== "moon";
+      interactive.querySelector("[data-flyby-measure]").hidden = !measure;
+      if (measure) {
+        const nearest = asteroid.map((x, i) => (x - heightKm * equatorNormal[i]) * geo.radius_km / radialKm);
+        const target = project(nearest);
+        lines.push({points: [[ax, ay, 0], [target[0], target[1], 0]], color: "#364357", width: 1.5});
+      }
       const marks = [
         {point: moonMark, radius: Math.max(4, 1737.4 * scale), color: moonColor},
         {point: asteroidMark, radius: 5, color: apophisColor},
@@ -160,7 +237,7 @@
 
       function layer(front) {
         context.globalAlpha = front ? 1 : .45;
-        for (const line of lines) path(line.points, line.color, line.width, front);
+        for (const line of lines) path(line.points, line.color, line.width, front, line.guide);
         context.globalAlpha = 1;
         for (const entry of marks) {
           if ((entry.point[2] >= 0) === front) marker(entry.point, entry.radius, entry.color);
@@ -168,16 +245,34 @@
       }
 
       layer(false);
-      const radius = earthRadius * scale;
       circle(cx, cy, radius);
-      const shading = context.createRadialGradient(cx - radius * .3, cy - radius * .4, 0, cx, cy, radius);
-      shading.addColorStop(0, "#5489ae");
-      shading.addColorStop(1, earthColor);
-      context.fillStyle = shading;
+      context.fillStyle = earthColor;
       context.fill();
+      const disk = texture?.(Math.min(640, Math.ceil(2 * radius * density)),
+        axes.map(axis => equator.map(basis => dot(axis, basis))), greenwichAngle(jd));
+      interactive.querySelector("[data-flyby-credit]").hidden = !disk;
+      if (disk) {
+        context.drawImage(disk, cx - radius, cy - radius, 2 * radius, 2 * radius);
+        const rim = context.createRadialGradient(cx, cy, radius * .75, cx, cy, radius);
+        rim.addColorStop(0, "rgba(45, 122, 200, 0)");
+        rim.addColorStop(1, "rgba(151, 206, 253, .48)");
+        context.fillStyle = rim;
+        context.fill();
+      }
       layer(true);
 
-      if (zoom.value === "moon") {
+      if (outside.hidden && !hidden(asteroidMark)) {
+        const label = interactive.querySelector(".guide-asteroid").textContent;
+        context.font = "600 13px system-ui, sans-serif";
+        const x = Math.max(5, Math.min(ax + 9, width - context.measureText(label).width - 5));
+        const y = ay < 26 ? ay + 21 : ay - 10;
+        context.lineWidth = 3;
+        context.strokeStyle = "#fff";
+        context.strokeText(label, x, y);
+        context.fillStyle = "#943207";
+        context.fillText(label, x, y);
+      }
+      if (zoom.value === "moon" && !hidden(moonMark)) {
         context.font = "13px system-ui, sans-serif";
         context.fillStyle = moonColor;
         context.textAlign = moonMark[0] > width - 65 ? "right" : "left";
@@ -185,8 +280,6 @@
         context.fillText(interactive.querySelector(".guide-moon").textContent, moonMark[0], labelY);
         context.textAlign = "left";
       }
-      const [ax, ay] = asteroidMark;
-      outside.hidden = ax >= 0 && ax <= width && ay >= 0 && ay <= height;
       const barX = 14, barY = height - 19, barWidth = view.bar * scale;
       context.fillStyle = "#385067";
       context.fillRect(barX, barY, barWidth, 2);
@@ -215,8 +308,13 @@
     }
 
     function rotate(dx, dy) {
-      yaw += dx;
-      pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + dy));
+      setCamera(turn(camera, dx, dy));
+    }
+
+    function changeScale(direction) {
+      const i = zoom.selectedIndex + direction;
+      if (i < 0 || i >= zoom.options.length) return;
+      zoom.selectedIndex = i;
       draw();
     }
 
@@ -225,7 +323,10 @@
         pause();
         return;
       }
-      if (restart || minute >= last) minute = first;
+      if (restart || minute >= last) {
+        minute = first;
+        if (zoom.value === "near") zoom.value = "orbits";
+      }
       restart = false;
       playLabel.hidden = true;
       pauseLabel.hidden = false;
@@ -240,6 +341,7 @@
     });
     zoom.addEventListener("change", draw);
     mode.addEventListener("change", () => {
+      pointers.clear();
       canvas.dataset.mode = mode.value;
       interactive.querySelector(".flyby-camera").hidden = mode.value === "2d";
       draw();
@@ -254,32 +356,63 @@
       minute = 0;
       draw();
     });
-    interactive.querySelector("[data-flyby-camera]").addEventListener("click", () => {
-      yaw = defaultYaw;
-      pitch = defaultPitch;
+    for (const layer of layers) layer.addEventListener("change", draw);
+    function setCamera(axes, follow = false) {
+      followEquator = follow;
+      sideButton.setAttribute("aria-pressed", String(follow));
+      poleButton.setAttribute("aria-pressed", String(axes === equator && !follow));
+      camera = axes;
       draw();
+    }
+    interactive.querySelector("[data-flyby-camera]").addEventListener("click", () => setCamera(initial));
+    poleButton.addEventListener("click", () => setCamera(camera === equator && !followEquator ? initial : equator));
+    sideButton.addEventListener("click", () => {
+      if (!followEquator) {
+        if (zoom.value === "globe" || zoom.value === "moon" || !outside.hidden) zoom.value = "orbits";
+        layers.find(item => item.dataset.orbit === "geo").checked = true;
+      }
+      setCamera(initial, !followEquator);
     });
+    let pinch = 0;
+    function separation() {
+      const [[x, y], [a, b]] = pointers.values();
+      return Math.hypot(a - x, b - y);
+    }
     canvas.addEventListener("pointerdown", event => {
-      if (mode.value === "2d" || !event.isPrimary || event.button !== 0) return;
+      if (mode.value === "2d" || event.button !== 0 || pointers.size >= 2) return;
       canvas.setPointerCapture(event.pointerId);
-      pointer = [event.clientX, event.clientY];
+      pointers.set(event.pointerId, [event.clientX, event.clientY]);
+      if (pointers.size === 2) pinch = separation();
     });
     canvas.addEventListener("pointermove", event => {
-      if (!pointer || !canvas.hasPointerCapture(event.pointerId)) return;
-      const [x, y] = pointer;
-      pointer = [event.clientX, event.clientY];
-      rotate((event.clientX - x) * .012, (event.clientY - y) * .012);
+      if (!pointers.has(event.pointerId)) return;
+      const [x, y] = pointers.get(event.pointerId);
+      pointers.set(event.pointerId, [event.clientX, event.clientY]);
+      if (pointers.size === 2) {
+        const next = separation();
+        if (next > pinch * 1.35 || next < pinch / 1.35) {
+          changeScale(next > pinch ? -1 : 1);
+          pinch = next;
+        }
+        return;
+      }
+      const rate = Math.PI / Math.min(canvas.clientWidth, canvas.clientHeight);
+      rotate((event.clientX - x) * rate, (y - event.clientY) * rate);
     });
-    canvas.addEventListener("lostpointercapture", () => {
-      pointer = null;
-    });
+    for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      canvas.addEventListener(name, event => pointers.delete(event.pointerId));
+    }
     canvas.addEventListener("keydown", event => {
-      const directions = {ArrowLeft: [-.13, 0], ArrowRight: [.13, 0],
-        ArrowUp: [0, -.13], ArrowDown: [0, .13]};
-      const angles = directions[event.key];
-      if (!angles || mode.value === "2d") return;
+      if (mode.value === "2d") return;
+      const step = event.shiftKey ? .03 : .15;
+      const directions = {ArrowLeft: [-step, 0], ArrowRight: [step, 0],
+        ArrowUp: [0, step], ArrowDown: [0, -step]};
+      if (directions[event.key]) rotate(...directions[event.key]);
+      else if (event.key === "Home") setCamera(initial);
+      else if (event.key === "+" || event.key === "=") changeScale(-1);
+      else if (event.key === "-") changeScale(1);
+      else return;
       event.preventDefault();
-      rotate(...angles);
     });
     interactive.hidden = false;
     staticFigure.hidden = true;
