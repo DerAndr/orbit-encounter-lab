@@ -79,8 +79,13 @@
     <section class="shell section" id="latest" aria-labelledby="latest-title">
       <div class="latest-heading">
         <h2 id="latest-title" data-wave-text="latestTitle">Recent results</h2>
-        <a href="log.html#calculation-review"><time datetime="2026-12-11" data-wave-text="closeoutDate">11 December 2026</time></a>
+        <a href="log.html#encounter-accuracy"><time datetime="2026-12-14"><span lang="en" data-lab-log-lang>14 December 2026</span>
+    <span lang="ru" data-lab-log-lang hidden>14 декабря 2026 года</span>
+    <span lang="de" data-lab-log-lang hidden>14. Dezember 2026</span></time></a>
       </div>
+      <p><a href="methods.html#step-comparison"><span lang="en" data-lab-log-lang>How much does the integration step change the result?</span>
+    <span lang="ru" data-lab-log-lang hidden>Как шаг интегрирования влияет на результат?</span>
+    <span lang="de" data-lab-log-lang hidden>Wie stark beeinflusst die Schrittweite das Ergebnis?</span></a></p>
       <ul class="study-index research-index">
         <li><h3><a href="apophis.html#overview" data-wave-text="yorpReviewTitle">Apophis thermal sensitivity</a></h3><p data-wave-text="objectApophisFinding">The nonlinear radar-shape model gave 5.76% narrowing of the 2036 distance interval at a fixed orbit on the fine grid. The coarse calculation gave 0.50% widening.</p></li>
         <li><h3><a href="calculations.html#asteroid-review" data-wave-text="asteroidReview">Reviewed asteroid results</a></h3><p data-wave-text="releaseAsteroidShort">The strict 2024 YR4 repeat and the 117-propagation return searches for 2013 GM3 and 2026 OS.</p><p><a href="optical.html" data-wave-text="opticalTitle">Optical orbit prediction</a></p></li>
@@ -2897,6 +2902,79 @@ if __name__ == &quot;__main__&quot;:
   <span lang="ru" data-lab-log-lang hidden>Математический аппарат</span>
   <span lang="de" data-lab-log-lang hidden>Mathematische Formulierung</span>
 </h2>
+<div class="formula-row" id="distance-variation">
+  <div>
+    <h3><span lang="en" data-lab-log-lang>Why a shift in time can leave distance unchanged</span>
+    <span lang="ru" data-lab-log-lang hidden>Почему сдвиг момента сближения может не изменить расстояние</span>
+    <span lang="de" data-lab-log-lang hidden>Warum sich der Zeitpunkt der größten Annäherung verschieben kann, ohne dass sich der Abstand ändert</span></h3>
+    <p><span lang="en" data-lab-log-lang>Let r be the asteroid’s position relative to Earth’s center and v its relative velocity. At a smooth interior minimum of the distance, r and v are perpendicular. A small shift along the path can change the time of closest approach while leaving the distance unchanged to first order.</span>
+    <span lang="ru" data-lab-log-lang hidden>Пусть r — геоцентрический радиус-вектор астероида, а v — его скорость относительно Земли. В точке гладкого минимума расстояния внутри интервала векторы r и v перпендикулярны. При малом смещении вдоль траектории момент сближения может измениться, а расстояние в первом приближении останется прежним.</span>
+    <span lang="de" data-lab-log-lang hidden>Der Vektor r beschreibt die geozentrische Position des Asteroiden, v seine Geschwindigkeit relativ zur Erde. An einem glatten Minimum des Abstands im Inneren des Zeitintervalls stehen r und v senkrecht aufeinander. Eine kleine Verschiebung entlang der Bahn kann den Zeitpunkt der größten Annäherung verschieben, während der Abstand in erster Ordnung gleich bleibt.</span></p>
+  </div>
+  <div>
+    <div class="equation">
+      <math display="block"><mrow><mi>d</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>‖</mo><mi mathvariant="bold">r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>‖</mo></mrow></math>
+      <math display="block"><mrow><mi mathvariant="bold">r</mi><mo>(</mo><msub><mi>t</mi><mo>∗</mo></msub><mo>)</mo><mo>·</mo><mi mathvariant="bold">v</mi><mo>(</mo><msub><mi>t</mi><mo>∗</mo></msub><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>
+      <math display="block"><mrow><mi>δ</mi><msub><mi>d</mi><mi>min</mi></msub><mo>=</mo><mfrac><mrow><mi mathvariant="bold">r</mi><mo>(</mo><msub><mi>t</mi><mo>∗</mo></msub><mo>)</mo></mrow><msub><mi>d</mi><mi>min</mi></msub></mfrac><mo>·</mo><mi>δ</mi><mi mathvariant="bold">r</mi><mo>(</mo><msub><mi>t</mi><mo>∗</mo></msub><mo>)</mo></mrow></math>
+    </div>
+    <p><span lang="en" data-lab-log-lang>For a unique, nondegenerate minimum at t* with positive distance, only the radial component of the relative position change enters the first-order change in distance. If two minima compete, compare both and check the endpoints of the time interval.</span>
+    <span lang="ru" data-lab-log-lang hidden>Если минимум внутри интервала единственный, невырожденный и расстояние в момент t* положительно, то в первом приближении изменение расстояния определяется радиальной составляющей смещения. При двух близких по величине минимумах необходимо сравнить оба и проверить расстояния на концах интервала.</span>
+    <span lang="de" data-lab-log-lang hidden>Ist das Minimum bei t* eindeutig und nicht entartet und der Abstand dort positiv, so trägt in erster Ordnung nur die radiale Komponente der Positionsänderung zur Abstandsänderung bei. Bei zwei ähnlich tiefen Minima sind beide sowie die Randwerte des Zeitintervalls zu prüfen.</span></p>
+  </div>
+</div>
+<div class="formula-row" id="step-comparison">
+  <div>
+    <h3><span lang="en" data-lab-log-lang>Apophis with two different step sizes</span>
+    <span lang="ru" data-lab-log-lang hidden>Расчёт сближения Апофиса с двумя значениями шага</span>
+    <span lang="de" data-lab-log-lang hidden>Apophis mit zwei verschiedenen Schrittweiten</span></h3>
+    <p><span lang="en" data-lab-log-lang>We compared the minimum geocentric distance for Apophis on March 27, 2036, for two fixed steps, 45 and 22.5 minutes. Each run locates its own minimum. The table gives the finer result minus the coarser one, in millimeters.</span>
+    <span lang="ru" data-lab-log-lang hidden>Для сближения Апофиса с Землёй 27 марта 2036 года сопоставлены расчёты с постоянным шагом 45 и 22,5 мин. В каждом расчёте минимум геоцентрического расстояния найден отдельно. Из результата с меньшим шагом вычтен результат с бо́льшим. Разность дана в миллиметрах.</span>
+    <span lang="de" data-lab-log-lang hidden>Für die Erdbegegnung von Apophis am 27. März 2036 wurde der kleinste geozentrische Abstand mit festen Schrittweiten von 45 und 22,5 Minuten berechnet. Jeder Lauf bestimmt sein eigenes Minimum. Die Tabelle zeigt das Ergebnis des feineren Laufs abzüglich des gröberen in Millimetern.</span></p>
+    <p><span lang="en" data-lab-log-lang>The calculation uses a reconstruction of a 27th-order Everhart-type implicit collocation scheme with 14 left Gauss–Radau nodes. The first comparison includes the 2029 flyby. In the second, both runs start the comparison from the same state after the flyby.</span>
+    <span lang="ru" data-lab-log-lang hidden>В реконструкции метода Эверхарта применена неявная коллокационная схема 27-го порядка с 14 узлами Гаусса — Радо, включая левый конец шага. В первом случае шаг уменьшен до сближения 2029 года. Во втором случае после пролёта оба расчёта продолжены из одного и того же вектора состояния.</span>
+    <span lang="de" data-lab-log-lang hidden>Die Rekonstruktion des Everhart-Verfahrens verwendet eine implizite Kollokation 27. Ordnung mit 14 linksseitigen Gauß–Radau-Knoten. Der erste Vergleich umfasst den Vorbeiflug 2029. Im zweiten gehen beide Rechnungen nach dem Vorbeiflug vom selben Zustandsvektor aus.</span></p>
+    <p class="caption"><span lang="en" data-lab-log-lang>The reconstruction and the IAS15 runs both use ASSIST to evaluate forces. Agreement between them cannot rule out a shared error in the force model.</span>
+    <span lang="ru" data-lab-log-lang hidden>В этой реализации и в расчётах с IAS15 силы вычисляются с помощью ASSIST. При согласии результатов общая ошибка в модели сил всё же возможна.</span>
+    <span lang="de" data-lab-log-lang hidden>Sowohl die Rekonstruktion als auch die IAS15-Rechnungen nutzen ASSIST zur Kraftberechnung. Übereinstimmung schließt einen gemeinsamen Fehler im Kraftmodell nicht aus.</span></p>
+  </div>
+  <div>
+    <div class="equation">
+      <math display="block"><mrow><mi>Δ</mi><mi>d</mi><mo>=</mo><msub><mi>d</mi><mi>min</mi></msub><mo>(</mo><mi>h</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>−</mo><msub><mi>d</mi><mi>min</mi></msub><mo>(</mo><mi>h</mi><mo>)</mo></mrow></math>
+    </div>
+    <table aria-labelledby="step-table-title">
+      <thead><tr><th scope="col" id="step-table-title"><span lang="en" data-lab-log-lang>Step halved from (TDB)</span>
+    <span lang="ru" data-lab-log-lang hidden>Начало пересчёта (TDB)</span>
+    <span lang="de" data-lab-log-lang hidden>Schrittweite halbiert ab (TDB)</span></th><th scope="col"><span lang="en" data-lab-log-lang>Δd (mm)</span>
+    <span lang="ru" data-lab-log-lang hidden>Δd (мм)</span>
+    <span lang="de" data-lab-log-lang hidden>Δd (mm)</span></th></tr></thead>
+      <tbody>
+        <tr><td><time datetime="2028-11-25"><span lang="en" data-lab-log-lang>November 25, 2028</span>
+    <span lang="ru" data-lab-log-lang hidden>25 ноября 2028 года</span>
+    <span lang="de" data-lab-log-lang hidden>25. November 2028</span></time></td><td><span lang="en" data-lab-log-lang>+162.899</span>
+    <span lang="ru" data-lab-log-lang hidden>+162,899</span>
+    <span lang="de" data-lab-log-lang hidden>+162,899</span></td></tr>
+        <tr><td><time datetime="2029-04-20"><span lang="en" data-lab-log-lang>April 20, 2029</span>
+    <span lang="ru" data-lab-log-lang hidden>20 апреля 2029 года</span>
+    <span lang="de" data-lab-log-lang hidden>20. April 2029</span></time></td><td><span lang="en" data-lab-log-lang>+0.238</span>
+    <span lang="ru" data-lab-log-lang hidden>+0,238</span>
+    <span lang="de" data-lab-log-lang hidden>+0,238</span></td></tr>
+      </tbody>
+    </table>
+    <p><span lang="en" data-lab-log-lang>Each difference measures sensitivity to the step size over the specified arc. Neither gives the absolute error of the predicted distance.</span>
+    <span lang="ru" data-lab-log-lang hidden>Разности характеризуют чувствительность результата к шагу на выбранной дуге. По ним нельзя определить абсолютную погрешность прогноза расстояния.</span>
+    <span lang="de" data-lab-log-lang hidden>Die Differenzen zeigen, wie empfindlich das Ergebnis auf die Schrittweite im jeweiligen Bahnbogen reagiert. Der absolute Fehler der Abstandsprognose lässt sich daraus nicht ableiten.</span></p>
+    <p class="caption"><span lang="en" data-lab-log-lang>Archived comparisons (JSON)</span>
+    <span lang="ru" data-lab-log-lang hidden>Данные расчётов (JSON)</span>
+    <span lang="de" data-lab-log-lang hidden>Archivierte Vergleiche (JSON)</span> · <a href="data/everhart27_clock_benchmark.json"><span lang="en" data-lab-log-lang>Including the flyby</span>
+    <span lang="ru" data-lab-log-lang hidden>С учётом пролёта</span>
+    <span lang="de" data-lab-log-lang hidden>Mit Vorbeiflug</span></a> · <a href="data/everhart27_postflyby.json"><span lang="en" data-lab-log-lang>After the flyby</span>
+    <span lang="ru" data-lab-log-lang hidden>После пролёта</span>
+    <span lang="de" data-lab-log-lang hidden>Nach dem Vorbeiflug</span></a></p>
+  </div>
+</div>
+<h3><span lang="en" data-lab-log-lang>Statistical measures for ensembles of trajectories</span>
+    <span lang="ru" data-lab-log-lang hidden>Статистические оценки для ансамблей траекторий</span>
+    <span lang="de" data-lab-log-lang hidden>Statistische Größen für Bahnensembles</span></h3>
 <p class="lead">
   <span lang="en" data-lab-log-lang>Mathematical estimators and dynamical relations used in the ensemble studies above. Here Aᵢ, Bᵢ ∈ {0, 1} denote the impact indicators under baseline and perturbed models, wᵢ = p(zᵢ)/q(zᵢ) is the likelihood-ratio weight of virtual asteroid i drawn from proposal density q relative to target density p, and N is the ensemble size.</span>
   <span lang="ru" data-lab-log-lang hidden>Основные расчётные соотношения, введённые в описанных исследованиях. Здесь A, B ∈ {0, 1} — индикаторы соударения одной и той же модельной траектории в двух сравниваемых моделях, w = p/q — отношение правдоподобия для реализации из вспомогательного распределения q при целевой плотности начальных ошибок p, N — объём ансамбля.</span>
@@ -3976,6 +4054,74 @@ if __name__ == &quot;__main__&quot;:
         <span lang="de" data-lab-log-lang hidden>Laborjournal</span>
       </h2>
       <ol class="lab-log-list" role="list">
+        <li id="encounter-accuracy">
+          <article>
+            <p class="caption"><time datetime="2026-12-14"><span lang="en" data-lab-log-lang>14 December 2026</span>
+    <span lang="ru" data-lab-log-lang hidden>14 декабря 2026 года</span>
+    <span lang="de" data-lab-log-lang hidden>14. Dezember 2026</span></time></p>
+            <h3><span lang="en" data-lab-log-lang>Checking the closest approach of Apophis</span>
+    <span lang="ru" data-lab-log-lang hidden>Проверка расчёта сближения Апофиса с Землёй</span>
+    <span lang="de" data-lab-log-lang hidden>Überprüfung der Erdbegegnung von Apophis</span></h3>
+            <p><span lang="en" data-lab-log-lang>Halving the step from November 2028 increased the computed minimum Earth distance in March 2036 by about 16.3 cm. Starting the same change after the April 2029 flyby gave an increase of just 0.238 mm. The new comparison uses archived runs with different starting dates for refinement.</span>
+    <span lang="ru" data-lab-log-lang hidden>При уменьшении шага вдвое с ноября 2028 года расчётное минимальное расстояние в марте 2036 года увеличилось примерно на 16,3 см. При таком же уменьшении шага после пролёта в апреле 2029 года разность составила всего +0,238 мм. Сопоставлены архивные расчёты с разными датами перехода на меньший шаг.</span>
+    <span lang="de" data-lab-log-lang hidden>Bei halbierter Schrittweite ab November 2028 stieg der berechnete Mindestabstand zur Erde im März 2036 um etwa 16,3 cm. Begann die Halbierung erst nach dem Vorbeiflug im April 2029, betrug der Anstieg nur 0,238 mm. Der Vergleich beruht auf archivierten Rechnungen mit unterschiedlichen Startzeitpunkten der Verfeinerung.</span></p>
+            <p><a href="methods.html#distance-variation"><span lang="en" data-lab-log-lang>Distance, time, and step size</span>
+    <span lang="ru" data-lab-log-lang hidden>Расстояние, время и шаг интегрирования</span>
+    <span lang="de" data-lab-log-lang hidden>Abstand, Zeitpunkt und Schrittweite</span></a></p>
+          </article>
+        </li>
+        <li id="stage-recording">
+          <article>
+            <p class="caption"><time datetime="2026-12-13"><span lang="en" data-lab-log-lang>13 December 2026</span>
+    <span lang="ru" data-lab-log-lang hidden>13 декабря 2026 года</span>
+    <span lang="de" data-lab-log-lang hidden>13. Dezember 2026</span></time></p>
+            <h3><span lang="en" data-lab-log-lang>What the IAS15 recording test measured</span>
+    <span lang="ru" data-lab-log-lang hidden>Проверка записи промежуточных вычислений IAS15</span>
+    <span lang="de" data-lab-log-lang hidden>Was die Aufzeichnung der IAS15-Stufen zeigt</span></h3>
+            <p><span lang="en" data-lab-log-lang>With gravity disabled and a prescribed force, we recorded 252 internal stage evaluations in two REBOUND 4.5.0 tests, including a rejected step and its retry. The observed force calls and accepted step outputs matched the unmodified solver bit for bit. These tests leave the cause of the Apophis discrepancy open.</span>
+    <span lang="ru" data-lab-log-lang hidden>В двух тестах REBOUND 4.5.0 с заданной силой и отключённой гравитацией записаны 252 вычисления на внутренних стадиях интегратора, включая отклонённую попытку шага и повторную попытку. Зарегистрированные параметры вычисления силы и результаты принятых шагов побитно совпали с данными исходной программы. Причина расхождения в расчётах для Апофиса остаётся открытой.</span>
+    <span lang="de" data-lab-log-lang hidden>In zwei Tests mit REBOUND 4.5.0, vorgegebener Kraft und abgeschalteter Gravitation wurden 252 interne Stufenauswertungen aufgezeichnet, einschließlich eines verworfenen Schritts und seiner Wiederholung. Die erfassten Kraftauswertungen und die Ergebnisse der akzeptierten Schritte stimmten bitgenau mit dem unveränderten Programm überein. Die Ursache der Abweichung bei Apophis bleibt offen.</span></p>
+            <p><a href="methods.html#apophis-clock"><span lang="en" data-lab-log-lang>Apophis timing comparison</span>
+    <span lang="ru" data-lab-log-lang hidden>Сравнение способов отсчёта времени для Апофиса</span>
+    <span lang="de" data-lab-log-lang hidden>Zeitdarstellung bei der Berechnung der Apophis-Bahn</span></a></p>
+          </article>
+        </li>
+        <li id="orbital-views">
+          <article>
+            <p class="caption"><time datetime="2026-12-13"><span lang="en" data-lab-log-lang>13 December 2026</span>
+    <span lang="ru" data-lab-log-lang hidden>13 декабря 2026 года</span>
+    <span lang="de" data-lab-log-lang hidden>13. Dezember 2026</span></time></p>
+            <h3><span lang="en" data-lab-log-lang>New views of the flyby and satellite orbits</span>
+    <span lang="ru" data-lab-log-lang hidden>Пролёт Апофиса и орбиты спутников</span>
+    <span lang="de" data-lab-log-lang hidden>Neue Ansichten des Vorbeiflugs und der Satellitenbahnen</span></h3>
+            <p><span lang="en" data-lab-log-lang>Rotate the Earth or look down the polar axis to see why crossing the geostationary radius does not mean crossing the geostationary orbit. The satellite view identifies the selected object and shows its orbit at the stated epoch.</span>
+    <span lang="ru" data-lab-log-lang hidden>Поворот Земли и вид со стороны полюса помогают понять, почему пересечение сферы геостационарного радиуса ещё не означает пересечения геостационарной орбиты. На схеме спутников выделены выбранный объект и его орбита на указанную эпоху.</span>
+    <span lang="de" data-lab-log-lang hidden>Die drehbare Erde und der Blick entlang der Polachse zeigen, warum ein Asteroid den geostationären Radius unterschreiten kann, ohne die geostationäre Kreisbahn zu kreuzen. Die Satellitenansicht hebt das gewählte Objekt und seine Bahn zur angegebenen Epoche hervor.</span></p>
+            <p><a href="index.html#orbit-scales"><span lang="en" data-lab-log-lang>Explore the flyby</span>
+    <span lang="ru" data-lab-log-lang hidden>Пролёт Апофиса</span>
+    <span lang="de" data-lab-log-lang hidden>Zum Vorbeiflug</span></a> · <a href="index.html#satellite-snapshot"><span lang="en" data-lab-log-lang>Satellite positions</span>
+    <span lang="ru" data-lab-log-lang hidden>Положения спутников</span>
+    <span lang="de" data-lab-log-lang hidden>Satellitenpositionen</span></a></p>
+          </article>
+        </li>
+        <li id="radar-and-bounds">
+          <article>
+            <p class="caption"><time datetime="2026-12-13"><span lang="en" data-lab-log-lang>December 12–13, 2026</span>
+    <span lang="ru" data-lab-log-lang hidden>12–13 декабря 2026 года</span>
+    <span lang="de" data-lab-log-lang hidden>12.–13. Dezember 2026</span></time></p>
+            <h3><span lang="en" data-lab-log-lang>Radar measurements and Bernstein bounds</span>
+    <span lang="ru" data-lab-log-lang hidden>Радиолокационные измерения и оценки в базисе Бернштейна</span>
+    <span lang="de" data-lab-log-lang hidden>Radarmessungen und Bernstein-Schranken</span></h3>
+            <p><span lang="en" data-lab-log-lang>The two-way radar comparison remains provisional. A worked example shows how Bernstein coefficients bound a fitted polynomial inside a cell. The bound applies to the fit. Checking the trajectory requires a separate calculation.</span>
+    <span lang="ru" data-lab-log-lang hidden>Результаты сопоставления двусторонних радиолокационных измерений остаются предварительными. На примере показано, как по коэффициентам Бернштейна ограничить значения аппроксимирующего полинома в ячейке. Для самой траектории требуется отдельная проверка.</span>
+    <span lang="de" data-lab-log-lang hidden>Der Vergleich der Zweiweg-Radarmessungen ist vorläufig. Ein Rechenbeispiel zeigt, wie Bernstein-Koeffizienten die Werte eines Näherungspolynoms innerhalb einer Zelle begrenzen. Die Bahn selbst muss gesondert geprüft werden.</span></p>
+            <p><a href="archive.html#two-way-radar-update"><span lang="en" data-lab-log-lang>Two-way radar comparison</span>
+    <span lang="ru" data-lab-log-lang hidden>Сравнение радиолокационных данных</span>
+    <span lang="de" data-lab-log-lang hidden>Vergleich der Radardaten</span></a> · <a href="archive.html#d4-example"><span lang="en" data-lab-log-lang>Bernstein example</span>
+    <span lang="ru" data-lab-log-lang hidden>Пример с полиномом Бернштейна</span>
+    <span lang="de" data-lab-log-lang hidden>Bernstein-Beispiel</span></a></p>
+          </article>
+        </li>
         <li id="calculation-review">
           <article>
             <p class="caption"><time datetime="2026-12-11" data-wave-text="closeoutDate">11 December 2026</time></p>
@@ -4469,7 +4615,7 @@ if __name__ == &quot;__main__&quot;:
           <span lang="en" data-lab-log-lang>Site version</span>
           <span lang="ru" data-lab-log-lang hidden>Версия сайта</span>
           <span lang="de" data-lab-log-lang hidden>Website-Version</span>
-          <data value="1.13.0">1.13.0</data>
+          <data value="1.14.0">1.14.0</data>
         </summary>
         <p>
           <span lang="en" data-lab-log-lang>English is the source edition. Translations are updated after changes to the English text.</span>
@@ -4499,18 +4645,18 @@ if __name__ == &quot;__main__&quot;:
           <tbody>
             <tr data-edition="en">
               <th scope="row"><span data-wave-text="optionEn">English</span></th>
-              <td><data value="17">17</data></td>
-              <td><data value="17">17</data></td>
+              <td><data value="18">18</data></td>
+              <td><data value="18">18</data></td>
             </tr>
             <tr data-edition="ru">
               <th scope="row"><span data-wave-text="optionRu">Russian</span></th>
-              <td><data value="17">17</data></td>
-              <td><data value="17">17</data></td>
+              <td><data value="18">18</data></td>
+              <td><data value="18">18</data></td>
             </tr>
             <tr data-edition="de">
               <th scope="row"><span data-wave-text="optionDe">German</span></th>
-              <td><data value="17">17</data></td>
-              <td><data value="17">17</data></td>
+              <td><data value="18">18</data></td>
+              <td><data value="18">18</data></td>
             </tr>
           </tbody>
         </table>

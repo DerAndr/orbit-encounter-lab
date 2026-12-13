@@ -18,7 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 LOG_COPY_EN = (
     "Lab log",
     "News",
-    "Asteroid and satellite calculation review",
+    "Checking the closest approach of Apophis",
 )
 SECTIONS_EN = {
     "turnover": "Force-model sensitivity of impact ensembles",
@@ -27,7 +27,7 @@ SECTIONS_EN = {
     "flow": "Calculation flow",
 }
 LANGS = ("en", "ru", "de")
-LOG_ROWS = 15
+LOG_ROWS = 19
 TRACE = "**/data/apophis-clock-trace.json*"
 MODE_RESULTS = "**/data/ias15_modes_strict_result.json*"
 
@@ -259,10 +259,10 @@ class SiteTest(unittest.TestCase):
         lead = rows.first.get_by_role("heading", level=3)
         expect(lead).to_be_visible()
         expect(lead).to_have_text({
-            "en": "Asteroid and satellite calculation review",
+            "en": "Checking the closest approach of Apophis",
             "ru": re.compile(r"[\u0400-\u052f]"),
-            "de": "Pr\u00fcfung der Asteroiden- und Satellitenrechnungen",
-        }[lang])
+            "de": "\u00dcberpr\u00fcfung der Erdbegegnung von Apophis",
+        }[lang], use_inner_text=True)
         if lang == "en":
             title, nav, first = LOG_COPY_EN
             expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
@@ -303,7 +303,7 @@ class SiteTest(unittest.TestCase):
             expect(cell.locator(f"[lang='{lang}']")).to_be_visible()
             self.assertEqual(cell.inner_text().strip().replace(",", ".").replace("−", "-"), value)
         expect(update.locator("a[href='data/wave2-studies-two-way.json']:visible")).to_have_count(1)
-        expect(page.locator("#math .formula-row:visible")).to_have_count(12)
+        expect(page.locator("#math .formula-row:visible")).to_have_count(14)
         expect(page.locator("#math math")).not_to_have_count(0)
         expect(page.locator("#flow .flow-diagram svg:visible")).to_have_count(1)
         expect(page.locator("#flow table:visible")).to_have_count(1)
@@ -365,7 +365,7 @@ class SiteTest(unittest.TestCase):
         self.visit(page, "en", "site-release")
         release = page.locator("#site-release")
         expect(release.locator("summary data")).to_have_attribute("value", re.compile(r"^\d+\.\d+\.\d+$"))
-        expect(release.locator("summary data")).to_have_text("1.13.0")
+        expect(release.locator("summary data")).to_have_text("1.14.0")
         release.locator("summary").click()
         rows = release.locator("tbody tr")
         expect(rows).to_have_count(3)
@@ -378,7 +378,7 @@ class SiteTest(unittest.TestCase):
             for value, number in zip(values.all(), numbers):
                 expect(value).to_have_attribute("value", number)
             revision, source = map(int, numbers)
-            self.assertEqual((revision, source), (17, 17))
+            self.assertEqual((revision, source), (18, 18))
             self.assertEqual(source, english)
 
     def test_german_terminology_and_version_label(self):
@@ -421,6 +421,32 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(archive["schema_version"], 2)
         self.assertEqual(archive["radar_identity"]["model"], "two-way-geometric")
         self.assertEqual(archive["radar_identity"]["review_status"], "review_required")
+
+    def test_minimum_distance_comparison_against_archives(self):
+        page = self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        for lang in LANGS:
+            with self.subTest(lang=lang):
+                page.goto(f"{self.base_url}log.html?lang={lang}")
+                page.locator("#encounter-accuracy a").click()
+                expect(page).to_have_url(re.compile(rf"methods\.html\?lang={lang}#distance-variation$"))
+                expect(page.locator("#distance-variation math")).to_have_count(3)
+                study = page.locator("#step-comparison")
+                expect(study.locator("h3 span:visible")).to_have_attribute("lang", lang)
+                expect(study.locator("tbody tr")).to_have_count(2)
+                self.assertEqual(study.locator("time").evaluate_all(
+                    "nodes => nodes.map(n => n.dateTime)"), ["2028-11-25", "2029-04-20"])
+                self.assertTrue(study.evaluate("el => el.scrollWidth <= el.clientWidth"))
+                archives = [page.request.get(self.base_url + a.get_attribute("href")).json()
+                            for a in study.locator("a").all()]
+                early = archives[0]["objects"]["Apophis"]["refinement_pairs"]["local/J2000"]
+                late = archives[1]["minus_fixed_45min"]["fixed_22_5min"]
+                # The first archive stores coarse minus fine. Show fine minus coarse in mm.
+                values = (-early["split_time_encounters"][-1]["distance_m"] * 1000,
+                          late["encounters"][-1]["distance_m"] * 1000)
+                for cell, value in zip(study.locator("tbody td:last-child").all(), values, strict=True):
+                    expected = f"{value:+.3f}"
+                    self.assertEqual(cell.inner_text().strip(), expected if lang == "en"
+                                     else expected.replace(".", ","))
 
     def test_log_direct_links_and_language_switch(self):
         page = self.page()
@@ -773,7 +799,7 @@ class SiteTest(unittest.TestCase):
         for lang, lunar_distance in (("en", "384,400"), ("ru", "384 400"), ("de", "384.400")):
             self.visit(page, lang, "latest")
             update = page.locator("#latest")
-            expect(update.locator("time")).to_have_attribute("datetime", "2026-12-11")
+            expect(update.locator("time")).to_have_attribute("datetime", "2026-12-14")
             self.assertTrue(update.evaluate(
                 """element => Boolean(element.compareDocumentPosition(
                     document.getElementById("asteroid-carousel")
