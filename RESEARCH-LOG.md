@@ -115,3 +115,7 @@ The transitions compare sets of forces. They cannot isolate Earth's quadrupole o
 - Roa, J., Farnocchia, D., & Chesley, S. R. (2021). A novel approach to asteroid impact monitoring. *The Astronomical Journal*, 162(6), 277. https://doi.org/10.3847/1538-3881/ac193f
 - Vavilov, D. E., & Hestroffer, D. (2025). Semilinear and Monte Carlo methods for asteroid impact monitoring. *Astronomy & Astrophysics*, 693, A195. https://doi.org/10.1051/0004-6361/202449310
 - Vereš, P., Farnocchia, D., Chesley, S. R., & Chamberlin, A. B. (2017). Statistical analysis of astrometric errors for the most productive asteroid surveys. *Icarus*, 296, 139–149. https://doi.org/10.1016/j.icarus.2017.05.021
+
+### 2026-12-19 - Bernstein screening and six-asteroid proposal comparisons
+
+The [comparative report](studies/bernstein-six-asteroids/REPORT.md), [Russian edition](studies/bernstein-six-asteroids/REPORT-RU.md), and [aggregate evidence](studies/bernstein-six-asteroids/evidence.json) distinguish the closed same-draw screen from conditional proposal-sampling results. Outcomes vary by historical workload and cost allocation. No general speed advantage or present-day hazard inference follows.

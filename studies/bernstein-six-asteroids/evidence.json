@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "source_revision": "dd805d9fdaa563a4ba301f40d4ca7b315808786e",
+  "description": "Accepted aggregate results. No individual trajectory records.",
+  "cases": {
+    "APO-P4": {
+      "protocol": "APO-P4 rev1",
+      "decision": "refute",
+      "comparisons": {
+        "CPU": {
+          "B_over_width_ratio": 0.17698531433130568,
+          "B_over_width_with_fit": 0.18819719313530286,
+          "bootstrap_ci95": [
+            0.11028818592377661,
+            0.34059898156023044
+          ],
+          "bootstrap_resamples": 2000,
+          "bootstrap_seed": 15012692
+        },
+        "GPU": {
+          "B_over_width_ratio": 0.2161161734357544,
+          "B_over_width_with_fit": 0.20965077450966876,
+          "bootstrap_ci95": [
+            0.13467253374706475,
+            0.41590427346486286
+          ],
+          "bootstrap_resamples": 2000,
+          "bootstrap_seed": 15012692
+        }
+      },
+      "summaries": {
+        "B": {
+          "CPU": {
+            "hits": 3275,
+            "n": 4096,
+            "outside_B_estimate": 0.0,
+            "outside_B_hits": 0,
+            "outside_width_estimate": 1.1829859026145546e-06,
+            "outside_width_hits": 239,
+            "p": 1.1100351705202231e-05,
+            "propagation_seconds": 14.75855880000745,
+            "se": 1.2115562919700502e-07,
+            "total_seconds": 15.413902799974982
+          },
+          "GPU": {
+            "hits": 3275,
+            "n": 4096,
+            "outside_B_estimate": 0.0,
+            "outside_B_hits": 0,
+            "outside_width_estimate": 1.1829859026145546e-06,
+            "outside_width_hits": 239,
+            "p": 1.1100351705202231e-05,
+            "propagation_seconds": 3.386042099999031,
+            "se": 1.2115562919700502e-07,
+            "total_seconds": 4.041386099966564
+          }
+        },
+        "width": {
+          "CPU": {
+            "hits": 3488,
+            "n": 4096,
+            "outside_B_estimate": 0.0,
+            "outside_B_hits": 0,
+            "outside_width_estimate": 1.0253310375306992e-06,
+            "outside_width_hits": 19,
+            "p": 1.0860311569542821e-05,
+            "propagation_seconds": 17.42585020000115,
+            "se": 2.6610771350662047e-07,
+            "total_seconds": 18.052928100005797
+          },
+          "GPU": {
+            "hits": 3488,
+            "n": 4096,
+            "outside_B_estimate": 0.0,
+            "outside_B_hits": 0,
+            "outside_width_estimate": 1.0253310375306992e-06,
+            "outside_width_hits": 19,
+            "p": 1.0860311569542821e-05,
+            "propagation_seconds": 3.2492038999916986,
+            "se": 2.6610771350662047e-07,
+            "total_seconds": 3.8762817999963453
+          }
+        }
+      }
+    },
+    "OS-P1": {
+      "protocol": "OS-P1 rev1",
+      "decision": "inconclusive",
+      "comparisons": {
+        "CPU": {
+          "B_over_width_marginal": 0.7445726777323459,
+          "B_over_width_ratio": 0.7095211642602136,
+          "bootstrap_ci95": [
+            0.35941335348759523,
+            1.564730013944539
+          ]
+        },
+        "GPU": {
+          "B_over_width_marginal": 0.7437959301276611,
+          "B_over_width_ratio": 0.7010193146997912,
+          "bootstrap_ci95": [
+            0.3551066767945265,
+            1.5459806096260582
+          ]
+        }
+      },
+      "summaries": {
+        "B": {
+          "CPU": {
+            "hits": 3051,
+            "marginal_seconds": 9.821727200003807,
+            "n": 4096,
+            "outside_B_estimate": 7.108384821361401e-07,
+            "outside_B_hits": 3,
+            "outside_width_estimate": 8.716961357431726e-07,
+            "outside_width_hits": 9,
+            "p": 4.746124106990041e-05,
+            "propagation_seconds": 9.74922600001446,
+            "se": 5.993852713834844e-07,
+            "total_seconds": 26.74356299999985
+          },
+          "GPU": {
+            "hits": 3051,
+            "marginal_seconds": 4.417593999998644,
+            "n": 4096,
+            "outside_B_estimate": 7.108384821361401e-07,
+            "outside_B_hits": 3,
+            "outside_width_estimate": 8.716961357431726e-07,
+            "outside_width_hits": 9,
+            "p": 4.746124106990041e-05,
+            "propagation_seconds": 4.345092800009297,
+            "se": 5.993852713834844e-07,
+            "total_seconds": 21.339429799994686
+          }
+        },
+        "width": {
+          "CPU": {
+            "hits": 3489,
+            "marginal_seconds": 9.110428500018315,
+            "n": 4096,
+            "outside_B_estimate": 7.108384821361401e-07,
+            "outside_B_hits": 3,
+            "outside_width_estimate": 1.4469605792112362e-06,
+            "outside_width_hits": 5,
+            "p": 4.801947859478594e-05,
+            "propagation_seconds": 9.066706700017676,
+            "se": 7.212354264048531e-07,
+            "total_seconds": 26.032264300014358
+          },
+          "GPU": {
+            "hits": 3489,
+            "marginal_seconds": 4.101946900016628,
+            "n": 4096,
+            "outside_B_estimate": 7.108384821361401e-07,
+            "outside_B_hits": 3,
+            "outside_width_estimate": 1.4469605792112362e-06,
+            "outside_width_hits": 5,
+            "p": 4.801947859478594e-05,
+            "propagation_seconds": 4.058225100015989,
+            "se": 7.212354264048531e-07,
+            "total_seconds": 21.02378270001267
+          }
+        }
+      }
+    },
+    "GM3-A1": {
+      "protocol": "GM3-A1 rev1",
+      "decision": "refute",
+      "comparisons": {
+        "CPU": {
+          "adaptive_over_fixed_marginal": 2.600410784424595,
+          "adaptive_over_fixed_ratio": 2.5981623600201194,
+          "bootstrap_ci95": [
+            1.786844158783888,
+            4.467441612351675
+          ],
+          "marginal_ci95": [
+            1.7883904763179375,
+            4.471307692817373
+          ],
+          "ratio_with_prior_calibration": 2.5544941654426583
+        },
+        "GPU": {
+          "adaptive_over_fixed_marginal": 2.4049010360165686,
+          "adaptive_over_fixed_ratio": 2.406161633906901,
+          "bootstrap_ci95": [
+            1.6547987634626304,
+            4.137303647673716
+          ],
+          "marginal_ci95": [
+            1.6539318076435574,
+            4.135136097424212
+          ],
+          "ratio_with_prior_calibration": 2.438178282321583
+        }
+      },
+      "summaries": {
+        "adaptive": {
+          "CPU": {
+            "hits": 3719,
+            "marginal_seconds": 37.5575727999676,
+            "n": 4096,
+            "outside_adaptive_estimate": 2.088329524984264e-07,
+            "outside_adaptive_hits": 31,
+            "p": 1.2068231161102306e-06,
+            "propagation_seconds": 35.97992549999617,
+            "se": 3.675796946887067e-08,
+            "total_seconds": 38.441432199964765
+          },
+          "GPU": {
+            "hits": 3719,
+            "marginal_seconds": 67.23269749997417,
+            "n": 4096,
+            "outside_adaptive_estimate": 2.088329524984264e-07,
+            "outside_adaptive_hits": 31,
+            "p": 1.2068231161102306e-06,
+            "propagation_seconds": 65.65505020000273,
+            "se": 3.675796946887067e-08,
+            "total_seconds": 68.11655689997133
+          }
+        },
+        "fixed": {
+          "CPU": {
+            "hits": 3446,
+            "marginal_seconds": 36.195250199962175,
+            "n": 4096,
+            "outside_adaptive_estimate": 1.790732407426769e-07,
+            "outside_adaptive_hits": 259,
+            "p": 1.1822307221950737e-06,
+            "propagation_seconds": 36.12741709998227,
+            "se": 2.3219534070163805e-08,
+            "total_seconds": 37.07910959995934
+          },
+          "GPU": {
+            "hits": 3446,
+            "marginal_seconds": 70.06148699996993,
+            "n": 4096,
+            "outside_adaptive_estimate": 1.790732407426769e-07,
+            "outside_adaptive_hits": 259,
+            "p": 1.1822307221950737e-06,
+            "propagation_seconds": 69.99365389999002,
+            "se": 2.3219534070163805e-08,
+            "total_seconds": 70.9453463999671
+          }
+        }
+      }
+    },
+    "TC-P1-XQ5": {
+      "protocol": "TC-P1 rev1",
+      "decision": "valid",
+      "comparisons": {
+        "adaptive_over_fixed": {
+          "decision": "refute",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                2.9270254752537936,
+                23.990209479754544
+              ],
+              "marginal_ci95": [
+                3.5638143648028735,
+                29.209398374356866
+              ],
+              "marginal_ratio": 14.17768817846933,
+              "ratio": 11.644392841679258
+            },
+            "GPU": {
+              "ci95": [
+                2.318579334184545,
+                19.003320740723694
+              ],
+              "marginal_ci95": [
+                2.064359542352585,
+                16.91970851680907
+              ],
+              "marginal_ratio": 8.212505726667251,
+              "ratio": 9.223851596133791
+            }
+          }
+        },
+        "adaptive_over_width": {
+          "decision": "refute",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                2.9079170204747893,
+                23.833594569205125
+              ],
+              "marginal_ci95": [
+                3.3725716388311096,
+                27.641952823803848
+              ],
+              "marginal_ratio": 13.416879826046044,
+              "ratio": 11.568374933422106
+            },
+            "GPU": {
+              "ci95": [
+                2.93409325895253,
+                24.04813778031898
+              ],
+              "marginal_ci95": [
+                2.997755760442381,
+                24.569922356387387
+              ],
+              "marginal_ratio": 11.925774480992974,
+              "ratio": 11.67251014048786
+            }
+          }
+        },
+        "fixed_over_width": {
+          "decision": "inconclusive",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                0.993471715589579,
+                0.9934717155895791
+              ],
+              "marginal_ci95": [
+                0.9463376297428606,
+                0.9463376297428608
+              ],
+              "marginal_ratio": 0.9463376297428607,
+              "ratio": 0.9934717155895791
+            },
+            "GPU": {
+              "ci95": [
+                1.2654702885051219,
+                1.265470288505122
+              ],
+              "marginal_ci95": [
+                1.4521480870653367,
+                1.4521480870653372
+              ],
+              "marginal_ratio": 1.452148087065337,
+              "ratio": 1.265470288505122
+            }
+          }
+        }
+      },
+      "summaries": {
+        "adaptive": {
+          "CPU": {
+            "hits": 972,
+            "marginal_seconds": 7.326131300011184,
+            "n": 1024,
+            "p": 0.004958502532855259,
+            "propagation_seconds": 6.369256700010737,
+            "se": 0.00021593365335336278,
+            "total_seconds": 51.923780900018755
+          },
+          "GPU": {
+            "hits": 972,
+            "marginal_seconds": 66.86040970002068,
+            "n": 1024,
+            "p": 0.004958502532855259,
+            "propagation_seconds": 65.90353510002024,
+            "se": 0.00021593365335336278,
+            "total_seconds": 111.45805930002825
+          }
+        },
+        "fixed": {
+          "CPU": {
+            "hits": 890,
+            "marginal_seconds": 5.845505300007062,
+            "n": 1024,
+            "p": 0.005039501840894673,
+            "propagation_seconds": 5.824535599997034,
+            "se": 6.420131773370616e-05,
+            "total_seconds": 50.44315490001463
+          },
+          "GPU": {
+            "hits": 890,
+            "marginal_seconds": 92.09713690000353,
+            "n": 1024,
+            "p": 0.005039501840894673,
+            "propagation_seconds": 92.0761671999935,
+            "se": 6.420131773370616e-05,
+            "total_seconds": 136.6947865000111
+          }
+        },
+        "width": {
+          "CPU": {
+            "hits": 890,
+            "marginal_seconds": 6.176976500020828,
+            "n": 1024,
+            "p": 0.005039501840894673,
+            "propagation_seconds": 6.164085199998226,
+            "se": 6.420131773370616e-05,
+            "total_seconds": 50.7746261000284
+          },
+          "GPU": {
+            "hits": 890,
+            "marginal_seconds": 63.42131200002041,
+            "n": 1024,
+            "p": 0.005039501840894673,
+            "propagation_seconds": 63.408420699997805,
+            "se": 6.420131773370616e-05,
+            "total_seconds": 108.01896160002798
+          }
+        }
+      }
+    },
+    "TC-P1-GE2": {
+      "protocol": "TC-P1 rev1",
+      "decision": "valid",
+      "comparisons": {
+        "adaptive_over_fixed": {
+          "decision": "support",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                0.46675586737492114,
+                0.6210506773536221
+              ],
+              "marginal_ci95": [
+                0.577932976473398,
+                0.7689794421277024
+              ],
+              "marginal_ratio": 0.6704259063205883,
+              "ratio": 0.5414559095152923
+            },
+            "GPU": {
+              "ci95": [
+                0.5304472777320391,
+                0.7057964648385444
+              ],
+              "marginal_ci95": [
+                1.9969061826593784,
+                2.6570205626490173
+              ],
+              "marginal_ratio": 2.316492901159488,
+              "ratio": 0.6153405522883507
+            }
+          }
+        },
+        "adaptive_over_width": {
+          "decision": "support",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                0.4709870424093726,
+                0.6266805457812578
+              ],
+              "marginal_ci95": [
+                0.6276498637944277,
+                0.8351311687686394
+              ],
+              "marginal_ratio": 0.7280995304232165,
+              "ratio": 0.5463642457285725
+            },
+            "GPU": {
+              "ci95": [
+                0.531877803395508,
+                0.707699877295394
+              ],
+              "marginal_ci95": [
+                2.10936005947783,
+                2.8066481543961204
+              ],
+              "marginal_ratio": 2.4469440007754386,
+              "ratio": 0.6170000206064561
+            }
+          }
+        },
+        "fixed_over_width": {
+          "decision": "refute",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                1.0090650709079414,
+                1.0090650709079416
+              ],
+              "marginal_ci95": [
+                1.0860253512862454,
+                1.0860253512862459
+              ],
+              "marginal_ratio": 1.0860253512862457,
+              "ratio": 1.0090650709079416
+            },
+            "GPU": {
+              "ci95": [
+                1.0026968291167127,
+                1.0026968291167129
+              ],
+              "marginal_ci95": [
+                1.0563140511031373,
+                1.0563140511031375
+              ],
+              "marginal_ratio": 1.0563140511031375,
+              "ratio": 1.0026968291167127
+            }
+          }
+        }
+      },
+      "summaries": {
+        "adaptive": {
+          "CPU": {
+            "hits": 951,
+            "marginal_seconds": 5.2838761000020895,
+            "n": 1024,
+            "p": 0.0007029002574138121,
+            "propagation_seconds": 3.9073721000168007,
+            "se": 6.602530429609917e-06,
+            "total_seconds": 37.62698279999313
+          },
+          "GPU": {
+            "hits": 951,
+            "marginal_seconds": 7.58281499997247,
+            "n": 1024,
+            "p": 0.0007029002574138121,
+            "propagation_seconds": 6.206310999987181,
+            "se": 6.602530429609917e-06,
+            "total_seconds": 39.92592169996351
+          }
+        },
+        "fixed": {
+          "CPU": {
+            "hits": 890,
+            "marginal_seconds": 4.137388100003591,
+            "n": 1024,
+            "p": 0.0007148350245978503,
+            "propagation_seconds": 4.115538799989736,
+            "se": 9.112723641674994e-06,
+            "total_seconds": 36.48049479999463
+          },
+          "GPU": {
+            "hits": 890,
+            "marginal_seconds": 1.7183986000309233,
+            "n": 1024,
+            "p": 0.0007148350245978503,
+            "propagation_seconds": 1.6965493000170682,
+            "se": 9.112723641674994e-06,
+            "total_seconds": 34.06150530002196
+          }
+        },
+        "width": {
+          "CPU": {
+            "hits": 890,
+            "marginal_seconds": 3.809660700004315,
+            "n": 1024,
+            "p": 0.0007148350245978503,
+            "propagation_seconds": 3.7921151000191458,
+            "se": 9.112723641674994e-06,
+            "total_seconds": 36.152767399995355
+          },
+          "GPU": {
+            "hits": 890,
+            "marginal_seconds": 1.6267875999910757,
+            "n": 1024,
+            "p": 0.0007148350245978503,
+            "propagation_seconds": 1.6092420000059064,
+            "se": 9.112723641674994e-06,
+            "total_seconds": 33.969894299982116
+          }
+        }
+      }
+    },
+    "TC-P1-JL3": {
+      "protocol": "TC-P1 rev1",
+      "decision": "valid",
+      "comparisons": {
+        "adaptive_over_fixed": {
+          "decision": "inconclusive",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                0.1561914123499965,
+                7.714058575356921
+              ],
+              "marginal_ci95": [
+                0.18319701432581859,
+                9.047824576764553
+              ],
+              "marginal_ratio": 3.210242758322349,
+              "ratio": 2.7370115842442013
+            },
+            "GPU": {
+              "ci95": [
+                0.16571449668684965,
+                8.184389365553853
+              ],
+              "marginal_ci95": [
+                0.1967950285564188,
+                9.719410016099301
+              ],
+              "marginal_ratio": 3.448526809358854,
+              "ratio": 2.9038888264404297
+            }
+          }
+        },
+        "adaptive_over_width": {
+          "decision": "inconclusive",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                0.10881142114640052,
+                7.564922165790368
+              ],
+              "marginal_ci95": [
+                0.12970761504148193,
+                9.01769319581734
+              ],
+              "marginal_ratio": 2.538277759183623,
+              "ratio": 2.1293553979289586
+            },
+            "GPU": {
+              "ci95": [
+                0.11759323163707129,
+                8.175462053393368
+              ],
+              "marginal_ci95": [
+                0.14666763636819263,
+                10.196808769485733
+              ],
+              "marginal_ratio": 2.8701722660335256,
+              "ratio": 2.30120864067578
+            }
+          }
+        },
+        "fixed_over_width": {
+          "decision": "inconclusive",
+          "devices": {
+            "CPU": {
+              "ci95": [
+                0.334624183735765,
+                1.2899621840860314
+              ],
+              "marginal_ci95": [
+                0.3400846865646337,
+                1.3110121933133907
+              ],
+              "marginal_ratio": 0.7906809391916857,
+              "ratio": 0.7779855263261369
+            },
+            "GPU": {
+              "ci95": [
+                0.34084883800755084,
+                1.3139579650543125
+              ],
+              "marginal_ci95": [
+                0.3579811545447525,
+                1.380002326259936
+              ],
+              "marginal_ratio": 0.8322893875275236,
+              "ratio": 0.7924575554418136
+            }
+          }
+        }
+      },
+      "summaries": {
+        "adaptive": {
+          "CPU": {
+            "hits": 887,
+            "marginal_seconds": 6.8961154999851715,
+            "n": 1024,
+            "p": 5.9473826974667474e-05,
+            "propagation_seconds": 5.671393099997658,
+            "se": 1.0690765469433142e-05,
+            "total_seconds": 43.54477380000753
+          },
+          "GPU": {
+            "hits": 887,
+            "marginal_seconds": 20.977486699994188,
+            "n": 1024,
+            "p": 5.9473826974667474e-05,
+            "propagation_seconds": 19.752764300006675,
+            "se": 1.0690765469433142e-05,
+            "total_seconds": 57.62614500001655
+          }
+        },
+        "fixed": {
+          "CPU": {
+            "hits": 779,
+            "marginal_seconds": 5.7208517000835855,
+            "n": 1024,
+            "p": 6.364548482564776e-05,
+            "propagation_seconds": 5.697325200017076,
+            "se": 6.551063109023793e-06,
+            "total_seconds": 42.36951000010595
+          },
+          "GPU": {
+            "hits": 779,
+            "marginal_seconds": 16.19995790006942,
+            "n": 1024,
+            "p": 6.364548482564776e-05,
+            "propagation_seconds": 16.17643140000291,
+            "se": 6.551063109023793e-06,
+            "total_seconds": 52.84861620009178
+          }
+        },
+        "width": {
+          "CPU": {
+            "hits": 889,
+            "marginal_seconds": 5.614922800014028,
+            "n": 1024,
+            "p": 6.84235811895827e-05,
+            "propagation_seconds": 5.595049800002016,
+            "se": 7.436517403097262e-06,
+            "total_seconds": 42.26358110003639
+          },
+          "GPU": {
+            "hits": 889,
+            "marginal_seconds": 15.105110200005583,
+            "n": 1024,
+            "p": 6.84235811895827e-05,
+            "propagation_seconds": 15.085237199993571,
+            "se": 7.436517403097262e-06,
+            "total_seconds": 51.753768500027945
+          }
+        }
+      }
+    }
+  },
+  "screening": {
+    "APO-P1": {
+      "archived_draws": 512,
+      "paired_timings": 20,
+      "median_P_over_B": 0.004174910021817694,
+      "fit_calls": 48,
+      "fresh_direct_verification_calls": 0,
+      "required_checks_P": 37,
+      "required_checks_B": 38
+    },
+    "APO-P2": {
+      "fresh_draws": 128,
+      "fit_calls": 48,
+      "paired_timings": 20,
+      "median_P_ms": 0.1483,
+      "median_B_ms": 18.51617,
+      "prebuilt_B_ms": 0.59045,
+      "prebuilt_P_over_B": 0.25075,
+      "direct_checks_P": 8,
+      "direct_checks_B": 8,
+      "median_P_over_B": 0.00804363189066466,
+      "fresh_direct_calls": 128,
+      "corrected_estimate": 1.1660376077429223e-05,
+      "corrected_se": 1.0014421608578408e-06
+    },
+    "APO-P3": {
+      "draws_per_arm": 42,
+      "decision": "inconclusive",
+      "original_over_B": 1.3586747837347695,
+      "original_over_B_ci95": [
+        0.6240808337526412,
+        3.9280514092637775
+      ],
+      "width_over_B": 0.4276506003631918,
+      "width_over_B_ci95": [
+        0.1649515735497378,
+        1.3411190393789774
+      ],
+      "B": {
+        "hits": 29,
+        "p": 8.9480210982e-06,
+        "se": 1.4710440001e-06
+      },
+      "width": {
+        "hits": 37,
+        "p": 1.0804582799e-05,
+        "se": 1.0034877327e-06
+      },
+      "original": {
+        "hits": 24,
+        "p": 1.1302655981e-05,
+        "se": 1.7438971351e-06
+      }
+    }
+  },
+  "GM3-P1": {
+    "decision": "intended_holdout_gate_failed",
+    "holdout_n": 144,
+    "intended_excluded_hits": 7,
+    "realized_excluded_hits": 0,
+    "production": "untested"
+  },
+  "GM3-V1": {
+    "decision": "support",
+    "archived_cpu_calls": 144,
+    "new_cuda_calls": 144,
+    "prior_label_mismatches": 0,
+    "return_label_mismatches": 0,
+    "combined_label_mismatches": 0,
+    "max_abs_distance_difference_km": 0,
+    "max_abs_time_difference_seconds": 0
+  },
+  "metadata": {
+    "APO-P4": {
+      "initial_epoch_jd_tdb": 2455000.5,
+      "return_year": 2036,
+      "prior_year": 2029,
+      "draws_per_arm": 4096
+    },
+    "OS-P1": {
+      "solution": 1,
+      "covariance_epoch_jd_tdb": 2461241.5,
+      "return_year": 2036,
+      "prior_year": 2026,
+      "draws_per_arm": 4096,
+      "calibration_calls": 3743
+    },
+    "GM3-A1": {
+      "solution": 20,
+      "covariance_epoch_jd_tdb": 2456388.5,
+      "return_year": 2034,
+      "prior_year": 2026,
+      "draws_per_arm": 4096
+    },
+    "TC-P1-XQ5": {
+      "solution": 2,
+      "covariance_epoch_jd_tdb": 2461377.5,
+      "target_center_jd_tdb": 2463938.64,
+      "draws_per_arm": 1024,
+      "calibration_calls": 3964
+    },
+    "TC-P1-GE2": {
+      "solution": 5,
+      "covariance_epoch_jd_tdb": 2459312.5,
+      "target_center_jd_tdb": 2462595.0,
+      "draws_per_arm": 1024,
+      "calibration_calls": 3962
+    },
+    "TC-P1-JL3": {
+      "solution": 13,
+      "covariance_epoch_jd_tdb": 2454589.5,
+      "target_center_jd_tdb": 2461526.88,
+      "draws_per_arm": 1024,
+      "calibration_calls": 4815,
+      "terminal_leaves": 2048,
+      "retained_leaves": 1665,
+      "excluded_leaves": 383,
+      "transverse_scale": 0.5
+    }
+  },
+  "interpretation_notes": {
+    "TC-P1-XQ5 and TC-P1-GE2 fixed_over_width": "Original numerical decision and ratio fields are preserved. Fixed and width use identical statistical samples; intervals degenerate at observed timing ratios and do not quantify timing uncertainty or a precision difference.",
+    "APO-P4 decision": "Refute refers to the prespecified hypothesis that width has at least as much cost-adjusted estimated precision as B."
+  },
+  "aggregate_record_fingerprints": {
+    "description": "SHA-256 of original aggregate result record bytes for archive matching. Fingerprints do not provide full reproduction assets.",
+    "sha256": {
+      "APO-P4": "67c62dc8f72bdb208f0557ea6049afe33270a58b4aa1b6e96f25fd17b8a54b5c",
+      "OS-P1": "6a349d6651ca946229f1854a3042f9b17064a8e2d3eb2917e185b18cbafb0588",
+      "GM3-A1": "305eeeea5cf39af321844e139208f323b1a7822e463fbc0d46ca802cbe578e2c",
+      "TC-P1-XQ5": "d6c32cde6c2e2aaef0af47de161debf02b4c2623425fe31b3e425a7992e1cf1d",
+      "TC-P1-GE2": "574742270770e264fef9bf93eafb935b226824badfa3ad3968b9200400ae5599",
+      "TC-P1-JL3": "adb816025a6844b2fdd312f0c7246d81c4ccd1fd6652b34105c269f8b87d789e",
+      "APO-P2": "5294afad4262e04b3f6e156405580233902de09f6b62ec8315c684cd6d4cd8c3",
+      "APO-P3": "4ebce3f78b75479ba0f168eaa36bd31b0a4428417636d1f7047684e15a13a9d5",
+      "GM3-V1": "bc10b65e064d0df725299cc8ad7d92375f96aea7df07badedfb6ea04552d25eb",
+      "APO-P1": "c031dbcf816a7bf9928fe68f347d9c7f667be519923aa2e7c26384da4bf837f6"
+    }
+  }
+}
